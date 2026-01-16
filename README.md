@@ -1,73 +1,48 @@
-# React + TypeScript + Vite
+# SkillSwap
+## Веб-приложение для взаимного обмена навыками
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Описание проекта
+SkillSwap — это одностраничное веб-приложение для обмена навыками между пользователями. В нем пользователи могут публиковать навыки двух типов:
+- “Учу” — навыки, которыми они готовы делиться
+- “Учусь” — навыки, которым хотят научиться.
 
-Currently, two official plugins are available:
+Приложение позволяет находить взаимные совпадения, отправлять заявки на обмен навыками и вести список текущих/завершённых сессий.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Основные функции
+- Просмотр и фильтрация навыков других пользователей
+- Создание собственных списков "Учу" и "Учусь"
+- Поиск взаимных совпадений навыков
+- Отправка и управление заявками на обмен
+- Ведение списка текущих и завершенных сессий
+- Сохранение избранного и настроек в браузере 
 
-## React Compiler
+## Технологии 
+- React + TypeScript 
+- Vite
+- Redux Toolkit
+- Jest 
+- Storybook
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
+## Установка и запуск
+```bash 
+git clone <репозиторий>
+cd SkillSwap_44_2
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Структура проекта 
+Проект организован в соответствии с методологией Feature-Sliced Design (FSD) для обеспечения масштабируемости и четкости разделения ответственности.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x';
-import reactDom from 'eslint-plugin-react-dom';
+- `shared/` - общие UI-компоненты, хуки и вспомогательные функции. Можно использовать в любом месте проекта.
+- `entities/` - сущности приложения (например, навыки пользователей). Используется в Features, Widgets, Pages, App.
+- `features/` - бизнес логика (авторизация, выбор навыков и т.п). Используется в Widgets, Pages, App.
+- `widgets/` - крупные UI-компоненты (карточки, фильтры), из которых собираются страницы. Используется в Pages, App.
+- `pages/` - страницы приложения, подключаемые в маршрутизации. Используется только в App.
+- `app/` - точка входа, провайдеры, роутинг. 
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
-```
+## Скрипты (npm команды)
+- `npm run dev` - запуск проекта в режиме разработки
+- `npm run build` - сборка проекта для продакшена
+- `npm run lint` - проверка кода на ошибки
+- `npm run test` - запуск тестов
