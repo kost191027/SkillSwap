@@ -12,7 +12,9 @@
   font-size: 1rem;
   color: var(--color-text);
   font-family: var(--font-roboto), sans-serif;
-  font-variation-settings: "wght" 400, "wdth" 100;
+  font-variation-settings:
+    'wght' 400,
+    'wdth' 100;
 }
 
 .control {
@@ -39,7 +41,9 @@
   font-size: 1rem;
   color: var(--color-text);
   font-family: var(--font-roboto), sans-serif;
-  font-variation-settings: "wght" 400, "wdth" 100;
+  font-variation-settings:
+    'wght' 400,
+    'wdth' 100;
   padding: 0;
   margin: 0;
 
@@ -128,7 +132,9 @@
   transition: background 0.2s;
   font-size: 1rem;
   font-family: var(--font-roboto), sans-serif;
-  font-variation-settings: "wght" 400, "wdth" 100;
+  font-variation-settings:
+    'wght' 400,
+    'wdth' 100;
   color: var(--color-text);
 
   &:hover {
@@ -147,7 +153,9 @@
   font-style: italic;
   font-size: 1rem;
   font-family: var(--font-roboto), sans-serif;
-  font-variation-settings: "wght" 400, "wdth" 100;
+  font-variation-settings:
+    'wght' 400,
+    'wdth' 100;
   display: flex;
   align-items: center;
   justify-content: center;

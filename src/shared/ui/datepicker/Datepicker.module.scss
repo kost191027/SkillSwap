@@ -7,7 +7,9 @@
   .label {
     font-family: var(--font-roboto), serif;
     font-size: 1rem;
-    font-variation-settings: "wght" 400, "wdth" 100;
+    font-variation-settings:
+      'wght' 400,
+      'wdth' 100;
     color: var(--color-text);
   }
 
@@ -29,7 +31,9 @@
       outline: none;
       font-family: var(--font-roboto), serif;
       font-size: 1rem;
-      font-variation-settings: "wght" 400, "wdth" 100;
+      font-variation-settings:
+        'wght' 400,
+        'wdth' 100;
       color: var(--color-text);
       background: transparent;
       cursor: pointer;
@@ -85,7 +89,9 @@
         border: none;
         font-family: var(--font-roboto), serif;
         font-size: 1rem;
-        font-variation-settings: "wght" 400, "wdth" 100;
+        font-variation-settings:
+          'wght' 400,
+          'wdth' 100;
         color: var(--color-text);
         background: white;
 
@@ -123,7 +129,9 @@
         height: 2rem;
         font-family: var(--font-roboto), serif;
         font-size: 0.75rem;
-        font-variation-settings: "wght" 400, "wdth" 100;
+        font-variation-settings:
+          'wght' 400,
+          'wdth' 100;
         color: var(--color-text-link);
       }
     }
@@ -143,7 +151,9 @@
         border: none;
         font-family: var(--font-roboto), serif;
         font-size: 0.75rem;
-        font-variation-settings: "wght" 400, "wdth" 100;
+        font-variation-settings:
+          'wght' 400,
+          'wdth' 100;
         color: var(--color-text);
         background: transparent;
         cursor: pointer;

@@ -1,5 +1,9 @@
 import { createRoot } from 'react-dom/client';
-import { App } from './app/App';
+import { StrictMode } from 'react';
+import AppRouter from './app/AppRouter';
 
-const root = createRoot(document.getElementById('root')!);
-root.render(<App />);
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <AppRouter />
+  </StrictMode>
+);

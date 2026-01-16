@@ -25,7 +25,9 @@
   color: var(--color-text-link);
   font-family: var(--font-roboto), serif;
   font-size: 1rem;
-  font-variation-settings: "wght" 400, "wdth" 100;
+  font-variation-settings:
+    'wght' 400,
+    'wdth' 100;
   cursor: pointer;
   padding: 0;
   text-align: left;

@@ -48,77 +48,77 @@ import UserIcon from './svg/User';
 import UserCircleIcon from './svg/UserCircle';
 
 const iconMap = {
-    add: AddIcon,
-    arrowSquareLeft: ArrowSquareLeftIcon,
-    arrowSquareRight: ArrowSquareRightIcon,
-    book: BookIcon,
-    briefcase: BriefcaseIcon,
-    calendar: CalendarIcon,
-    checkboxDone: CheckboxDoneIcon,
-    checkboxEmpty: CheckboxEmptyIcon,
-    checkboxRemove: CheckboxRemoveIcon,
-    chevronDown: ChevronDownIcon,
-    chevronRight: ChevronRightIcon,
-    chevronUp: ChevronUpIcon,
-    clock: ClockIcon,
-    count: CountIcon,
-    cross: CrossIcon,
-    done: DoneIcon,
-    edit: EditIcon,
-    eye: EyeIcon,
-    eyeSlash: EyeSlashIcon,
-    filterSquare: FilterSquareIcon,
-    galleryAdd: GalleryAddIcon,
-    galleryEdit: GalleryEditIcon,
-    global: GlobalIcon,
-    home: HomeIcon,
-    idea: IdeaIcon,
-    like: LikeIcon,
-    lifestyle: LifestyleIcon,
-    logout: LogoutIcon,
-    messageText: MessageTextIcon,
-    moon: MoonIcon,
-    moreSquare: MoreSquareIcon,
-    notification: NotificationIcon,
-    palette: PaletteIcon,
-    plusCircle: PlusCircleIcon,
-    radiobuttonActive: RadiobuttonActiveIcon,
-    radiobuttonEmpty: RadiobuttonEmptyIcon,
-    request: RequestIcon,
-    scroll: ScrollIcon,
-    scrollOne: ScrollOneIcon,
-    search: SearchIcon,
-    share: ShareIcon,
-    sort: SortIcon,
-    sun: SunIcon,
-    user: UserIcon,
-    userCircle: UserCircleIcon,
+  add: AddIcon,
+  arrowSquareLeft: ArrowSquareLeftIcon,
+  arrowSquareRight: ArrowSquareRightIcon,
+  book: BookIcon,
+  briefcase: BriefcaseIcon,
+  calendar: CalendarIcon,
+  checkboxDone: CheckboxDoneIcon,
+  checkboxEmpty: CheckboxEmptyIcon,
+  checkboxRemove: CheckboxRemoveIcon,
+  chevronDown: ChevronDownIcon,
+  chevronRight: ChevronRightIcon,
+  chevronUp: ChevronUpIcon,
+  clock: ClockIcon,
+  count: CountIcon,
+  cross: CrossIcon,
+  done: DoneIcon,
+  edit: EditIcon,
+  eye: EyeIcon,
+  eyeSlash: EyeSlashIcon,
+  filterSquare: FilterSquareIcon,
+  galleryAdd: GalleryAddIcon,
+  galleryEdit: GalleryEditIcon,
+  global: GlobalIcon,
+  home: HomeIcon,
+  idea: IdeaIcon,
+  like: LikeIcon,
+  lifestyle: LifestyleIcon,
+  logout: LogoutIcon,
+  messageText: MessageTextIcon,
+  moon: MoonIcon,
+  moreSquare: MoreSquareIcon,
+  notification: NotificationIcon,
+  palette: PaletteIcon,
+  plusCircle: PlusCircleIcon,
+  radiobuttonActive: RadiobuttonActiveIcon,
+  radiobuttonEmpty: RadiobuttonEmptyIcon,
+  request: RequestIcon,
+  scroll: ScrollIcon,
+  scrollOne: ScrollOneIcon,
+  search: SearchIcon,
+  share: ShareIcon,
+  sort: SortIcon,
+  sun: SunIcon,
+  user: UserIcon,
+  userCircle: UserCircleIcon,
 };
 
 export type IconName = keyof typeof iconMap;
 
 export interface IconProps extends SVGProps<SVGSVGElement> {
-    name: IconName;
-    className?: string;
+  name: IconName;
+  className?: string;
 }
 
 const Icon: React.FC<IconProps> = ({ name, className, ...props }) => {
-    const IconComponent = iconMap[name];
+  const IconComponent = iconMap[name];
 
-    return (
-        <IconComponent
-            {...props}
-            className={className}
-            style={{
-                display: 'inline-block',
-                verticalAlign: 'middle',
-                width: '1.5rem',
-                height: '1.5rem',
-                flexShrink: 0,
-                ...props.style,
-            }}
-        />
-    );
+  return (
+    <IconComponent
+      {...props}
+      className={className}
+      style={{
+        display: 'inline-block',
+        verticalAlign: 'middle',
+        width: '1.5rem',
+        height: '1.5rem',
+        flexShrink: 0,
+        ...props.style,
+      }}
+    />
+  );
 };
 
 export { Icon };
