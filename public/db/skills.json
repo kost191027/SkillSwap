@@ -7,9 +7,8 @@
       "userId": 7,
       "name": "Создание веб-приложений на Vue.js 3",
       "description": "Разработка современных SPA-приложений с использованием Composition API и экосистемы Vue.",
-      "createdAt": "2024-02-15",
-      "images": ["vue-app.jpg", "composition-api.jpg"],
-      "likesReceived": [3, 11, 19, 27, 35]
+      "category": "Технологии и IT",
+      "subcategory": "Веб-разработка"
     },
     {
       "id": 2,
@@ -18,9 +17,8 @@
       "userId": 12,
       "name": "Flutter для кроссплатформенной разработки",
       "description": "Создание приложений для iOS и Android из единой кодовой базы на Dart.",
-      "createdAt": "2024-03-22",
-      "images": ["flutter-app.jpg", "cross-platform.jpg"],
-      "likesReceived": [5, 14, 23, 32, 41]
+      "category": "Технологии и IT",
+      "subcategory": "Мобильная разработка"
     },
     {
       "id": 3,
@@ -29,9 +27,8 @@
       "userId": 21,
       "name": "Защита от SQL-инъекций и XSS атак",
       "description": "Практические методы защиты веб-приложений от распространенных уязвимостей.",
-      "createdAt": "2024-04-10",
-      "images": ["sql-injection.jpg", "xss-protection.jpg"],
-      "likesReceived": [2, 9, 17, 25, 33, 40]
+      "category": "Технологии и IT",
+      "subcategory": "Кибербезопасность"
     },
     {
       "id": 4,
@@ -40,9 +37,8 @@
       "userId": 18,
       "name": "Визуализация данных с D3.js",
       "description": "Создание интерактивных графиков и диаграмм для анализа данных.",
-      "createdAt": "2024-05-05",
-      "images": ["d3-charts.jpg", "data-viz.jpg"],
-      "likesReceived": [6, 13, 20, 28, 36]
+      "category": "Технологии и IT",
+      "subcategory": "Анализ данных"
     },
     {
       "id": 5,
@@ -51,9 +47,8 @@
       "userId": 33,
       "name": "NLP обработка текстов на Python",
       "description": "Анализ и обработка естественного языка с использованием библиотек spaCy и NLTK.",
-      "createdAt": "2024-06-18",
-      "images": ["nlp-python.jpg", "text-analysis.jpg"],
-      "likesReceived": [4, 12, 21, 30, 39]
+      "category": "Технологии и IT",
+      "subcategory": "Искусственный интеллект"
     },
     {
       "id": 6,
@@ -62,9 +57,8 @@
       "userId": 29,
       "name": "Kubernetes для оркестрации контейнеров",
       "description": "Развертывание и управление контейнеризированными приложениями в кластере.",
-      "createdAt": "2024-07-08",
-      "images": ["kubernetes-cluster.jpg", "k8s-deployment.jpg"],
-      "likesReceived": [7, 16, 26, 35, 42]
+      "category": "Технологии и IT",
+      "subcategory": "DevOps"
     },
     {
       "id": 7,
@@ -73,9 +67,8 @@
       "userId": 14,
       "name": "Прототипирование в Figma для разработчиков",
       "description": "Создание интерактивных прототипов и передача макетов в разработку.",
-      "createdAt": "2024-08-12",
-      "images": ["figma-prototype.jpg", "ui-handoff.jpg"],
-      "likesReceived": [3, 11, 20, 29, 38]
+      "category": "Технологии и IT",
+      "subcategory": "UI/UX дизайн"
     },
     {
       "id": 8,
@@ -84,9 +77,8 @@
       "userId": 25,
       "name": "E2E тестирование с Cypress",
       "description": "Автоматизация end-to-end тестирования веб-приложений.",
-      "createdAt": "2024-09-03",
-      "images": ["cypress-testing.jpg", "e2e-tests.jpg"],
-      "likesReceived": [5, 14, 24, 34, 41]
+      "category": "Технологии и IT",
+      "subcategory": "Тестирование ПО"
     },
     {
       "id": 9,
@@ -95,9 +87,8 @@
       "userId": 8,
       "name": "Искусство и архитектура Парижа",
       "description": "Путеводитель по музеям, галереям и архитектурным памятникам французской столицы.",
-      "createdAt": "2024-02-28",
-      "images": ["paris-art.jpg", "french-architecture.jpg"],
-      "likesReceived": [2, 10, 18, 27, 36]
+      "category": "Путешествия и культура",
+      "subcategory": "Европа"
     },
     {
       "id": 10,
@@ -106,9 +97,8 @@
       "userId": 17,
       "name": "Традиции и культура Японии",
       "description": "Изучение обычаев, этикета и культурных особенностей японского общества.",
-      "createdAt": "2024-03-15",
-      "images": ["japanese-culture.jpg", "tokyo-life.jpg"],
-      "likesReceived": [4, 13, 22, 31, 40]
+      "category": "Путешествия и культура",
+      "subcategory": "Азия"
     },
     {
       "id": 11,
@@ -117,9 +107,8 @@
       "userId": 32,
       "name": "Национальные парки США и Канады",
       "description": "Планирование походов и кемпингов в заповедниках Северной Америки.",
-      "createdAt": "2024-04-22",
-      "images": ["us-parks.jpg", "canada-camping.jpg"],
-      "likesReceived": [6, 15, 25, 34, 42]
+      "category": "Путешествия и культура",
+      "subcategory": "Северная Америка"
     },
     {
       "id": 12,
@@ -128,9 +117,8 @@
       "userId": 19,
       "name": "Путешествия по Андам и Амазонии",
       "description": "Экспедиции в горные районы и тропические леса Южной Америки.",
-      "createdAt": "2024-05-30",
-      "images": ["andes-mountains.jpg", "amazon-river.jpg"],
-      "likesReceived": [3, 12, 21, 30, 39]
+      "category": "Путешествия и культура",
+      "subcategory": "Южная Америка"
     },
     {
       "id": 13,
@@ -139,9 +127,8 @@
       "userId": 6,
       "name": "Сафари в Кении и Танзании",
       "description": "Организация фотосафари и наблюдение за дикой природой Африки.",
-      "createdAt": "2024-06-25",
-      "images": ["african-safari.jpg", "wildlife-photo.jpg"],
-      "likesReceived": [7, 16, 26, 35, 44]
+      "category": "Путешествия и культура",
+      "subcategory": "Африка"
     },
     {
       "id": 14,
@@ -150,9 +137,8 @@
       "userId": 23,
       "name": "Острова Полинезии и Меланезии",
       "description": "Изучение культуры и природы островов Тихого океана.",
-      "createdAt": "2024-07-19",
-      "images": ["polynesia-islands.jpg", "pacific-culture.jpg"],
-      "likesReceived": [2, 11, 20, 29, 38]
+      "category": "Путешествия и культура",
+      "subcategory": "Океания"
     },
     {
       "id": 15,
@@ -161,9 +147,8 @@
       "userId": 35,
       "name": "Деловой этикет в арабских странах",
       "description": "Особенности ведения переговоров и построения отношений на Ближнем Востоке.",
-      "createdAt": "2024-08-08",
-      "images": ["arab-etiquette.jpg", "middle-east-business.jpg"],
-      "likesReceived": [5, 14, 24, 33, 41]
+      "category": "Путешествия и культура",
+      "subcategory": "Культурный этикет"
     },
     {
       "id": 16,
@@ -172,9 +157,8 @@
       "userId": 11,
       "name": "Французские пирожные и десерты",
       "description": "Техники приготовления эклеров, макарон и других кондитерских изделий.",
-      "createdAt": "2024-01-20",
-      "images": ["french-pastry.jpg", "dessert-techniques.jpg"],
-      "likesReceived": [3, 10, 18, 27, 35]
+      "category": "Кулинария и гастрономия",
+      "subcategory": "Выпечка и десерты"
     },
     {
       "id": 17,
@@ -183,9 +167,8 @@
       "userId": 28,
       "name": "Веганская кухня без компромиссов",
       "description": "Создание полноценных блюд растительного происхождения с сохранением вкуса.",
-      "createdAt": "2024-02-14",
-      "images": ["vegan-cuisine.jpg", "plant-based.jpg"],
-      "likesReceived": [6, 13, 21, 30, 39]
+      "category": "Кулинария и гастрономия",
+      "subcategory": "Здоровое питание"
     },
     {
       "id": 18,
@@ -194,9 +177,8 @@
       "userId": 15,
       "name": "Аутентичная мексиканская кухня",
       "description": "Приготовление традиционных блюд с использованием оригинальных ингредиентов.",
-      "createdAt": "2024-03-08",
-      "images": ["mexican-food.jpg", "tacos-recipes.jpg"],
-      "likesReceived": [4, 12, 20, 29, 37]
+      "category": "Кулинария и гастрономия",
+      "subcategory": "Национальные кухни"
     },
     {
       "id": 19,
@@ -205,9 +187,8 @@
       "userId": 31,
       "name": "Сомелье: оценка и подбор вин",
       "description": "Профессиональная дегустация и составление винным карт для ресторанов.",
-      "createdAt": "2024-04-17",
-      "images": ["wine-sommelier.jpg", "wine-tasting.jpg"],
-      "likesReceived": [2, 9, 17, 26, 34, 42]
+      "category": "Кулинария и гастрономия",
+      "subcategory": "Виноделие и сомелье"
     },
     {
       "id": 20,
@@ -216,9 +197,8 @@
       "userId": 9,
       "name": "Современная кухонная техника",
       "description": "Эффективное использование мультиварок, комбайнов и других приборов.",
-      "createdAt": "2024-05-12",
-      "images": ["kitchen-appliances.jpg", "cooking-tech.jpg"],
-      "likesReceived": [5, 13, 22, 31, 40]
+      "category": "Кулинария и гастрономия",
+      "subcategory": "Кухонные техники"
     },
     {
       "id": 21,
@@ -227,9 +207,8 @@
       "userId": 24,
       "name": "Фуд-стайлинг для контент-маркетинга",
       "description": "Создание привлекательных фотографий еды для блогов и соцсетей.",
-      "createdAt": "2024-06-05",
-      "images": ["food-styling.jpg", "content-photo.jpg"],
-      "likesReceived": [3, 11, 20, 28, 36]
+      "category": "Кулинария и гастрономия",
+      "subcategory": "Пищевая фотография"
     },
     {
       "id": 22,
@@ -238,9 +217,8 @@
       "userId": 13,
       "name": "Силовые тренировки с гирями",
       "description": "Программы для развития функциональной силы и выносливости.",
-      "createdAt": "2024-01-25",
-      "images": ["kettlebell-workout.jpg", "strength-training.jpg"],
-      "likesReceived": [7, 15, 24, 33, 41]
+      "category": "Спорт и активность",
+      "subcategory": "Фитнес и тренажеры"
     },
     {
       "id": 23,
@@ -249,9 +227,8 @@
       "userId": 30,
       "name": "Бразильское джиу-джитсу для начинающих",
       "description": "Основы борьбы в партере и техники болевых приемов.",
-      "createdAt": "2024-02-18",
-      "images": ["bjj-basics.jpg", "grappling-techniques.jpg"],
-      "likesReceived": [4, 12, 21, 30, 39]
+      "category": "Спорт и активность",
+      "subcategory": "Единоборства"
     },
     {
       "id": 24,
@@ -260,9 +237,8 @@
       "userId": 5,
       "name": "Плавание в открытой воде",
       "description": "Техники и безопасность для плавания в море, озерах и реках.",
-      "createdAt": "2024-03-30",
-      "images": ["open-water.jpg", "swimming-technique.jpg"],
-      "likesReceived": [6, 14, 23, 32, 40]
+      "category": "Спорт и активность",
+      "subcategory": "Плавание и водные виды"
     },
     {
       "id": 25,
@@ -271,9 +247,8 @@
       "userId": 22,
       "name": "Йога для гибкости позвоночника",
       "description": "Комплексы упражнений для улучшения подвижности и здоровья спины.",
-      "createdAt": "2024-04-25",
-      "images": ["spine-yoga.jpg", "flexibility-exercises.jpg"],
-      "likesReceived": [3, 11, 20, 29, 38]
+      "category": "Спорт и активность",
+      "subcategory": "Йога и стретчинг"
     },
     {
       "id": 26,
@@ -282,9 +257,8 @@
       "userId": 16,
       "name": "Треккинг в горной местности",
       "description": "Подготовка и проведение многодневных походов по горным маршрутам.",
-      "createdAt": "2024-05-20",
-      "images": ["mountain-trekking.jpg", "hiking-gear.jpg"],
-      "likesReceived": [5, 13, 22, 31, 42]
+      "category": "Спорт и активность",
+      "subcategory": "Туризм и походы"
     },
     {
       "id": 27,
@@ -293,9 +267,8 @@
       "userId": 34,
       "name": "Современные танцевальные направления",
       "description": "Изучение хип-хопа, хауса и других уличных стилей.",
-      "createdAt": "2024-06-15",
-      "images": ["street-dance.jpg", "dance-styles.jpg"],
-      "likesReceived": [2, 10, 19, 28, 37]
+      "category": "Спорт и активность",
+      "subcategory": "Танцы и хореография"
     },
     {
       "id": 28,
@@ -304,9 +277,8 @@
       "userId": 7,
       "name": "Основы паркура и фрирана",
       "description": "Техники преодоления препятствий в городской среде.",
-      "createdAt": "2024-07-10",
-      "images": ["parkour-basics.jpg", "urban-movement.jpg"],
-      "likesReceived": [8, 17, 26, 35, 43]
+      "category": "Спорт и активность",
+      "subcategory": "Экстремальные виды спорта"
     },
     {
       "id": 29,
@@ -315,9 +287,8 @@
       "userId": 20,
       "name": "Спортивное питание для марафонцев",
       "description": "Составление рациона для подготовки к длительным беговым дистанциям.",
-      "createdAt": "2024-08-05",
-      "images": ["marathon-nutrition.jpg", "running-diet.jpg"],
-      "likesReceived": [4, 12, 21, 30, 39]
+      "category": "Спорт и активность",
+      "subcategory": "Спортивное питание"
     },
     {
       "id": 30,
@@ -326,9 +297,8 @@
       "userId": 27,
       "name": "Управление семейным бюджетом",
       "description": "Планирование расходов и оптимизация финансов для семьи.",
-      "createdAt": "2024-01-10",
-      "images": ["family-budget.jpg", "expense-planning.jpg"],
-      "likesReceived": [3, 11, 20, 29, 37]
+      "category": "Финансы и инвестиции",
+      "subcategory": "Личные финансы"
     },
     {
       "id": 31,
@@ -337,9 +307,8 @@
       "userId": 14,
       "name": "Инвестиции в ETF и индексные фонды",
       "description": "Пассивное инвестирование через биржевые фонды.",
-      "createdAt": "2024-02-05",
-      "images": ["etf-investing.jpg", "index-funds.jpg"],
-      "likesReceived": [6, 15, 25, 34, 42]
+      "category": "Финансы и инвестиции",
+      "subcategory": "Фондовый рынок"
     },
     {
       "id": 32,
@@ -348,9 +317,8 @@
       "userId": 31,
       "name": "Трейдинг криптовалют на биржах",
       "description": "Технический анализ и стратегии торговли цифровыми активами.",
-      "createdAt": "2024-03-12",
-      "images": ["crypto-trading.jpg", "exchange-platforms.jpg"],
-      "likesReceived": [4, 13, 22, 31, 40]
+      "category": "Финансы и инвестиции",
+      "subcategory": "Криптовалюты"
     },
     {
       "id": 33,
@@ -359,9 +327,8 @@
       "userId": 18,
       "name": "Аренда и управление недвижимостью",
       "description": "Создание пассивного дохода через сдачу жилья в аренду.",
-      "createdAt": "2024-04-08",
-      "images": ["property-rental.jpg", "real-estate-management.jpg"],
-      "likesReceived": [7, 16, 26, 35, 44]
+      "category": "Финансы и инвестиции",
+      "subcategory": "Недвижимость"
     },
     {
       "id": 34,
@@ -370,9 +337,8 @@
       "userId": 25,
       "name": "Страхование имущества и ответственности",
       "description": "Выбор страховых программ для физических и юридических лиц.",
-      "createdAt": "2024-05-03",
-      "images": ["property-insurance.jpg", "liability-coverage.jpg"],
-      "likesReceived": [3, 12, 21, 30, 39]
+      "category": "Финансы и инвестиции",
+      "subcategory": "Страхование"
     },
     {
       "id": 35,
@@ -381,9 +347,8 @@
       "userId": 9,
       "name": "Пенсионные накопления для фрилансеров",
       "description": "Стратегии формирования пенсионного капитала при нерегулярном доходе.",
-      "createdAt": "2024-06-22",
-      "images": ["freelance-pension.jpg", "retirement-savings.jpg"],
-      "likesReceived": [5, 14, 24, 33, 41]
+      "category": "Финансы и инвестиции",
+      "subcategory": "Пенсионное планирование"
     },
     {
       "id": 36,
@@ -392,9 +357,8 @@
       "userId": 33,
       "name": "Эмоциональный интеллект в лидерстве",
       "description": "Развитие EQ для эффективного управления командой.",
-      "createdAt": "2024-01-30",
-      "images": ["emotional-leadership.jpg", "eq-development.jpg"],
-      "likesReceived": [2, 10, 19, 28, 37]
+      "category": "Психология и отношения",
+      "subcategory": "Эмоциональный интеллект"
     },
     {
       "id": 37,
@@ -403,9 +367,8 @@
       "userId": 16,
       "name": "Детская психология и воспитание",
       "description": "Методы развития эмоционального интеллекта у детей.",
-      "createdAt": "2024-02-25",
-      "images": ["child-psychology.jpg", "parenting-methods.jpg"],
-      "likesReceived": [6, 13, 21, 30, 39]
+      "category": "Психология и отношения",
+      "subcategory": "Семейная психология"
     },
     {
       "id": 38,
@@ -414,9 +377,8 @@
       "userId": 29,
       "name": "Эффективная коммуникация в команде",
       "description": "Техники построения продуктивного диалога в рабочей среде.",
-      "createdAt": "2024-03-18",
-      "images": ["team-communication.jpg", "effective-dialogue.jpg"],
-      "likesReceived": [4, 12, 20, 29, 38]
+      "category": "Психология и отношения",
+      "subcategory": "Коммуникативные навыки"
     },
     {
       "id": 39,
@@ -425,9 +387,8 @@
       "userId": 12,
       "name": "Практики самопознания и медитации",
       "description": "Техники для глубокого понимания себя и своих мотивов.",
-      "createdAt": "2024-04-14",
-      "images": ["self-discovery.jpg", "meditation-practices.jpg"],
-      "likesReceived": [3, 11, 20, 29, 37]
+      "category": "Психология и отношения",
+      "subcategory": "Самопознание"
     },
     {
       "id": 40,
@@ -436,9 +397,8 @@
       "userId": 35,
       "name": "Разрешение рабочих конфликтов",
       "description": "Медиация и поиск компромиссов в профессиональных спорах.",
-      "createdAt": "2024-05-09",
-      "images": ["workplace-conflict.jpg", "mediation-skills.jpg"],
-      "likesReceived": [7, 16, 26, 35, 42]
+      "category": "Психология и отношения",
+      "subcategory": "Конфликтология"
     },
     {
       "id": 41,
@@ -447,9 +407,8 @@
       "userId": 8,
       "name": "Ораторское искусство для бизнеса",
       "description": "Подготовка и проведение убедительных публичных выступлений.",
-      "createdAt": "2024-06-28",
-      "images": ["public-speaking.jpg", "business-presentation.jpg"],
-      "likesReceived": [5, 14, 24, 33, 41]
+      "category": "Психология и отношения",
+      "subcategory": "Публичные выступления"
     },
     {
       "id": 42,
@@ -458,9 +417,8 @@
       "userId": 23,
       "name": "Нейропсихология и когнитивные процессы",
       "description": "Изучение связи работы мозга с поведением и мышлением.",
-      "createdAt": "2024-07-15",
-      "images": ["neuropsychology.jpg", "cognitive-processes.jpg"],
-      "likesReceived": [3, 12, 21, 30, 39]
+      "category": "Психология и отношения",
+      "subcategory": "Нейронаука"
     },
     {
       "id": 43,
@@ -469,9 +427,8 @@
       "userId": 19,
       "name": "Node.js для backend разработки",
       "description": "Создание серверных приложений и REST API на JavaScript.",
-      "createdAt": "2024-08-20",
-      "images": ["node-backend.jpg", "rest-api.jpg"],
-      "likesReceived": [6, 15, 25, 34, 43]
+      "category": "Технологии и IT",
+      "subcategory": "Веб-разработка"
     },
     {
       "id": 44,
@@ -480,9 +437,8 @@
       "userId": 26,
       "name": "Культура Южной Кореи и K-pop",
       "description": "Изучение современной корейской культуры и музыкальной индустрии.",
-      "createdAt": "2024-09-12",
-      "images": ["korean-culture.jpg", "kpop-industry.jpg"],
-      "likesReceived": [4, 13, 22, 31, 40]
+      "category": "Путешествия и культура",
+      "subcategory": "Азия"
     },
     {
       "id": 45,
@@ -491,9 +447,8 @@
       "userId": 11,
       "name": "Средиземноморская диета и кухня",
       "description": "Принципы здорового питания на основе средиземноморских традиций.",
-      "createdAt": "2024-10-05",
-      "images": ["mediterranean-diet.jpg", "healthy-cuisine.jpg"],
-      "likesReceived": [3, 11, 20, 29, 38]
+      "category": "Кулинария и гастрономия",
+      "subcategory": "Здоровое питание"
     },
     {
       "id": 46,
@@ -502,9 +457,8 @@
       "userId": 30,
       "name": "Тайский бокс для самообороны",
       "description": "Основные техники Муай Тай и их применение в реальных ситуациях.",
-      "createdAt": "2024-11-08",
-      "images": ["muay-thai.jpg", "self-defense-techniques.jpg"],
-      "likesReceived": [7, 16, 26, 35, 44]
+      "category": "Спорт и активность",
+      "subcategory": "Единоборства"
     },
     {
       "id": 47,
@@ -513,9 +467,8 @@
       "userId": 21,
       "name": "NFT и цифровое искусство",
       "description": "Создание, продажа и коллекционирование невзаимозаменяемых токенов.",
-      "createdAt": "2024-12-01",
-      "images": ["nft-art.jpg", "digital-collectibles.jpg"],
-      "likesReceived": [5, 14, 24, 33, 42]
+      "category": "Финансы и инвестиции",
+      "subcategory": "Криптовалюты"
     },
     {
       "id": 48,
@@ -524,9 +477,8 @@
       "userId": 14,
       "name": "Практики осознанности и mindfulness",
       "description": "Техники для проживания настоящего момента и снижения стресса.",
-      "createdAt": "2024-12-15",
-      "images": ["mindfulness.jpg", "present-awareness.jpg"],
-      "likesReceived": [3, 12, 21, 30, 39]
+      "category": "Психология и отношения",
+      "subcategory": "Самопознание"
     }
   ]
 }
