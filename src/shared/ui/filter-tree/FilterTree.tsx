@@ -6,38 +6,69 @@ import styles from './FilterTree.module.scss';
 import type { FilterTreeNode } from './types';
 
 export interface FilterTreeProps {
-  categoryUrl: string;
-  skillsUrl: string;
-  maxVisibleRoot?: number;
-  onSelectionChange?: (selected: { categoryId?: number; subcategoryId?: number }[]) => void;
+  // Иерархический режим
+  categoryUrl?: string;
+  skillsUrl?: string;
+  // Плоский режим
+  url?: string;
+
+  maxVisible?: number;
+  onSelectionChange?: (selected: { id: number; name: string }[]) => void;
+
+  showAllText?: string;
+  collapseText?: string;
 }
 
 const FilterTree: React.FC<FilterTreeProps> = ({
   categoryUrl,
   skillsUrl,
-  maxVisibleRoot = 5,
+  url,
+  maxVisible = 5,
   onSelectionChange,
+  showAllText = 'Все категории',
+  collapseText = 'Свернуть',
 }) => {
   const [treeData, setTreeData] = useState<FilterTreeNode[]>([]);
+  const [flatData, setFlatData] = useState<{ id: number; name: string }[]>([]);
   const [expandedMap, setExpandedMap] = useState<Record<string, boolean>>({});
   const [showAll, setShowAll] = useState(false);
   const [checkedMap, setCheckedMap] = useState<Record<string, boolean>>({});
   const [indeterminateMap, setIndeterminateMap] = useState<Record<string, boolean>>({});
 
+  const isFlatMode = !!url;
+  const isTreeMode = !!categoryUrl && !!skillsUrl;
+
+  // Загрузка данных
   useEffect(() => {
-    Promise.all([
-      fetch(categoryUrl).then((res) => res.json()),
-      fetch(skillsUrl).then((res) => res.json()),
-    ])
-      .then(([categoryData, skillsData]) => {
-        if (!categoryData?.categories || !skillsData?.skills) {
-          throw new Error('Invalid response format: missing categories or skills');
-        }
-        const tree = buildFilterTree(categoryData.categories, skillsData.skills);
-        setTreeData(tree);
-      })
-      .catch((err) => console.error('Failed to load filter data:', err));
-  }, [categoryUrl, skillsUrl]);
+    if (isFlatMode) {
+      fetch(url!)
+        .then((res) => res.json())
+        .then((data) => {
+          const list = data.cities || data.skills || data.categories || [];
+          if (!Array.isArray(list)) {
+            console.error(
+              'Invalid flat data format: expected array under "cities", "skills", or "categories"'
+            );
+            return;
+          }
+          setFlatData(list);
+        })
+        .catch((err) => console.error('Failed to load flat data:', err));
+    } else if (isTreeMode) {
+      Promise.all([
+        fetch(categoryUrl!).then((res) => res.json()),
+        fetch(skillsUrl!).then((res) => res.json()),
+      ])
+        .then(([categoryData, skillsData]) => {
+          if (!categoryData?.categories || !skillsData?.skills) {
+            throw new Error('Invalid response format: missing categories or skills');
+          }
+          const tree = buildFilterTree(categoryData.categories, skillsData.skills);
+          setTreeData(tree);
+        })
+        .catch((err) => console.error('Failed to load filter data:', err));
+    }
+  }, [url, categoryUrl, skillsUrl, isFlatMode, isTreeMode]);
 
   const findNodeById = (nodes: FilterTreeNode[], id: string): FilterTreeNode | null => {
     for (const node of nodes) {
@@ -50,15 +81,12 @@ const FilterTree: React.FC<FilterTreeProps> = ({
     return null;
   };
 
-  const handleCheckboxChange = (nodeId: string, newState: CheckboxState) => {
+  const handleCheckboxChangeTree = (nodeId: string, newState: CheckboxState) => {
     const isChecked = newState === 'checked';
-
     setCheckedMap((prevChecked) => {
-      // Начинаем с копии текущего состояния
       const newChecked = { ...prevChecked, [nodeId]: isChecked };
       const newIndeterminate = { ...indeterminateMap };
 
-      // Сбрасываем indeterminate при явном выборе
       if (newState !== 'indeterminate') {
         delete newIndeterminate[nodeId];
       }
@@ -69,7 +97,6 @@ const FilterTree: React.FC<FilterTreeProps> = ({
         return newChecked;
       }
 
-      // Обновление детей, если это родитель
       if (node.children) {
         node.children.forEach((child) => {
           newChecked[child.id] = isChecked;
@@ -77,14 +104,12 @@ const FilterTree: React.FC<FilterTreeProps> = ({
         });
       }
 
-      // Обновление родителя, если это лист
       if (node.subcategoryId) {
         const parent = treeData.find((n) => n.categoryId === node.categoryId);
         if (parent?.children) {
           const children = parent.children;
           const allChecked = children.every((child) => newChecked[child.id]);
           const someChecked = children.some((child) => newChecked[child.id]);
-
           newChecked[parent.id] = allChecked;
           if (someChecked && !allChecked) {
             newIndeterminate[parent.id] = true;
@@ -96,7 +121,6 @@ const FilterTree: React.FC<FilterTreeProps> = ({
 
       setIndeterminateMap(newIndeterminate);
 
-      // Формируем список выбранных
       const selected: { categoryId?: number; subcategoryId?: number }[] = [];
       Object.entries(newChecked).forEach(([id, checked]) => {
         if (checked) {
@@ -110,10 +134,21 @@ const FilterTree: React.FC<FilterTreeProps> = ({
           }
         }
       });
-      onSelectionChange?.(selected);
+      onSelectionChange?.(selected as never);
 
       return newChecked;
     });
+  };
+
+  const handleCheckboxChangeFlat = (id: number, newState: CheckboxState) => {
+    const isChecked = newState === 'checked';
+    const key = String(id);
+    setCheckedMap((prev) => ({ ...prev, [key]: isChecked }));
+
+    const selected = flatData.filter(
+      (item) => checkedMap[String(item.id)] || (item.id === id && isChecked)
+    );
+    onSelectionChange?.(selected);
   };
 
   const toggleExpand = (id: string) => {
@@ -124,8 +159,6 @@ const FilterTree: React.FC<FilterTreeProps> = ({
     setShowAll((prev) => !prev);
   };
 
-  const visibleRootNodes = showAll ? treeData : treeData.slice(0, maxVisibleRoot);
-
   const TreeNode: React.FC<{
     node: FilterTreeNode;
     expanded: boolean;
@@ -135,7 +168,6 @@ const FilterTree: React.FC<FilterTreeProps> = ({
     onCheckboxChange: (id: string, state: CheckboxState) => void;
   }> = ({ node, expanded, checked, indeterminate, onToggleExpand, onCheckboxChange }) => {
     const checkboxState = indeterminate ? 'indeterminate' : checked ? 'checked' : 'empty';
-
     return (
       <div className={styles.node}>
         <Checkbox
@@ -164,6 +196,32 @@ const FilterTree: React.FC<FilterTreeProps> = ({
     );
   };
 
+  if (isFlatMode) {
+    const visibleItems = showAll ? flatData : flatData.slice(0, maxVisible);
+    return (
+      <div className={styles.filterTree}>
+        <div className={styles.tree}>
+          {visibleItems.map((item) => (
+            <div key={item.id} className={styles.node}>
+              <Checkbox
+                state={checkedMap[String(item.id)] ? 'checked' : 'empty'}
+                onChange={(newState) => handleCheckboxChangeFlat(item.id, newState)}
+                label={item.name}
+              />
+            </div>
+          ))}
+          {flatData.length > maxVisible && (
+            <button type='button' className={styles.toggleButton} onClick={toggleShowAll}>
+              {showAll ? collapseText : showAllText}
+              <Icon name={showAll ? 'chevronUp' : 'chevronDown'} />
+            </button>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  const visibleRootNodes = showAll ? treeData : treeData.slice(0, maxVisible);
   return (
     <div className={styles.filterTree}>
       <div className={styles.tree}>
@@ -175,12 +233,12 @@ const FilterTree: React.FC<FilterTreeProps> = ({
             checked={checkedMap[node.id] || false}
             indeterminate={indeterminateMap[node.id] || false}
             onToggleExpand={node.children ? () => toggleExpand(node.id) : undefined}
-            onCheckboxChange={handleCheckboxChange}
+            onCheckboxChange={handleCheckboxChangeTree}
           />
         ))}
-        {treeData.length > maxVisibleRoot && (
+        {treeData.length > maxVisible && (
           <button type='button' className={styles.toggleButton} onClick={toggleShowAll}>
-            {showAll ? 'Свернуть' : 'Все категории'}
+            {showAll ? collapseText : showAllText}
             <Icon name={showAll ? 'chevronUp' : 'chevronDown'} />
           </button>
         )}
