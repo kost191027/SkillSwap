@@ -1,0 +1,26 @@
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import MainPage from '../pages/MainPage';
+import ProfilePage from '../pages/ProfilePage';
+import LoginPage from '../pages/LoginPage';
+import RegisterPage from '../pages/RegisterPage';
+import FavoritesPage from '../pages/FavoritesPage';
+import PageNotFound from '../pages/PageNotFound';
+import SkillPage from '../pages/SkillPage';
+import ErrorPage from '../pages/ErrorPage';
+
+const AppRouter = () => (
+  <BrowserRouter>
+    <Routes>
+      <Route path='/' element={<MainPage />} />
+      <Route path='/login' element={<LoginPage />} />
+      <Route path='/register' element={<RegisterPage />} />
+      <Route path='/profile' element={<ProfilePage />} />
+      <Route path='/favorites' element={<FavoritesPage />} />
+      <Route path='/skill/:id' element={<SkillPage />} />
+      <Route path='/error' element={<ErrorPage />} />
+      <Route path='*' element={<PageNotFound />} />
+    </Routes>
+  </BrowserRouter>
+);
+
+export default AppRouter;
