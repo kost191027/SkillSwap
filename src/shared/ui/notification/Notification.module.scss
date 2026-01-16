@@ -19,7 +19,7 @@
 .text {
   font-size: 1.25rem;
   font-family: var(--font-jost), serif;
-  font-variation-settings: "wght" 500;
+  font-variation-settings: 'wght' 500;
   color: var(--color-text);
   flex-grow: 1;
   white-space: nowrap;
@@ -50,7 +50,9 @@
   padding: 0 0.75rem;
   font-size: 0.75rem;
   font-family: var(--font-roboto), serif;
-  font-variation-settings: "wght" 400, "wdth" 100;
+  font-variation-settings:
+    'wght' 400,
+    'wdth' 100;
   cursor: pointer;
   transition: background 0.2s;
   z-index: 2;

@@ -32,7 +32,9 @@
 .labelText {
   font-family: var(--font-roboto), serif;
   font-size: 1rem;
-  font-variation-settings: "wght" 400, "wdth" 100;
+  font-variation-settings:
+    'wght' 400,
+    'wdth' 100;
   color: var(--color-text);
   flex-grow: 1;
 }
