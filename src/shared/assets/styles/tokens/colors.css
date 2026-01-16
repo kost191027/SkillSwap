@@ -1,0 +1,23 @@
+:root {
+  --color-text: #253017;
+  --color-caption: #69735D;
+  --color-disabled-text: #9CA197;
+  --color-toggle: #B2B9A9;
+  --color-disabled: #E4E8DF;
+  --color-card: #FFFFFF;
+  --color-input: #FFFFFF;
+  --color-text-link: #508826;
+  --color-button-pressed: #508826;
+  --color-accent: #ABD27A;
+  --color-button-hover: #DEEBC5;
+  --color-background: #F9FAF7;
+  --color-alarm: #E0796E;
+  --color-error: #BF3920;
+  --color-tag-business: #EEE7F7;
+  --color-tag-creation: #F7E7F2;
+  --color-tag-langs: #EBE5C5;
+  --color-tag-education: #E7F2F6;
+  --color-tag-home: #F7EBE5;
+  --color-tag-health: #E9F7E7;
+  --color-tag-plus: #E8ECF7;
+}
