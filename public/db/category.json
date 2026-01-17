@@ -2,39 +2,39 @@
   "categories": [
     {
       "id": 1,
-      "name": "Технологии и IT",
-      "color": "var(--color-tag-tech)",
-      "icon": "cpu"
+      "name": "Бизнес и карьера",
+      "color": "business",
+      "icon": "briefcase"
     },
     {
       "id": 2,
-      "name": "Спорт и активность",
-      "color": "var(--color-tag-sports)",
-      "icon": "dumbbell"
+      "name": "Творчество и искусство",
+      "color": "creation",
+      "icon": "palette"
     },
     {
       "id": 3,
-      "name": "Путешествия и культура",
-      "color": "var(--color-tag-travel)",
-      "icon": "globe-2"
+      "name": "Иностранные языки",
+      "color": "langs",
+      "icon": "global"
     },
     {
       "id": 4,
-      "name": "Финансы и инвестиции",
-      "color": "var(--color-tag-finance)",
-      "icon": "trending-up"
+      "name": "Образование и развитие",
+      "color": "education",
+      "icon": "book"
     },
     {
       "id": 5,
-      "name": "Психология и отношения",
-      "color": "var(--color-tag-psychology)",
-      "icon": "brain"
+      "name": "Дом и уют",
+      "color": "home",
+      "icon": "home"
     },
     {
       "id": 6,
-      "name": "Кулинария и гастрономия",
-      "color": "var(--color-tag-food)",
-      "icon": "utensils"
+      "name": "Здоровье и лайфстайл",
+      "color": "health",
+      "icon": "lifestyle"
     }
   ],
   "subcategories": [
