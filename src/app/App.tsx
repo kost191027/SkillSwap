@@ -1,3 +1,5 @@
+import AppRouter from "./AppRouter";
+
 export function App() {
-  return <div>Welcome to SkillSwap!</div>;
+  return <AppRouter />;
 }
