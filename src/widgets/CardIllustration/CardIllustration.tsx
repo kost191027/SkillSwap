@@ -19,33 +19,33 @@ export interface CardIllustrationProps {
     width?: number;
     height?: number;
   };
-  
+
   /**
    * Заголовок карточки
    * @type {string}
    */
   title: string;
-  
+
   /**
    * Описание карточки
    * @type {string}
    */
   description: string;
-  
+
   /**
    * Выравнивание контента
    * @default 'center'
    * @type {'left' | 'right' | 'center'}
    */
   align?: 'left' | 'right' | 'center';
-  
+
   /**
    * Интервалы между элементами
    * @default 'normal'
    * @type {'normal' | 'compact'}
    */
   spacing?: 'normal' | 'compact';
-  
+
   /**
    * Дополнительные CSS-классы для корневого элемента
    * @type {string}
@@ -56,7 +56,7 @@ export interface CardIllustrationProps {
 
 /**
  * Компонент карточки с иллюстрацией, заголовком и описанием
- * 
+ *
  * @param {CardIllustrationProps} props - Свойства компонента
  * @returns {JSX.Element} Отрендеренная карточка
  */
@@ -72,7 +72,7 @@ export const CardIllustration: React.FC<CardIllustrationProps> = ({
   // Объединяем стили по умолчанию, выравнивание, интервалы и пользовательские классы
   const containerClasses = [styles.container, styles[align], styles[spacing], className]
     .filter(Boolean) // Удаляем пустые значения
-    .join(' ');        // Объединяем в строку через пробел
+    .join(' '); // Объединяем в строку через пробел
 
   return (
     <div className={containerClasses}>
@@ -84,7 +84,7 @@ export const CardIllustration: React.FC<CardIllustrationProps> = ({
           width={image.width}
           height={image.height}
           className={styles.image}
-          loading="lazy" // Отложенная загрузка изображения
+          loading='lazy' // Отложенная загрузка изображения
         />
       </div>
 
@@ -94,7 +94,7 @@ export const CardIllustration: React.FC<CardIllustrationProps> = ({
         <Text variant={'h2'} className={styles.title}>
           {title}
         </Text>
-        
+
         {/* Описание карточки */}
         <Text variant={'body'} className={styles.description}>
           {description}
