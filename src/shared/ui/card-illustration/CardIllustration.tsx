@@ -1,5 +1,5 @@
 import React from 'react';
-import { Text } from '../../shared/ui/text';
+import { Text } from '../text';
 import styles from './CardIllustration.module.css';
 
 /**

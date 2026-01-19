@@ -1,0 +1,58 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 400px;
+}
+
+.socialButton {
+  margin: 0;
+}
+
+.formField {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.label {
+  color: #253017;
+  font-weight: 400;
+  font-size: 16px;
+  font-family: 'Roboto', 'Segoe UI', arial, sans-serif;
+}
+
+.nextButton {
+  margin: 0;
+  margin-top: 8px;
+  background-color: #abd27a ;
+  border-color: #abd27a;
+  color: #253017;
+}
+
+.nextButton:not([disabled]):hover {
+  background-color: #deebc5;
+  border-color: #deebc5;
+}
+
+.errorMessage {
+  color: #ff4d4f;
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.divider::before,
+.divider::after {
+  flex: 1;
+  margin: 4px;
+  border: 1px solid #e4e8df;
+  content: '';
+}
+
