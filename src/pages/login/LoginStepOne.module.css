@@ -1,0 +1,40 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.stepsContainer {
+  margin: 24px auto;
+  text-align: center;
+}
+
+.contentWrapper {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.illustrationBlock,
+.formBlock {
+  width: 556px;
+  height: 692px;
+}
+
+/* Адаптивность: на мобильных устройствах делаем блоки полноширинными */
+@media (max-width: 1180px) {
+  .contentWrapper {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .illustrationBlock,
+  .formBlock {
+    width: 100%;
+    max-width: 556px;
+  }
+}
