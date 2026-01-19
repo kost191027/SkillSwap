@@ -1,14 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { LoginStepOne } from './LoginStepOne';
+import { RegisterStepOne } from './RegisterStepOne';
 
 
 // Тип пропсов для стори
-type Story = StoryObj<typeof LoginStepOne>;
+type Story = StoryObj<typeof RegisterStepOne>;
 
 
-const meta: Meta<typeof LoginStepOne> = {
-  title: 'Pages/LoginStepOne',
-  component: LoginStepOne,
+const meta: Meta<typeof RegisterStepOne> = {
+  title: 'Pages/RegisterStepOne',
+  component: RegisterStepOne,
   tags: ['autodocs'],
   argTypes: {
     formData: {

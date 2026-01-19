@@ -7,7 +7,7 @@ import type { CardIllustrationProps } from './CardIllustration';
  * Описывают компонент и его возможные настройки
  */
 const meta: Meta<CardIllustrationProps> = {
-  title: 'Widgets/CardIllustration',
+  title: 'components/CardIllustration',
   component: CardIllustration,
   parameters: {
     layout: 'centered',

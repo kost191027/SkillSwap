@@ -3,6 +3,8 @@ import { Button } from '../button';
 import { TextInput } from '../textinput/TextInput';
 import { Icon } from '../icons';
 import styles from './CardFirstStepRegistration.module.css';
+import googleIcon from '../../assets/Google.png';
+import appleIcon from '../../assets/Apple.png';
 
 /**
  * Пропсы компонента CardFirstStepRegistration
@@ -67,26 +69,36 @@ export const CardFirstStepRegistration: React.FC<CardFirstStepRegistrationProps>
   return (
     <div className={styles.container}>
       {/* Кнопка входа через Google */}
-      <Button
-        variant="secondary"
-        children="Продолжить с Google"
-        size="full"                
-        onClick={handleGoogleClick}
-        className={styles.socialButton}
-        // TODO: добавить иконку Google слева
-        // TODO: добавить параметр для цвета окантовки (#69735D)
-      />
+			{/* TODO: добавить параметр для цвета окантовки (#69735D)*/}
+			<Button
+  			variant="secondary"
+  			size="full"
+  			onClick={handleGoogleClick}
+  			className={styles.socialButton}
+			>
+  			<img
+    			src={googleIcon}
+    			alt="Google logo"
+    			style={{ width: 24, height: 24, marginRight: 0 }}
+  			/>
+  			Продолжить с Google
+			</Button>
       
       {/* Кнопка входа через Apple */}
+			{/* TODO: добавить параметр для цвета окантовки (#69735D)*/}
       <Button
-        variant="secondary"
-        children="Продолжить с Apple"
+        variant="secondary"        
         size="full"         
         onClick={handleAppleClick}
         className={styles.socialButton}
-        // TODO: добавить иконку Apple слева
-        // TODO: добавить параметр для цвета окантовки (#69735D)
-      />
+				>
+  			<img
+    			src={appleIcon}
+    			alt="Apple logo"
+    			style={{ width: 24, height: 24, marginRight: 0 }}
+  			/>
+  			Продолжить с Apple
+      </Button>
 
       {/* Разделитель с текстом "или" */}
       <div className={styles.divider}>

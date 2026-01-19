@@ -3,13 +3,13 @@ import { HeaderLogin } from '../../shared/ui/header-login/HeaderLogin';
 import StepsIndicator from '../../shared/ui/steps-indicator/StepsIndicator';
 import { CardFirstStepRegistration } from '../../shared/ui/card-first-step-registration/CardFirstStepRegistration';
 import { CardIllustration } from '../../shared/ui/card-illustration/CardIllustration';
-import styles from './LoginStepOne.module.css';
+import styles from './RegisterStepOne.module.css';
 
 /**
- * Интерфейс пропсов для компонента LoginStepOne
+ * Интерфейс пропсов для компонента RegisterStepOne
  * Описывает все входные параметры, необходимые для работы компонента
  */
-interface LoginStepOneProps {
+interface RegisterStepOneProps {
   // Данные формы регистрации
   // Содержит текущие значения полей email и password
   formData: {
@@ -51,10 +51,10 @@ interface LoginStepOneProps {
  *    - Левая колонка: форма ввода данных (email и пароль)
  *    - Правая колонка: иллюстрация с приветственным текстом
  *
- * @param {LoginStepOneProps} props - Пропсы компонента
+ * @param {RegisterStepOneProps} props - Пропсы компонента
  * @returns {JSX.Element} Отрендеренная страница первого шага регистрации
  */
-export const LoginStepOne: React.FC<LoginStepOneProps> = ({
+export const RegisterStepOne: React.FC<RegisterStepOneProps> = ({
   formData,
   errors,
   onLogoClick,
