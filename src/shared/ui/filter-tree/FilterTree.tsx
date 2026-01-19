@@ -17,6 +17,8 @@ export interface FilterTreeProps {
 
   showAllText?: string;
   collapseText?: string;
+
+  resetKey?: number;
 }
 
 const FilterTree: React.FC<FilterTreeProps> = ({
@@ -27,6 +29,7 @@ const FilterTree: React.FC<FilterTreeProps> = ({
   onSelectionChange,
   showAllText = 'Все категории',
   collapseText = 'Свернуть',
+  resetKey,
 }) => {
   const [treeData, setTreeData] = useState<FilterTreeNode[]>([]);
   const [flatData, setFlatData] = useState<{ id: number; name: string }[]>([]);
@@ -69,6 +72,17 @@ const FilterTree: React.FC<FilterTreeProps> = ({
         .catch((err) => console.error('Failed to load filter data:', err));
     }
   }, [url, categoryUrl, skillsUrl, isFlatMode, isTreeMode]);
+
+  useEffect(() => {
+    if (resetKey === undefined) return;
+
+    setCheckedMap({});
+    setIndeterminateMap({});
+    setExpandedMap({});
+    setShowAll(false);
+
+    onSelectionChange?.([]);
+  }, [resetKey]); //игнорируем отсутствие onSelectionChange
 
   const findNodeById = (nodes: FilterTreeNode[], id: string): FilterTreeNode | null => {
     for (const node of nodes) {
@@ -155,8 +169,41 @@ const FilterTree: React.FC<FilterTreeProps> = ({
     setExpandedMap((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
+  // const toggleShowAll = () => {
+  //   setShowAll((prev) => !prev);
+  // };
+  //доработка для разворачивания всех узлов
+  const buildExpandedMapForAll = (nodes: FilterTreeNode[]) => {
+    const map: Record<string, boolean> = {};
+
+    const walk = (items: FilterTreeNode[]) => {
+      items.forEach((node) => {
+        if (node.children?.length) {
+          map[node.id] = true;
+          walk(node.children);
+        }
+      });
+    };
+
+    walk(nodes);
+    return map;
+  };
+
   const toggleShowAll = () => {
-    setShowAll((prev) => !prev);
+    setShowAll((prev) => {
+      const next = !prev;
+
+      if (next) {
+        // раскрываем всё дерево
+        const expanded = buildExpandedMapForAll(treeData);
+        setExpandedMap(expanded);
+      } else {
+        // сворачиваем всё
+        setExpandedMap({});
+      }
+
+      return next;
+    });
   };
 
   const TreeNode: React.FC<{
@@ -236,12 +283,18 @@ const FilterTree: React.FC<FilterTreeProps> = ({
             onCheckboxChange={handleCheckboxChangeTree}
           />
         ))}
-        {treeData.length > maxVisible && (
+        {/* {treeData.length > maxVisible && (
           <button type='button' className={styles.toggleButton} onClick={toggleShowAll}>
             {showAll ? collapseText : showAllText}
             <Icon name={showAll ? 'chevronUp' : 'chevronDown'} />
           </button>
-        )}
+        )} */}
+        {
+          <button type='button' className={styles.toggleButton} onClick={toggleShowAll}>
+            {showAll ? collapseText : showAllText}
+            <Icon name={showAll ? 'chevronUp' : 'chevronDown'} />
+          </button>
+        }
       </div>
     </div>
   );
