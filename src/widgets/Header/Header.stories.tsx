@@ -47,6 +47,9 @@ export const Unauthenticated: Story = {
   args: {
     isAuth: false,
     showSearch: true,
+    showMenu: true,
+    compactActions: false,
+    pushToLeft: true,
     searchValue: '',
   },
 };
@@ -56,6 +59,9 @@ export const Authenticated: Story = {
   args: {
     isAuth: true,
     showSearch: true,
+    showMenu: true,
+    compactActions: false,
+    pushToLeft: true,
     searchValue: '',
   },
 };
@@ -64,6 +70,9 @@ export const AuthenticatedNoSearch: Story = {
   args: {
     isAuth: true,
     showSearch: false,
+    showMenu: true,
+    pushToLeft: true,
+    compactActions: false,
   },
 };
 
@@ -71,5 +80,18 @@ export const UnauthenticatedNoSearch: Story = {
   args: {
     isAuth: false,
     showSearch: false,
+    showMenu: true,
+    pushToLeft: true,
+    compactActions: false,
+  },
+};
+
+export const LoginMode: Story = {
+  args: {
+    isAuth: false,
+    showSearch: false,
+    showMenu: false,
+    pushToLeft: false,
+    compactActions: true,
   },
 };

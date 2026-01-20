@@ -10,28 +10,38 @@ import styles from './Header.module.scss';
 export interface HeaderProps {
   isAuth?: boolean;
   showSearch?: boolean;
+  showMenu?: boolean;
   onSearchChange?: (value: string) => void;
   searchValue?: string;
   notificationsCount?: number;
   onLogout?: () => void;
+  pushToLeft?: boolean;
+  compactActions?: boolean;
+  onCompactActionClick?: () => void;
 }
 
 const Header: React.FC<HeaderProps> = ({
   isAuth = false,
-  showSearch = false,
+  showSearch = true,
+  showMenu = true,
   onSearchChange,
+  pushToLeft = true,
+  compactActions = false,
   searchValue = '',
+  onCompactActionClick,
 }) => {
   return (
     <header className={styles.header}>
-      <div className={styles.container}>
+      <div className={`${styles.container} ${!pushToLeft ? styles.isWide : ''}`}>
         <div className={styles.logo}>
           <Logo />
         </div>
 
-        <div className={styles.nav}>
-          <NavMenu />
-        </div>
+        {showMenu && (
+          <div className={styles.nav}>
+            <NavMenu />
+          </div>
+        )}
 
         {showSearch && (
           <div className={styles.search}>
@@ -44,7 +54,11 @@ const Header: React.FC<HeaderProps> = ({
         )}
 
         <div className={styles.actions}>
-          {!isAuth ? (
+          {compactActions ? (
+            <Button variant='tertiary' onClick={onCompactActionClick} hasIcon iconName='cross'>
+              Закрыть
+            </Button>
+          ) : !isAuth ? (
             <>
               <div className={styles.iconGroup}>
                 <Icon name='moon' className={styles.icon} />
