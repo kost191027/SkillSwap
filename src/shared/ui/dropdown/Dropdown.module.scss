@@ -28,8 +28,11 @@
   cursor: pointer;
   transition: border-color 0.2s;
   height: 3rem;
-
   z-index: 2;
+
+  &.isOpen {
+    z-index: 4;
+  }
 }
 
 .input,
@@ -84,14 +87,17 @@
   top: 23px;
   left: 0;
   right: 0;
-  padding: 3.5rem 0 0.5rem;
+  padding: 3.5rem 0 0.5rem 0.25rem;
   background: var(--color-card);
   border: 1px solid var(--color-caption);
   border-radius: 0.75rem;
   max-height: 10.5rem;
   overflow-y: auto;
-  padding-right: 0.25rem;
   z-index: 1;
+
+  &.isOpen {
+    z-index: 3;
+  }
 }
 
 .options {

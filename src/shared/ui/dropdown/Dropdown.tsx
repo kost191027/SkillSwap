@@ -88,7 +88,7 @@ const Dropdown: React.FC<DropdownProps> = ({
     <div className={`${styles.dropdown} ${className}`} ref={dropdownRef}>
       {label && <label className={styles.label}>{label}</label>}
       <div
-        className={`${styles.control} ${disabled ? styles.disabled : ''}`}
+        className={`${styles.control} ${disabled ? styles.disabled : ''} ${isOpen ? styles.isOpen : ''}`}
         onClick={handleInputClick}
       >
         {isSearchable ? (
@@ -123,7 +123,7 @@ const Dropdown: React.FC<DropdownProps> = ({
       </div>
 
       {isOpen && (
-        <div className={styles.menu}>
+        <div className={`${styles.menu} ${styles.isOpen}`}>
           <div className={styles.options}>
             {filteredOptions.length > 0 ? (
               filteredOptions.map((option) => (
