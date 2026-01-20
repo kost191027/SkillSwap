@@ -36,15 +36,7 @@ function SkillDescription({
   isOwner = false,
   requestSent = false,
 }: SkillDescriptionProps) {
-  const imageUrls =
-    skill.images && skill.images.length > 0
-      ? skill.images.map((img) => (img.startsWith('http') ? img : `/skills/${img}`))
-      : [
-          '/skills/skill-1.jpg',
-          '/skills/skill-2.jpg',
-          '/skills/skill-3.jpg',
-          '/skills/skill-4.jpg',
-        ].slice(0, 4);
+  const imageUrls = skill.images || [];
 
   return (
     <div className={styles.skillCard}>

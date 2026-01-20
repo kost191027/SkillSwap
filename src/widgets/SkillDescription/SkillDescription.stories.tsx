@@ -30,10 +30,10 @@ const defaultSkill = {
   subcategory: 'Музыка и звук',
   userId: 123,
   images: [
-    '/skills/skill-1.jpg',
-    '/skills/skill-2.jpg',
-    '/skills/skill-3.jpg',
-    '/skills/skill-4.jpg',
+    'https://images.unsplash.com/photo-1519892300165-cb5542fb47c7?w=800&auto=format&fit=crop',
+    'https://images.unsplash.com/photo-1545235617-9465d2a55698?w-800&auto=format&fit=crop',
+    'https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=800&auto=format&fit=crop',
+    'https://images.unsplash.com/photo-1516924962500-2b4b3b99ea02?w=800&auto=format&fit=crop',
   ],
 };
 
@@ -84,6 +84,11 @@ export const WithLongDescription: Story = {
       name: 'Вязание свитеров',
       description:
         'Создаю теплые и стильные свитера ручной работы. Использую натуральные материалы: шерсть мериноса, альпаку, кашемир. Работаю в различных техниках: реглана, круговая вязка, жаккардовые узоры. Могу сделать свитер по вашим меркам с индивидуальным дизайном. Среднее время изготовления - 2-3 недели в зависимости от сложности. Также провожу мастер-классы для начинающих.',
+      images: [
+        'https://images.unsplash.com/photo-1534960680480-ca9853707c10?w=800&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1525351484163-7529414344d8?w=800&auto=format&fit=crop',
+      ],
     },
     isLiked: true,
     isOwner: false,
