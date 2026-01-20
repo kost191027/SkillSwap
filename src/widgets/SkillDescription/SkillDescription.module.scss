@@ -20,7 +20,7 @@
   justify-content: flex-end;
   align-content: flex-end;
   padding: 10px;
-  gap: 0px 4px;
+  gap: 0 4px;
   width: 916px;
   height: 24px;
   top: 24px;
@@ -34,20 +34,24 @@
   align-items: center;
   justify-content: center;
 }
+//
+//.likeIcon {
+//  width: 25px;
+//  height: 25px;
+//  stroke: #69735d; // Управляем stroke для иконки Like
+//  transition: stroke 0.2s ease;
+//
+//  &:hover {
+//    stroke: #253017;
+//  }
+//}
 
-.likeIcon {
-  width: 25px;
-  height: 25px;
-  stroke: #69735d; // Управляем stroke для иконки Like
-  transition: stroke 0.2s ease;
+//.likeIconActive {
+//  stroke: #253017 !important; // Активный цвет для stroke
+//}
 
-  &:hover {
-    stroke: #253017;
-  }
-}
-
-.likeIconActive {
-  stroke: #253017 !important; // Активный цвет для stroke
+.iconActive {
+  color: var(--color-accent); // Активный цвет для stroke
 }
 
 .shareButton {
@@ -58,17 +62,17 @@
   align-items: center;
   justify-content: center;
 }
-
-.shareIcon {
-  width: 24px;
-  height: 24px;
-  fill: #69735d;
-  transition: fill 0.2s ease;
-
-  &:hover {
-    fill: #253017;
-  }
-}
+//
+//.shareIcon {
+//  width: 24px;
+//  height: 24px;
+//  fill: #69735d;
+//  transition: fill 0.2s ease;
+//
+//  &:hover {
+//    fill: #253017;
+//  }
+//}
 
 .moreButton {
   background: none;

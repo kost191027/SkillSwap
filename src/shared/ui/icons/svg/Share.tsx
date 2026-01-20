@@ -1,5 +1,5 @@
 import type { SVGProps } from 'react';
-const SvgShare = (props: SVGProps<SVGSVGElement>) => (
+const SvgShare= ({ isFilled, ...props }: SVGProps<SVGSVGElement> & { isFilled?: boolean }) =>  (
   <svg
     xmlns='http://www.w3.org/2000/svg'
     width='1em'

@@ -1,7 +1,8 @@
-import { Like } from '../../shared/ui/icons/svg';
-import { Share } from '../../shared/ui/icons/svg';
-import { MoreSquare } from '../../shared/ui/icons/svg';
+// import { Like } from '../../shared/ui/icons/svg';
+// import { Share } from '../../shared/ui/icons/svg';
+// import { MoreSquare } from '../../shared/ui/icons/svg';
 import { Button } from '../../shared/ui/button';
+import { Icon } from '../../shared/ui/icons';
 import ImageSlider from '../../shared/ui/ImageSlider/ImageSlider';
 import styles from './SkillDescription.module.scss';
 
@@ -47,7 +48,8 @@ function SkillDescription({
           onClick={() => onLike(skill.id)}
           aria-label={isLiked ? 'Убрать из избранного' : 'Добавить в избранное'}
         >
-          <Like className={`${styles.likeIcon} ${isLiked ? styles.likeIconActive : ''}`} />
+          {/*<Like className={`${styles.likeIcon} ${isLiked ? styles.likeIconActive : ''}`} />*/}
+          <Icon name='like' className={`${isLiked ? styles.iconActive : ''}`} isFilled={isLiked} />
         </button>
 
         <button
@@ -56,7 +58,8 @@ function SkillDescription({
           onClick={() => onShare(skill.id)}
           aria-label='Поделиться навыком'
         >
-          <Share className={styles.shareIcon} />
+          {/*<Share className={styles.shareIcon} />*/}
+          <Icon name='share' />
         </button>
 
         <button
@@ -65,7 +68,8 @@ function SkillDescription({
           onClick={() => onMoreOptions?.(skill.id)}
           aria-label='Дополнительные опции'
         >
-          <MoreSquare className={styles.moreIcon} />
+          {/*<MoreSquare className={styles.moreIcon} />*/}
+          <Icon name='moreSquare' />
         </button>
       </div>
 
@@ -86,7 +90,10 @@ function SkillDescription({
               <Button
                 disabled={requestSent}
                 onClick={() => onMoreDetails(skill.id)}
-                variant='primary'
+                variant={requestSent ? 'secondary' : 'primary'}
+                hasIcon={!!requestSent}
+                iconPosition='left'
+                iconName='clock'
                 children={requestSent ? 'Обмен предложен' : 'Предложить обмен'}
                 size='full'
                 className={styles.exchangeButton}
