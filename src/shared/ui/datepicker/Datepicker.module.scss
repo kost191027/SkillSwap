@@ -23,10 +23,9 @@
     cursor: pointer;
     transition: border-color 0.2s ease;
     height: 3rem;
-    width: 100%;
+    box-sizing: border-box;
 
     .input {
-      flex: 0 1 100px;
       border: none;
       outline: none;
       font-family: var(--font-roboto), serif;
@@ -37,6 +36,7 @@
       color: var(--color-text);
       background: transparent;
       cursor: pointer;
+      min-width: 0;
 
       &::placeholder {
         color: var(--color-caption);
