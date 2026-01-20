@@ -1,0 +1,6166 @@
+./app/App.tsx
+
+
+
+./app/AppRouter.tsx
+
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import MainPage from '../pages/MainPage';
+import ProfilePage from '../pages/ProfilePage';
+import LoginPage from '../pages/LoginPage';
+import RegisterPage from '../pages/RegisterPage';
+import FavoritesPage from '../pages/FavoritesPage';
+import PageNotFound from '../pages/PageNotFound';
+import SkillPage from '../pages/SkillPage';
+import ErrorPage from '../pages/ErrorPage';
+
+const AppRouter = () => (
+  <BrowserRouter>
+    <Routes>
+      <Route path='/' element={<MainPage />} />
+      <Route path='/login' element={<LoginPage />} />
+      <Route path='/register' element={<RegisterPage />} />
+      <Route path='/profile' element={<ProfilePage />} />
+      <Route path='/favorites' element={<FavoritesPage />} />
+      <Route path='/skill/:id' element={<SkillPage />} />
+      <Route path='/error' element={<ErrorPage />} />
+      <Route path='*' element={<PageNotFound />} />
+    </Routes>
+  </BrowserRouter>
+);
+
+export default AppRouter;
+
+
+./main.tsx
+
+import { createRoot } from 'react-dom/client';
+import { StrictMode } from 'react';
+import AppRouter from './app/AppRouter';
+
+import './app/styles/global.css';
+
+
+import './shared/assets/styles/tokens/colors.css';
+import './shared/assets/styles/tokens/typography.css';
+import './shared/assets/styles/fonts.css';
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <AppRouter />
+  </StrictMode>
+);
+
+
+./pages/ErrorPage.tsx
+
+const ErrorPage = () => <div>500 Error Page</div>;
+export default ErrorPage;
+
+
+./pages/FavoritesPage.tsx
+
+const FavoritesPage = () => <div>Favorites Page</div>;
+export default FavoritesPage;
+
+
+./pages/login/LoginPageView.stories.tsx
+
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { LoginPageView } from './LoginPageView';
+
+type Story = StoryObj<typeof LoginPageView>;
+
+const meta: Meta<typeof LoginPageView> = {
+  title: 'Pages/LoginPageView',
+  component: LoginPageView,
+  tags: ['autodocs'],
+  argTypes: {
+    formData: { control: 'object' },
+    errors: { control: 'object' },
+    onLogoClick: { action: 'logoClick' },
+    onClose: { action: 'close' },
+    onChange: { action: 'onChange' },
+    onSubmit: { action: 'onSubmit' },
+    onRegisterClick: { action: 'onRegisterClick' },
+  },
+};
+
+export default meta;
+
+export const EmptyForm: Story = {
+  args: {
+    formData: {},
+    errors: {},
+    onChange: () => {},
+    onSubmit: () => {},
+  },
+};
+
+export const ErrorWrongLogPass: Story = {
+  args: {
+    formData: { email: 'test@gmail.ru', password: '123' },
+    errors: {
+      common: 'Email или пароль неверны. Проверьте данные и попробуйте снова',
+    },
+    onChange: () => {},
+    onSubmit: () => {},
+  },
+};
+
+
+./pages/login/LoginPageView.tsx
+
+import React from 'react';
+import { HeaderLogin } from '../../shared/ui/header-login/HeaderLogin';
+import { CardIllustration } from '../../shared/ui/card-illustration/CardIllustration';
+import { Button } from '../../shared/ui/button';
+import { TextInput } from '../../shared/ui/textinput/TextInput';
+import { Text } from '../../shared/ui/text';
+
+import googleIcon from '../../shared/assets/Google.png';
+import appleIcon from '../../shared/assets/Apple.png';
+
+import styles from './LoginPageView.module.css';
+export type LoginFormData = {
+  email?: string;
+  password?: string;
+};
+
+export type LoginErrors = {
+  email?: string;
+  password?: string;
+  common?: string;
+};
+
+interface LoginPageViewProps {
+  formData: LoginFormData;
+  errors?: LoginErrors;
+
+  onLogoClick?: () => void;
+  onClose?: () => void;
+
+  onChange: (data: LoginFormData) => void;
+  onSubmit: () => void;
+  onRegisterClick?: () => void;
+}
+
+export const LoginPageView: React.FC<LoginPageViewProps> = ({
+  formData,
+  errors,
+  onLogoClick,
+  onClose,
+  onChange,
+  onSubmit,
+  onRegisterClick,
+}) => {
+  return (
+    <div className={styles.page}>
+      <HeaderLogin onLogoClick={onLogoClick} onClose={onClose} />
+
+      <div className={styles.pageTitle}>
+       <Text variant="h2">Вход</Text>
+      </div>
+
+      <div className={styles.contentWrapper}>
+        <div className={styles.card}>
+          <div className={styles.formContainer}>
+            <Button variant="secondary" size="full" type="button" className={styles.socialButton}>
+              <img src={googleIcon} alt="Google logo" className={styles.socialIcon} />
+              Продолжить с Google
+            </Button>
+
+            <Button variant="secondary" size="full" type="button" className={styles.socialButton}>
+              <img src={appleIcon} alt="Apple logo" className={styles.socialIcon} />
+              Продолжить с Apple
+            </Button>
+
+            <div className={styles.divider}>
+              <span>или</span>
+            </div>
+
+            <div className={styles.field}>
+              <TextInput
+                type="text"
+                label="Email"
+                placeholder="Введите email"
+                value={formData.email || ''}
+                onChange={(value: string) => onChange({ ...formData, email: value })}
+                className={errors?.email ? styles.errorInput : ''}
+                aria-invalid={Boolean(errors?.email)}
+              />
+              {errors?.email && <span className={styles.errorMessage}>{errors.email}</span>}
+            </div>
+
+            <div className={styles.field}>
+              <TextInput
+                label="Пароль"
+                placeholder="Введите ваш пароль"
+                type="password"
+                value={formData.password || ''}
+                onChange={(value: string) => onChange({ ...formData, password: value })}
+                error={errors?.password || errors?.common}
+              />
+            </div>
+
+            <Button
+              variant="primary"
+              size="full"
+              type="button"
+              onClick={onSubmit}
+              className={styles.loginButton}
+            >
+              Войти
+            </Button>
+
+            <button type="button" className={styles.registerLink} onClick={onRegisterClick}>
+              Зарегистрироваться
+            </button>
+          </div>
+        </div>
+
+        <div className={styles.card}>
+          <div className={styles.illustrationInner}>
+            <CardIllustration
+              image={{
+                src: '/src/shared/assets/light-bulb.png',
+                alt: 'Иллюстрация: идея',
+                width: 300,
+                height: 300,
+              }}
+              title="С возвращением в SkillSwap!"
+              description="Обменивайтесь знаниями и навыками с другими людьми"
+              align="center"
+              spacing="normal"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+
+./pages/LoginPage.tsx
+
+import { useState } from 'react';
+import { LoginPageView } from './login/LoginPageView';
+
+const LoginPage = () => {
+  const [formData, setFormData] = useState<{ email?: string; password?: string }>({
+    email: '',
+    password: '',
+  });
+
+  return (
+    <LoginPageView
+      formData={formData}
+      errors={{}}
+      onChange={setFormData}
+      onSubmit={() => {}}
+      onRegisterClick={() => {}}
+      onLogoClick={() => {}}
+      onClose={() => {}}
+    />
+  );
+};
+
+export default LoginPage;
+
+
+./pages/MainPage.tsx
+
+const MainPage = () => <div> Main Page (Catalog)</div>;
+export default MainPage;
+
+
+./pages/PageNotFound.tsx
+
+const PageNotFound = () => <div>404 Page Not Found</div>;
+export default PageNotFound;
+
+
+./pages/ProfilePage.tsx
+
+const ProfilePage = () => <div>Profile Page</div>;
+export default ProfilePage;
+
+
+./pages/register/RegisterStepOne.stories.tsx
+
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { RegisterStepOne } from './RegisterStepOne';
+
+
+// Тип пропсов для стори
+type Story = StoryObj<typeof RegisterStepOne>;
+
+
+const meta: Meta<typeof RegisterStepOne> = {
+  title: 'Pages/RegisterStepOne',
+  component: RegisterStepOne,
+  tags: ['autodocs'],
+  argTypes: {
+    formData: {
+      control: 'object',
+      description: 'Данные формы регистрации (email, password)',
+    },
+    errors: {
+      control: 'object',
+      description: 'Ошибки валидации полей',
+    },
+    onLogoClick: {
+      action: 'logoClick',
+      description: 'Обработчик клика по логотипу',
+    },
+    onClose: {
+      action: 'close',
+      description: 'Обработчик закрытия страницы',
+    },
+    onChange: {
+      action: 'formChange',
+      description: 'Обработчик изменения данных формы',
+    },
+    onNext: {
+      action: 'nextStep',
+      description: 'Обработчик перехода к следующему шагу',
+    },
+  },
+};
+
+export default meta;
+
+// Базовая история (без ошибок)
+export const Base: Story = {
+  args: {
+    formData: {
+      email: '',
+      password: '',
+    },
+    errors: {},
+    onLogoClick: () => console.log('Logo clicked'),
+    onClose: () => console.log('Close clicked'),
+    onChange: (data) => console.log('Form changed:', data),
+    onNext: () => console.log('Next step'),
+  },
+};
+
+// История с заполненными данными формы
+export const FilledForm: Story = {
+  args: {
+    ...Base.args,
+    formData: {
+      email: 'user@example.com',
+      password: 'securepassword123',
+    },
+  },
+};
+
+// История с ошибками валидации
+export const WithErrors: Story = {
+  args: {
+    ...Base.args,
+    formData: {
+      email: 'invalid-email',
+      password: 'short',
+    },
+    errors: {
+      email: 'Введите корректный email',
+      password: 'Пароль должен быть не менее 8 символов',
+      confirmPassword: 'Пароли не совпадают',
+    },
+  },
+};
+
+// История без обработчиков (минимальная конфигурация)
+export const Minimal: Story = {
+  args: {
+    formData: {},
+    errors: {},
+    onChange: () => {},
+    onNext: () => {},
+  },
+};
+
+
+./pages/register/RegisterStepOne.tsx
+
+import React from 'react';
+import { HeaderLogin } from '../../shared/ui/header-login/HeaderLogin';
+import StepsIndicator from '../../shared/ui/steps-indicator/StepsIndicator';
+import { CardFirstStepRegistration } from '../../shared/ui/card-first-step-registration/CardFirstStepRegistration';
+import { CardIllustration } from '../../shared/ui/card-illustration/CardIllustration';
+import styles from './RegisterStepOne.module.css';
+
+/**
+ * Интерфейс пропсов для компонента RegisterStepOne
+ * Описывает все входные параметры, необходимые для работы компонента
+ */
+interface RegisterStepOneProps {
+  // Данные формы регистрации
+  // Содержит текущие значения полей email и password
+  formData: {
+    email?: string;
+    password?: string;
+  };
+  
+  // Ошибки валидации
+  // Хранит сообщения об ошибках для каждого из полей формы
+  errors?: {
+    email?: string;
+    password?: string;
+    confirmPassword?: string;
+  };
+  
+  // Обработчики событий
+  // Функция, вызываемая при клике по логотипу (опционально)
+  onLogoClick?: () => void;
+  
+  // Функция, вызываемая при нажатии кнопки закрытия (опционально)
+  onClose?: () => void;
+  
+  // Обязательный обработчик изменения данных формы
+  // Принимает обновлённые данные (email и/или password) и должен их обработать
+  onChange: (data: { email?: string; password?: string }) => void;
+  
+  // Обязательный обработчик перехода к следующему шагу регистрации
+  // Вызывается при нажатии кнопки "Далее"
+  onNext: () => void;
+}
+
+/**
+ * Компонент страницы регистрации (первый шаг)
+ * 
+ * Состоит из трёх основных секций:
+ * 1. Шапка с логотипом и кнопкой закрытия
+ * 2. Индикатор шагов (показывает текущий шаг из трёх)
+ * 3. Основной контент:
+ *    - Левая колонка: форма ввода данных (email и пароль)
+ *    - Правая колонка: иллюстрация с приветственным текстом
+ *
+ * @param {RegisterStepOneProps} props - Пропсы компонента
+ * @returns {JSX.Element} Отрендеренная страница первого шага регистрации
+ */
+export const RegisterStepOne: React.FC<RegisterStepOneProps> = ({
+  formData,
+  errors,
+  onLogoClick,
+  onClose,
+  onChange,
+  onNext,
+}) => {
+  return (
+    <div className={styles.page}>
+      {/* Шапка с логотипом и кнопкой закрытия */}
+      <HeaderLogin onLogoClick={onLogoClick} onClose={onClose} />
+      
+      {/* Контейнер для индикатора шагов */}
+      <div className={styles.stepsContainer}>
+        <StepsIndicator totalSteps={3} current={1} />
+      </div>
+      
+      {/* Основной контейнер с двумя колонками */}
+      <div className={styles.contentWrapper}>
+        
+        {/* Левая колонка: форма ввода данных */}
+        <div className={styles.formBlock}>
+          <CardFirstStepRegistration
+            data={formData}           // Передаём текущие данные формы
+            errors={errors}            // Передаём ошибки валидации
+            onChange={onChange}        // Передаём обработчик изменения данных
+            onNext={onNext}           // Передаём обработчик перехода к следующему шагу
+          />
+        </div>
+        
+        {/* Правая колонка: иллюстрация с текстом */}
+        <div className={styles.illustrationBlock}>
+          <CardIllustration
+            image={{
+              src: '/src/shared/assets/light-bulb.png',  // Путь к изображению
+              alt: 'Иллюстрация: идея',                      // Альтернативный текст для доступности
+              width: 300,                                  // Ширина изображения
+              height: 300,                               // Высота изображения
+            }}
+            title="Добро пожаловать в SkillSwap!"             // Заголовок карточки
+            description="Присоединяйтесь к SkillSwap и обменивайтесь знаниями и навыками с другими людьми" // Описание карточки
+            align="center"                                 // Выравнивание контента по центру
+            spacing="normal"                               // Нормальный интервал между элементами
+          />
+        </div>
+      </div>
+    </div>
+  );
+};
+
+
+./pages/RegisterPage.tsx
+
+const RegisterPage = () => <div>Register Page</div>;
+export default RegisterPage;
+
+
+./pages/SkillPage.tsx
+
+const SkillPage = () => <div>Skill Page (Detail)</div>;
+export default SkillPage;
+
+
+./shared/ui/button/Button.stories.tsx
+
+import type { Meta, StoryObj } from '@storybook/react';
+import Button from './Button';
+import type { ButtonVariant, ButtonSize } from './Button';
+
+const meta: Meta<typeof Button> = {
+  title: 'Components/Button',
+  component: Button,
+  tags: ['autodocs'],
+  argTypes: {
+    variant: {
+      control: 'select',
+      options: ['primary', 'secondary', 'tertiary'] as ButtonVariant[],
+      description: 'Стиль кнопки',
+    },
+    size: {
+      control: 'radio',
+      options: ['content', 'full'] satisfies ButtonSize[],
+      description: 'Размер: под содержимое или на всю ширину',
+    },
+    disabled: {
+      control: 'boolean',
+      description: 'Отключить кнопку',
+    },
+  },
+};
+
+export default meta;
+
+type Story = StoryObj<typeof Button>;
+
+export const Example: Story = {
+  args: {
+    variant: 'primary',
+    children: 'Я кнопка',
+  },
+};
+
+
+./shared/ui/button/Button.tsx
+
+import React from 'react';
+import styles from './Button.module.scss';
+import Icon from '../icons';
+
+export type ButtonVariant = 'primary' | 'secondary' | 'tertiary';
+
+export type ButtonSize = 'content' | 'full';
+
+export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  variant: ButtonVariant;
+  size?: ButtonSize;
+  children?: React.ReactNode;
+}
+
+const Button: React.FC<ButtonProps> = ({
+  variant,
+  size = 'content',
+  children,
+  className,
+  ...props
+}) => {
+  const buttonClass = [
+    styles.button,
+    styles[variant],
+    size === 'full' && styles.fullWidth,
+    className,
+  ]
+    .filter(Boolean)
+    .join(' ');
+
+  return (
+    <button className={buttonClass} {...props}>
+      {children}
+    </button>
+  );
+};
+
+export default Button;
+
+
+./shared/ui/button/index.ts
+
+export { default as Button } from './Button';
+
+
+./shared/ui/card-first-step-registration/CardFirstStepRegistration.stories.tsx
+
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { CardFirstStepRegistration } from './CardFirstStepRegistration';
+import type { ComponentProps } from 'react';
+
+type Story = StoryObj<ComponentProps<typeof CardFirstStepRegistration>>;
+
+
+export default {
+  title: 'components/CardFirstStepRegistration',
+  component: CardFirstStepRegistration,
+  argTypes: {
+    data: {
+      control: 'object',
+      description: 'Данные формы (email, password)',
+    },
+    errors: {
+      control: 'object',
+      description: 'Ошибки валидации полей',
+    },
+    onChange: {
+      action: 'onChange',
+      description: 'Колбэк при изменении данных формы',
+    },
+    onNext: {
+      action: 'onNext',
+      description: 'Колбэк при нажатии кнопки "Далее"',
+    },
+  },
+} as Meta<ComponentProps<typeof CardFirstStepRegistration>>;
+
+
+// Базовый сценарий: пустая форма
+export const EmptyForm: Story = {
+  args: {
+    data: {},
+    errors: {},
+    onChange: (data) => console.log('onChange:', data),
+    onNext: () => console.log('onNext clicked'),
+  },
+};
+
+// Сценарий: заполненный email
+export const WithEmail: Story = {
+  args: {
+    data: { email: 'test@example.com' },
+    errors: {},
+    onChange: (data) => console.log('onChange:', data),
+    onNext: () => console.log('onNext clicked'),
+  },
+};
+
+// Сценарий: ошибка в email
+export const EmailError: Story = {
+  args: {
+    data: { email: 'invalid-email' },
+    errors: { email: 'Введите корректный email' },
+    onChange: (data) => console.log('onChange:', data),
+    onNext: () => console.log('onNext clicked'),
+  },
+};
+
+// Сценарий: заполненный пароль
+export const WithPassword: Story = {
+  args: {
+    data: { password: 'secret123' },
+    errors: {},
+    onChange: (data) => console.log('onChange:', data),
+    onNext: () => console.log('onNext clicked'),
+  },
+};
+
+// Сценарий: ошибка в пароле
+export const PasswordError: Story = {
+  args: {
+    data: { password: 'short' },
+    errors: { password: 'Пароль слишком короткий' },
+    onChange: (data) => console.log('onChange:', data),
+    onNext: () => console.log('onNext clicked'),
+  },
+};
+
+// Сценарий: ошибка подтверждения пароля
+export const ConfirmPasswordError: Story = {
+  args: {
+    data: { password: 'different' },
+    errors: { confirmPassword: 'Пароли не совпадают' },
+    onChange: (data) => console.log('onChange:', data),
+    onNext: () => console.log('onNext clicked'),
+  },
+};
+
+// Сценарий: полная валидация с ошибками
+export const FullValidationError: Story = {
+  args: {
+    data: { email: 'bad-email', password: '123' },
+    errors: {
+      email: 'Некорректный email',
+      password: 'Слишком короткий пароль',
+      confirmPassword: 'Пароли не совпадают',
+    },
+    onChange: (data) => console.log('onChange:', data),
+    onNext: () => console.log('onNext clicked'),
+  },
+};
+
+
+./shared/ui/card-first-step-registration/CardFirstStepRegistration.tsx
+
+import React, { useState } from 'react';
+import { Button } from '../button';
+import { TextInput } from '../textinput/TextInput';
+import { Icon } from '../icons';
+import styles from './CardFirstStepRegistration.module.css';
+import googleIcon from '../../assets/Google.png';
+import appleIcon from '../../assets/Apple.png';
+
+/**
+ * Пропсы компонента CardFirstStepRegistration
+ */
+export interface CardFirstStepRegistrationProps {
+  /** Данные формы (email и пароль) */
+  data: {
+    email?: string;
+    password?: string;
+  };
+  
+  /** Ошибки валидации полей формы */
+  errors?: {
+    email?: string;        // Ошибка для поля email
+    password?: string;    // Ошибка для поля пароля
+    confirmPassword?: string; // Ошибка для подтверждения пароля
+  };
+  
+  /** 
+   * Колбэк для обновления данных формы
+   * @param data - Обновлённые данные формы (email и/или password)
+   */
+  onChange: (data: { email?: string; password?: string }) => void;
+  
+  /** Колбэк для перехода к следующему шагу регистрации */
+  onNext: () => void;
+}
+
+/**
+ * Компонент первой ступени регистрации
+ * Содержит:
+ * - Кнопки входа через Google и Apple
+ * - Форму ввода email и пароля
+ * - Валидацию полей
+ */
+export const CardFirstStepRegistration: React.FC<CardFirstStepRegistrationProps> = ({
+  data,
+  errors,
+  onChange,
+  onNext,
+}) => {
+  // Обработчик изменения поля email
+  const handleEmailChange = (value: string) => {
+    onChange({ ...data, email: value });
+  };
+
+  // Обработчик изменения поля пароля
+  const handlePasswordChange = (value: string) => {
+    onChange({ ...data, password: value });
+  };
+
+  // Обработчик нажатия кнопки "Продолжить с Google"
+  const handleGoogleClick = () => {
+    // TODO: реализовать логику входа через Google
+  };
+
+  // Обработчик нажатия кнопки "Продолжить с Apple"
+  const handleAppleClick = () => {
+    // TODO: реализовать логику входа через Apple
+  };
+
+  return (
+    <div className={styles.container}>
+      {/* Кнопка входа через Google */}
+			{/* TODO: добавить параметр для цвета окантовки (#69735D)*/}
+			<Button
+  			variant="secondary"
+  			size="full"
+  			onClick={handleGoogleClick}
+  			className={styles.socialButton}
+			>
+  			<img
+    			src={googleIcon}
+    			alt="Google logo"
+    			style={{ width: 24, height: 24, marginRight: 0 }}
+  			/>
+  			Продолжить с Google
+			</Button>
+      
+      {/* Кнопка входа через Apple */}
+			{/* TODO: добавить параметр для цвета окантовки (#69735D)*/}
+      <Button
+        variant="secondary"        
+        size="full"         
+        onClick={handleAppleClick}
+        className={styles.socialButton}
+				>
+  			<img
+    			src={appleIcon}
+    			alt="Apple logo"
+    			style={{ width: 24, height: 24, marginRight: 0 }}
+  			/>
+  			Продолжить с Apple
+      </Button>
+
+      {/* Разделитель с текстом "или" */}
+      <div className={styles.divider}>
+        <span>или</span>
+      </div>
+
+      {/* Поле ввода email */}
+      <div className={styles.formField}>
+        <TextInput
+          type="text" 
+					// TODO: добавить type="email"
+          label="Email"
+          placeholder="Введите email"
+          value={data.email || ''}
+          onChange={handleEmailChange}
+          className={errors?.email ? styles.errorInput : ''}
+          aria-invalid={Boolean(errors?.email)}
+          aria-errormessage={errors?.email ? 'email-error' : undefined}
+        />
+        {/* Сообщение об ошибке для email */}
+        {errors?.email && (
+          <span className={styles.errorMessage}>{errors.email}</span>
+        )}
+      </div>
+
+      {/* Поле ввода пароля */}
+      <div className={styles.formField}>
+        <TextInput
+          label="Пароль"
+          placeholder="Придумайте надёжный пароль"
+          type="password"
+          value={data.password || ''}
+          onChange={handlePasswordChange}          
+          hint="Пароль должен содержать не менее 8 знаков"
+          error={errors?.password || errors?.confirmPassword}
+        />
+      </div>
+
+      {/* Кнопка перехода к следующему шагу */}
+      <Button
+        variant="primary"
+        children="Далее"
+        size="full"        
+        onClick={onNext}
+        className={styles.nextButton}
+      />
+    </div>
+  );
+};
+
+
+./shared/ui/card-illustration/CardIllustration.stories.tsx
+
+import type { Meta, StoryObj } from '@storybook/react';
+import { CardIllustration } from './CardIllustration';
+import type { CardIllustrationProps } from './CardIllustration';
+
+/**
+ * Метаданные для Storybook
+ * Описывают компонент и его возможные настройки
+ */
+const meta: Meta<CardIllustrationProps> = {
+  title: 'components/CardIllustration',
+  component: CardIllustration,
+  parameters: {
+    layout: 'centered',
+    backgrounds: {
+      default: 'light',
+    },
+  },
+  tags: ['autodocs'],
+  argTypes: {
+    align: {
+      control: 'select',
+      options: ['left', 'center', 'right'],
+      description: 'Выравнивание контента внутри карточки',
+    },
+    spacing: {
+      control: 'radio',
+      options: ['normal', 'compact'],
+      description: 'Плотность отступов между элементами',
+    },
+    image: {
+      description: 'Объект с данными изображения (src, alt, width, height)',
+      table: {
+        type: {
+          summary: 'object',
+          detail: 'src: string, alt: string, width?: number, height?: number',
+        },
+      },
+    },
+    title: {
+      control: 'text',
+      description: 'Заголовок карточки',
+    },
+    description: {
+      control: 'text',
+      description: 'Описание карточки',
+    },
+    className: {
+      control: 'text',
+      description: 'Дополнительные CSS‑классы для корневого элемента',
+    },
+  },
+};
+
+export default meta;
+
+type Story = StoryObj<CardIllustrationProps>;
+
+/**
+ * Базовый пример использования компонента
+ */
+export const Default: Story = {
+  args: {
+    image: {
+      src: '/src/shared/assets/light-bulb.png',
+      alt: 'Иллюстрация: идея',
+      width: 300,
+      height: 300,
+    },
+    title: 'Добро пожаловать в SkillSwap!',
+    description: 'Присоединяйтесь к SkillSwap и обменивайтесь знаниями и навыками с другими людьми',
+    align: 'center',
+    spacing: 'normal',
+  },
+};
+
+/**
+ * Пример с выравниванием по левому краю
+ */
+export const AlignLeft: Story = {
+  args: {
+    ...Default.args,
+    align: 'left',
+  },
+};
+
+/**
+ * Пример с компактными отступами
+ */
+export const CompactSpacing: Story = {
+  args: {
+    ...Default.args,
+    spacing: 'compact',
+  },
+};
+
+/**
+ * Пример с пользовательским CSS‑классом
+ */
+export const WithCustomClass: Story = {
+  args: {
+    ...Default.args,
+    className: 'custom-card-style',
+  },
+};
+
+/**
+ * Пример без указания ширины/высоты изображения
+ * (пусть браузер определит автоматически)
+ */
+export const WithoutDimensions: Story = {
+  args: {
+    ...Default.args,
+    image: {
+      src: '/src/shared/assets/light-bulb.png',    
+      alt: 'Иллюстрация: идея',   
+      width: undefined,
+      height: undefined,
+    },
+  },
+};
+
+
+./shared/ui/card-illustration/CardIllustration.tsx
+
+import React from 'react';
+import { Text } from '../text';
+import styles from './CardIllustration.module.css';
+
+/**
+ * Интерфейс свойств компонента CardIllustration
+ */
+export interface CardIllustrationProps {
+  /**
+   * Данные об изображении
+   * @property {string} src - URL изображения
+   * @property {string} alt - Текстовое описание для доступности
+   * @property {number} [width] - Ширина изображения (опционально)
+   * @property {number} [height] - Высота изображения (опционально)
+   */
+  image: {
+    src: string;
+    alt: string;
+    width?: number;
+    height?: number;
+  };
+
+  /**
+   * Заголовок карточки
+   * @type {string}
+   */
+  title: string;
+
+  /**
+   * Описание карточки
+   * @type {string}
+   */
+  description: string;
+
+  /**
+   * Выравнивание контента
+   * @default 'center'
+   * @type {'left' | 'right' | 'center'}
+   */
+  align?: 'left' | 'right' | 'center';
+
+  /**
+   * Интервалы между элементами
+   * @default 'normal'
+   * @type {'normal' | 'compact'}
+   */
+  spacing?: 'normal' | 'compact';
+
+  /**
+   * Дополнительные CSS-классы для корневого элемента
+   * @type {string}
+   * @default ''
+   */
+  className?: string;
+}
+
+/**
+ * Компонент карточки с иллюстрацией, заголовком и описанием
+ *
+ * @param {CardIllustrationProps} props - Свойства компонента
+ * @returns {JSX.Element} Отрендеренная карточка
+ */
+export const CardIllustration: React.FC<CardIllustrationProps> = ({
+  image,
+  title,
+  description,
+  align = 'center',
+  spacing = 'normal',
+  className = '',
+}) => {
+  // Формируем итоговый набор классов для контейнера
+  // Объединяем стили по умолчанию, выравнивание, интервалы и пользовательские классы
+  const containerClasses = [styles.container, styles[align], styles[spacing], className]
+    .filter(Boolean) // Удаляем пустые значения
+    .join(' '); // Объединяем в строку через пробел
+
+  return (
+    <div className={containerClasses}>
+      {/* Контейнер для изображения */}
+      <div className={styles.imageWrapper}>
+        <img
+          src={image.src}
+          alt={image.alt}
+          width={image.width}
+          height={image.height}
+          className={styles.image}
+          loading='lazy' // Отложенная загрузка изображения
+        />
+      </div>
+
+      {/* Контейнер для текстового контента */}
+      <div className={styles.content}>
+        {/* Заголовок карточки */}
+        <Text variant={'h2'} className={styles.title}>
+          {title}
+        </Text>
+
+        {/* Описание карточки */}
+        <Text variant={'body'} className={styles.description}>
+          {description}
+        </Text>
+      </div>
+    </div>
+  );
+};
+
+
+./shared/ui/checkbox/Checkbox.stories.tsx
+
+/* eslint-disable react-hooks/rules-of-hooks */
+import type { Meta, StoryObj } from '@storybook/react';
+import { Checkbox } from './Checkbox';
+import { useState } from 'react';
+
+const meta: Meta<typeof Checkbox> = {
+  title: 'Components/Checkbox',
+  component: Checkbox,
+  tags: ['autodocs'],
+  decorators: [
+    (Story) => (
+      <div
+        style={{
+          padding: '20px',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '1rem',
+          width: '300px',
+        }}
+      >
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export default meta;
+
+type Story = StoryObj<typeof Checkbox>;
+
+export const Example: Story = {
+  render: () => {
+    const [state, setState] = useState<'empty' | 'checked' | 'indeterminate'>('empty');
+    return <Checkbox state={state} onChange={setState} label='Пустой чекбокс' />;
+  },
+};
+
+export const Indeterminate: Story = {
+  render: () => {
+    const [state, setState] = useState<'empty' | 'checked' | 'indeterminate'>('indeterminate');
+    return <Checkbox state={state} onChange={setState} label='Частично выбранный' />;
+  },
+};
+
+export const Expandable: Story = {
+  render: () => {
+    const [checkboxState, setCheckboxState] = useState<'empty' | 'checked' | 'indeterminate'>(
+      'checked'
+    );
+    const [expanded, setExpanded] = useState(false);
+
+    return (
+      <Checkbox
+        state={checkboxState}
+        onChange={setCheckboxState}
+        label='Родительский элемент'
+        onToggleExpand={() => setExpanded(!expanded)}
+        isExpanded={expanded}
+      />
+    );
+  },
+};
+
+
+./shared/ui/checkbox/Checkbox.tsx
+
+import React from 'react';
+import { Icon } from '../icons';
+import styles from './Checkbox.module.scss';
+
+export type CheckboxState = 'empty' | 'checked' | 'indeterminate';
+
+export interface CheckboxProps {
+  state: CheckboxState;
+  onChange: (newState: CheckboxState) => void;
+  label?: string;
+  onToggleExpand?: () => void;
+  isExpanded?: boolean;
+  className?: string;
+  disabled?: boolean;
+}
+
+const Checkbox: React.FC<CheckboxProps> = ({
+  state,
+  onChange,
+  label,
+  onToggleExpand,
+  isExpanded,
+  className = '',
+  disabled = false,
+}) => {
+  const handleCheckboxClick = () => {
+    if (disabled) return;
+    if (state === 'empty') {
+      onChange('checked');
+    } else if (state === 'checked') {
+      onChange('empty');
+    } else if (state === 'indeterminate') {
+      onChange('checked');
+    }
+  };
+
+  const handleChevronClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (onToggleExpand) {
+      onToggleExpand();
+    }
+  };
+
+  const checkboxIconName =
+    state === 'empty' ? 'checkboxEmpty' : state === 'checked' ? 'checkboxDone' : 'checkboxRemove';
+
+  const iconColor = state === 'empty' ? 'var(--color-text)' : 'var(--color-accent)';
+
+  const chevronIcon = isExpanded ? 'chevronUp' : 'chevronDown';
+
+  return (
+    <div className={`${styles.checkbox} ${className}`}>
+      <span className={styles.inputWrapper} onClick={handleCheckboxClick}>
+        <Icon
+          name={checkboxIconName}
+          style={{ color: iconColor }}
+          className={styles.icon}
+          aria-hidden='true'
+        />
+      </span>
+      {label && (
+        <div className={styles.labelContainer}>
+          <span className={styles.labelText} onClick={handleCheckboxClick}>
+            {label}
+          </span>
+          {onToggleExpand && (
+            <button
+              type='button'
+              className={styles.chevronButton}
+              onClick={handleChevronClick}
+              aria-label={isExpanded ? 'Свернуть' : 'Развернуть'}
+            >
+              <Icon name={chevronIcon} className={styles.chevronIcon} />
+            </button>
+          )}
+        </div>
+      )}
+    </div>
+  );
+};
+
+export { Checkbox };
+export default Checkbox;
+
+
+./shared/ui/checkbox/index.ts
+
+export { default as Checkbox } from './Checkbox';
+export type { CheckboxProps, CheckboxState } from './Checkbox';
+
+
+./shared/ui/datepicker/Datepicker.stories.tsx
+
+/* eslint-disable react-hooks/rules-of-hooks */
+import type { Meta, StoryObj } from '@storybook/react';
+import { Datepicker } from '.';
+import { useState } from 'react';
+
+const meta: Meta<typeof Datepicker> = {
+  title: 'Components/Datepicker',
+  component: Datepicker,
+  tags: ['autodocs'],
+  decorators: [
+    (Story) => (
+      <div style={{ padding: '20px', maxWidth: '210px' }}>
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export default meta;
+
+type Story = StoryObj<typeof Datepicker>;
+
+export const Example: Story = {
+  render: (args) => {
+    const [date, setDate] = useState<Date | null>(null); // ← Date | null
+    return <Datepicker {...args} value={date} onChange={setDate} />;
+  },
+  args: {
+    label: 'Дата рождения',
+    placeholder: 'дд.мм.гггг',
+  },
+};
+
+
+./shared/ui/datepicker/Datepicker.tsx
+
+import React, { useState, useRef, useEffect } from 'react';
+import { Icon } from '../icons';
+import { Button } from '../button';
+import styles from './Datepicker.module.scss';
+
+export interface DatepickerProps {
+  value?: Date | null;
+  onChange?: (date: Date | null) => void;
+  label?: string;
+  placeholder?: string;
+  className?: string;
+  disabled?: boolean;
+}
+
+const Datepicker: React.FC<DatepickerProps> = ({
+  value,
+  onChange,
+  label,
+  placeholder = 'Выберите дату',
+  className = '',
+  disabled = false,
+}) => {
+  const inputRef = useRef<HTMLInputElement>(null);
+  const pickerRef = useRef<HTMLDivElement>(null);
+  const monthSelectRef = useRef<HTMLSelectElement>(null);
+  const yearSelectRef = useRef<HTMLSelectElement>(null);
+  const months = [
+    'Январь',
+    'Февраль',
+    'Март',
+    'Апрель',
+    'Май',
+    'Июнь',
+    'Июль',
+    'Август',
+    'Сентябрь',
+    'Октябрь',
+    'Ноябрь',
+    'Декабрь',
+  ];
+
+  const years = Array.from({ length: 150 }, (_, i) => new Date().getFullYear() - 100 + i);
+
+  const [isOpen, setIsOpen] = useState(false);
+  const [tempDate, setTempDate] = useState<Date | null>(value || null);
+  const [currentMonth, setCurrentMonth] = useState(
+    value ? value.getMonth() : new Date().getMonth()
+  );
+  const [currentYear, setCurrentYear] = useState(
+    value ? value.getFullYear() : new Date().getFullYear()
+  );
+
+  useEffect(() => {
+    setTempDate(value || null);
+    if (value) {
+      setCurrentMonth(value.getMonth());
+      setCurrentYear(value.getFullYear());
+    }
+  }, [value]);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        pickerRef.current &&
+        !pickerRef.current.contains(event.target as Node) &&
+        inputRef.current !== event.target
+      ) {
+        setIsOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+  const formatDateForInput = (date: Date | null | undefined): string => {
+    if (!date) return '';
+    const day = String(date.getDate()).padStart(2, '0');
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const year = date.getFullYear();
+    return `${day}.${month}.${year}`;
+  };
+
+  const getDaysInMonth = (year: number, month: number): number => {
+    return new Date(year, month + 1, 0).getDate();
+  };
+
+  const getFirstDayOfMonth = (year: number, month: number): number => {
+    return new Date(year, month, 1).getDay(); // 0 = воскресенье
+  };
+
+  const generateCalendarDays = () => {
+    const daysInMonth = getDaysInMonth(currentYear, currentMonth);
+    const firstDay = getFirstDayOfMonth(currentYear, currentMonth);
+    const days = [];
+
+    const prevMonth = currentMonth === 0 ? 11 : currentMonth - 1;
+    const prevYear = currentMonth === 0 ? currentYear - 1 : currentYear;
+    const prevMonthDays = firstDay === 0 ? 6 : firstDay - 1;
+    const prevMonthTotalDays = getDaysInMonth(prevYear, prevMonth);
+
+    for (let i = prevMonthTotalDays - prevMonthDays + 1; i <= prevMonthTotalDays; i++) {
+      days.push({ day: i, month: prevMonth, year: prevYear, isCurrentMonth: false });
+    }
+
+    for (let i = 1; i <= daysInMonth; i++) {
+      days.push({ day: i, month: currentMonth, year: currentYear, isCurrentMonth: true });
+    }
+
+    const totalDays = days.length;
+    const nextDays = 42 - totalDays;
+    const nextMonth = currentMonth === 11 ? 0 : currentMonth + 1;
+    const nextYear = currentMonth === 11 ? currentYear + 1 : currentYear;
+
+    for (let i = 1; i <= nextDays; i++) {
+      days.push({ day: i, month: nextMonth, year: nextYear, isCurrentMonth: false });
+    }
+
+    return days;
+  };
+
+  const handleDateClick = (day: number, month: number, year: number) => {
+    const newDate = new Date(year, month, day);
+    setTempDate(newDate);
+  };
+
+  const handleSelect = () => {
+    if (onChange) {
+      onChange(tempDate);
+    }
+    setIsOpen(false);
+    if (inputRef.current) {
+      inputRef.current.blur();
+    }
+  };
+
+  const handleCancel = () => {
+    setTempDate(value || null);
+    setIsOpen(false);
+    if (inputRef.current) {
+      inputRef.current.blur();
+    }
+  };
+
+  const handleMonthChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    setCurrentMonth(Number(e.target.value));
+  };
+
+  const handleYearChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    setCurrentYear(Number(e.target.value));
+  };
+
+  const handleInputFocus = () => {
+    if (!disabled) {
+      setIsOpen(true);
+    }
+  };
+
+  const handleIconClick = () => {
+    if (!disabled) {
+      setIsOpen(!isOpen);
+      if (isOpen) {
+        inputRef.current?.blur();
+      } else {
+        inputRef.current?.focus();
+      }
+    }
+  };
+
+  const calendarDays = generateCalendarDays();
+
+  return (
+    <div className={`${styles.datepicker} ${className}`} ref={pickerRef}>
+      {label && <label className={styles.label}>{label}</label>}
+      <div
+        className={`${styles.inputWrapper} ${disabled ? styles.disabled : ''}`}
+        onClick={handleInputFocus}
+      >
+        <input
+          ref={inputRef}
+          type='text'
+          value={formatDateForInput(value)}
+          readOnly
+          placeholder={placeholder}
+          className={styles.input}
+          onFocus={handleInputFocus}
+          disabled={disabled}
+        />
+        <Icon name='calendar' className={styles.calendarIcon} onClick={handleIconClick} />
+      </div>
+
+      {isOpen && (
+        <div className={styles.calendar}>
+          <div className={styles.header}>
+            <div className={styles.selectWrapper} onClick={() => monthSelectRef.current?.focus()}>
+              <select
+                ref={monthSelectRef}
+                value={currentMonth}
+                onChange={handleMonthChange}
+                className={styles.monthSelect}
+              >
+                {months.map((name, i) => (
+                  <option key={i} value={i}>
+                    {name}
+                  </option>
+                ))}
+              </select>
+              <span className={styles.selectedText}>{months[currentMonth]}</span>
+              <Icon name='chevronDown' className={styles.chevron} />
+            </div>
+            <div className={styles.selectWrapper} onClick={() => yearSelectRef.current?.focus()}>
+              <select
+                ref={yearSelectRef}
+                value={currentYear}
+                onChange={handleYearChange}
+                className={styles.yearSelect}
+              >
+                {years.map((year) => (
+                  <option key={year} value={year}>
+                    {year}
+                  </option>
+                ))}
+              </select>
+              <span className={styles.selectedText}>{currentYear}</span>
+              <Icon name='chevronDown' className={styles.chevron} />
+            </div>
+          </div>
+
+          <div className={styles.weekdays}>
+            {['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'].map((day, idx) => (
+              <div key={idx} className={styles.weekday}>
+                {day}
+              </div>
+            ))}
+          </div>
+
+          <div className={styles.days}>
+            {calendarDays.map((item, idx) => {
+              const isSelected =
+                tempDate &&
+                item.day === tempDate.getDate() &&
+                item.month === tempDate.getMonth() &&
+                item.year === tempDate.getFullYear();
+              const isToday =
+                new Date().getDate() === item.day &&
+                new Date().getMonth() === item.month &&
+                new Date().getFullYear() === item.year;
+
+              return (
+                <button
+                  key={idx}
+                  type='button'
+                  className={`
+                    ${styles.day}
+                    ${!item.isCurrentMonth ? styles.otherMonth : ''}
+                    ${isSelected ? styles.selected : ''}
+                    ${isToday ? styles.today : ''}
+                  `}
+                  onClick={() => handleDateClick(item.day, item.month, item.year)}
+                  disabled={!item.isCurrentMonth}
+                >
+                  {item.day}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className={styles.footer}>
+            <Button variant='secondary' size='full' onClick={handleCancel}>
+              Отменить
+            </Button>
+            <Button variant='primary' size='full' onClick={handleSelect} disabled={!tempDate}>
+              Выбрать
+            </Button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export { Datepicker };
+export default Datepicker;
+
+
+./shared/ui/datepicker/index.ts
+
+export { default as Datepicker } from './Datepicker';
+export type { DatepickerProps } from './Datepicker';
+
+
+./shared/ui/dropdown/Dropdown.stories.tsx
+
+import type { Meta, StoryObj } from '@storybook/react';
+import { Dropdown, type DropdownOption } from './Dropdown';
+import { useState } from 'react';
+
+const cities: DropdownOption[] = [
+  { value: 'spb', label: 'Санкт-Петербург' },
+  { value: 'samara', label: 'Самара' },
+  { value: 'sar', label: 'Саратов' },
+  { value: 'msk', label: 'Москва' },
+  { value: 'ekb', label: 'Екатеринбург' },
+  { value: 'novosib', label: 'Новосибирск' },
+  { value: 'kazan', label: 'Казань' },
+  { value: 'nsk', label: 'Нижний Новгород' },
+];
+
+const meta: Meta<typeof Dropdown> = {
+  title: 'Components/Dropdown',
+  component: Dropdown,
+  tags: ['autodocs'],
+  decorators: [
+    (Story) => (
+      <div style={{ padding: '20px', maxWidth: '400px' }}>
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export default meta;
+
+type Story = StoryObj<typeof Dropdown>;
+
+export const Example: Story = {
+  render: () => {
+    const [value, setValue] = useState<string>('');
+    return (
+      <Dropdown
+        label='Город'
+        options={cities}
+        value={value}
+        onChange={setValue}
+        placeholder='Не указан'
+      />
+    );
+  },
+};
+
+export const Searchable: Story = {
+  render: () => {
+    const [value, setValue] = useState<string>('');
+    return (
+      <Dropdown
+        label='Выберите город'
+        options={cities}
+        value={value}
+        onChange={setValue}
+        isSearchable={true}
+        placeholder='Начните ввод...'
+      />
+    );
+  },
+};
+
+export const MultipleDropdowns: Story = {
+  render: () => {
+    const [value1, setValue1] = useState<string>('');
+    const [value2, setValue2] = useState<string>('');
+    const [value3, setValue3] = useState<string>('');
+
+    return (
+      <>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+          <Dropdown
+            label='Город1'
+            options={cities}
+            value={value1}
+            onChange={setValue1}
+            placeholder='Выберите город'
+            isSearchable
+          />
+          <Dropdown
+            label='Город2'
+            options={cities}
+            value={value2}
+            onChange={setValue2}
+            placeholder='Выберите город'
+            isSearchable
+          />
+          <Dropdown
+            label='Город3'
+            options={cities}
+            value={value3}
+            onChange={setValue3}
+            placeholder='Выберите город'
+            isSearchable
+          />
+        </div>
+      </>
+    );
+  },
+};
+
+
+./shared/ui/dropdown/Dropdown.tsx
+
+import React, { useState, useRef, useEffect } from 'react';
+import { Icon } from '../icons';
+import styles from './Dropdown.module.scss';
+
+export interface DropdownOption {
+  value: string;
+  label: string;
+}
+
+export interface DropdownProps {
+  label?: string;
+  options: DropdownOption[];
+  value?: string;
+  onChange?: (value: string) => void;
+  placeholder?: string;
+  isSearchable?: boolean;
+  className?: string;
+  disabled?: boolean;
+}
+
+const Dropdown: React.FC<DropdownProps> = ({
+  label,
+  options,
+  value,
+  onChange,
+  placeholder = 'Выберите значение',
+  isSearchable = false,
+  className = '',
+  disabled = false,
+}) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const [inputValue, setInputValue] = useState('');
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  const selectedOption = options.find((opt) => opt.value === value);
+
+  const filteredOptions = isSearchable
+    ? options.filter((opt) => opt.label.toLowerCase().includes(inputValue.toLowerCase()))
+    : options;
+
+  useEffect(() => {
+    if (selectedOption && isSearchable) {
+      setInputValue(selectedOption.label);
+    } else if (!value && isSearchable) {
+      setInputValue('');
+    }
+  }, [value, selectedOption, isSearchable]);
+
+  const handleSelect = (option: DropdownOption) => {
+    onChange?.(option.value);
+    setIsOpen(false);
+    if (isSearchable) {
+      setInputValue(option.label);
+    }
+  };
+
+  const handleInputClick = () => {
+    if (disabled) return;
+    setIsOpen(!isOpen);
+  };
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const val = e.target.value;
+    setInputValue(val);
+    setIsOpen(true);
+    if (!val) {
+      onChange?.('');
+    }
+  };
+
+  const handleClear = () => {
+    setInputValue('');
+    onChange?.('');
+    setIsOpen(false);
+  };
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setIsOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+  return (
+    <div className={`${styles.dropdown} ${className}`} ref={dropdownRef}>
+      {label && <label className={styles.label}>{label}</label>}
+      <div
+        className={`${styles.control} ${disabled ? styles.disabled : ''} ${isOpen ? styles.isOpen : ''}`}
+        onClick={handleInputClick}
+      >
+        {isSearchable ? (
+          <input
+            type='text'
+            value={inputValue}
+            onChange={handleInputChange}
+            placeholder={placeholder}
+            className={styles.input}
+            disabled={disabled}
+            readOnly={!isSearchable}
+          />
+        ) : (
+          <div className={styles.display}>{selectedOption?.label || placeholder}</div>
+        )}
+        <div className={styles.icons}>
+          {isSearchable && inputValue && (
+            <button
+              type='button'
+              className={styles.clearButton}
+              onClick={(e) => {
+                e.stopPropagation();
+                handleClear();
+              }}
+              aria-label='Очистить'
+            >
+              <Icon name='cross' className={styles.clearIcon} />
+            </button>
+          )}
+          <Icon name={isOpen ? 'chevronUp' : 'chevronDown'} className={styles.arrowIcon} />
+        </div>
+      </div>
+
+      {isOpen && (
+        <div className={`${styles.menu} ${styles.isOpen}`}>
+          <div className={styles.options}>
+            {filteredOptions.length > 0 ? (
+              filteredOptions.map((option) => (
+                <div
+                  key={option.value}
+                  className={`${styles.option} ${option.value === value ? styles.selected : ''}`}
+                  onClick={() => handleSelect(option)}
+                >
+                  {option.label}
+                </div>
+              ))
+            ) : (
+              <div className={styles.noResults}>Ничего не найдено</div>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export { Dropdown };
+export default Dropdown;
+
+
+./shared/ui/dropdown/index.ts
+
+export { default as Dropdown } from './Dropdown';
+export type { DropdownOption, DropdownProps } from './Dropdown';
+
+
+./shared/ui/filter-tree/FilterTree.stories.tsx
+
+import type { Meta, StoryObj } from '@storybook/react';
+import { FilterTree } from '.';
+
+const meta: Meta<typeof FilterTree> = {
+  title: 'Components/FilterTree',
+  component: FilterTree,
+  tags: ['autodocs'],
+  decorators: [
+    (Story) => (
+      <div style={{ padding: '20px', maxWidth: '300px' }}>
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export default meta;
+
+type Story = StoryObj<typeof FilterTree>;
+
+// Иерархический режим
+export const TreeView: Story = {
+  args: {
+    categoryUrl: '/db/category.json',
+    skillsUrl: '/db/skills.json',
+    maxVisible: 3,
+    showAllText: 'Все категории',
+    collapseText: 'Скрыть',
+    onSelectionChange: (selected) => console.log('Selected:', selected),
+  },
+};
+
+export const ListView: Story = {
+  args: {
+    url: '/db/city.json',
+    maxVisible: 5,
+    showAllText: 'Все города',
+    collapseText: 'Скрыть',
+    onSelectionChange: (selected) => console.log('Selected cities:', selected),
+  },
+};
+
+./shared/ui/filter-tree/FilterTree.tsx
+
+import React, { useState, useEffect } from 'react';
+import { Checkbox, type CheckboxState } from '../checkbox';
+import { Icon } from '../icons';
+import { buildFilterTree } from './utils';
+import styles from './FilterTree.module.scss';
+import type { FilterTreeNode } from './types';
+
+export interface FilterTreeProps {
+  // Иерархический режим
+  categoryUrl?: string;
+  skillsUrl?: string;
+  // Плоский режим
+  url?: string;
+
+  maxVisible?: number;
+  onSelectionChange?: (selected: { id: number; name: string }[]) => void;
+
+  showAllText?: string;
+  collapseText?: string;
+}
+
+const FilterTree: React.FC<FilterTreeProps> = ({
+  categoryUrl,
+  skillsUrl,
+  url,
+  maxVisible = 5,
+  onSelectionChange,
+  showAllText = 'Все категории',
+  collapseText = 'Свернуть',
+}) => {
+  const [treeData, setTreeData] = useState<FilterTreeNode[]>([]);
+  const [flatData, setFlatData] = useState<{ id: number; name: string }[]>([]);
+  const [expandedMap, setExpandedMap] = useState<Record<string, boolean>>({});
+  const [showAll, setShowAll] = useState(false);
+  const [checkedMap, setCheckedMap] = useState<Record<string, boolean>>({});
+  const [indeterminateMap, setIndeterminateMap] = useState<Record<string, boolean>>({});
+
+  const isFlatMode = !!url;
+  const isTreeMode = !!categoryUrl && !!skillsUrl;
+
+  // Загрузка данных
+  useEffect(() => {
+    if (isFlatMode) {
+      fetch(url!)
+        .then((res) => res.json())
+        .then((data) => {
+          const list = data.cities || data.skills || data.categories || [];
+          if (!Array.isArray(list)) {
+            console.error(
+              'Invalid flat data format: expected array under "cities", "skills", or "categories"'
+            );
+            return;
+          }
+          setFlatData(list);
+        })
+        .catch((err) => console.error('Failed to load flat data:', err));
+    } else if (isTreeMode) {
+      Promise.all([
+        fetch(categoryUrl!).then((res) => res.json()),
+        fetch(skillsUrl!).then((res) => res.json()),
+      ])
+        .then(([categoryData, skillsData]) => {
+          if (!categoryData?.categories || !skillsData?.skills) {
+            throw new Error('Invalid response format: missing categories or skills');
+          }
+          const tree = buildFilterTree(categoryData.categories, skillsData.skills);
+          setTreeData(tree);
+        })
+        .catch((err) => console.error('Failed to load filter data:', err));
+    }
+  }, [url, categoryUrl, skillsUrl, isFlatMode, isTreeMode]);
+
+  const findNodeById = (nodes: FilterTreeNode[], id: string): FilterTreeNode | null => {
+    for (const node of nodes) {
+      if (node.id === id) return node;
+      if (node.children) {
+        const found = findNodeById(node.children, id);
+        if (found) return found;
+      }
+    }
+    return null;
+  };
+
+  const handleCheckboxChangeTree = (nodeId: string, newState: CheckboxState) => {
+    const isChecked = newState === 'checked';
+    setCheckedMap((prevChecked) => {
+      const newChecked = { ...prevChecked, [nodeId]: isChecked };
+      const newIndeterminate = { ...indeterminateMap };
+
+      if (newState !== 'indeterminate') {
+        delete newIndeterminate[nodeId];
+      }
+
+      const node = findNodeById(treeData, nodeId);
+      if (!node) {
+        setIndeterminateMap(newIndeterminate);
+        return newChecked;
+      }
+
+      if (node.children) {
+        node.children.forEach((child) => {
+          newChecked[child.id] = isChecked;
+          delete newIndeterminate[child.id];
+        });
+      }
+
+      if (node.subcategoryId) {
+        const parent = treeData.find((n) => n.categoryId === node.categoryId);
+        if (parent?.children) {
+          const children = parent.children;
+          const allChecked = children.every((child) => newChecked[child.id]);
+          const someChecked = children.some((child) => newChecked[child.id]);
+          newChecked[parent.id] = allChecked;
+          if (someChecked && !allChecked) {
+            newIndeterminate[parent.id] = true;
+          } else {
+            delete newIndeterminate[parent.id];
+          }
+        }
+      }
+
+      setIndeterminateMap(newIndeterminate);
+
+      const selected: { categoryId?: number; subcategoryId?: number }[] = [];
+      Object.entries(newChecked).forEach(([id, checked]) => {
+        if (checked) {
+          const n = findNodeById(treeData, id);
+          if (n) {
+            if (n.subcategoryId) {
+              selected.push({ categoryId: n.categoryId, subcategoryId: n.subcategoryId });
+            } else {
+              selected.push({ categoryId: n.categoryId });
+            }
+          }
+        }
+      });
+      onSelectionChange?.(selected as never);
+
+      return newChecked;
+    });
+  };
+
+  const handleCheckboxChangeFlat = (id: number, newState: CheckboxState) => {
+    const isChecked = newState === 'checked';
+    const key = String(id);
+    setCheckedMap((prev) => ({ ...prev, [key]: isChecked }));
+
+    const selected = flatData.filter(
+      (item) => checkedMap[String(item.id)] || (item.id === id && isChecked)
+    );
+    onSelectionChange?.(selected);
+  };
+
+  const toggleExpand = (id: string) => {
+    setExpandedMap((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  const toggleShowAll = () => {
+    setShowAll((prev) => !prev);
+  };
+
+  const TreeNode: React.FC<{
+    node: FilterTreeNode;
+    expanded: boolean;
+    checked: boolean;
+    indeterminate: boolean;
+    onToggleExpand?: () => void;
+    onCheckboxChange: (id: string, state: CheckboxState) => void;
+  }> = ({ node, expanded, checked, indeterminate, onToggleExpand, onCheckboxChange }) => {
+    const checkboxState = indeterminate ? 'indeterminate' : checked ? 'checked' : 'empty';
+    return (
+      <div className={styles.node}>
+        <Checkbox
+          state={checkboxState}
+          onChange={(newState) => onCheckboxChange(node.id, newState)}
+          label={node.label}
+          onToggleExpand={onToggleExpand}
+          isExpanded={expanded}
+        />
+        {node.children && expanded && (
+          <div className={styles.children}>
+            {node.children.map((child) => (
+              <TreeNode
+                key={child.id}
+                node={child}
+                expanded={false}
+                checked={checkedMap[child.id] || false}
+                indeterminate={indeterminateMap[child.id] || false}
+                onCheckboxChange={onCheckboxChange}
+                onToggleExpand={undefined}
+              />
+            ))}
+          </div>
+        )}
+      </div>
+    );
+  };
+
+  if (isFlatMode) {
+    const visibleItems = showAll ? flatData : flatData.slice(0, maxVisible);
+    return (
+      <div className={styles.filterTree}>
+        <div className={styles.tree}>
+          {visibleItems.map((item) => (
+            <div key={item.id} className={styles.node}>
+              <Checkbox
+                state={checkedMap[String(item.id)] ? 'checked' : 'empty'}
+                onChange={(newState) => handleCheckboxChangeFlat(item.id, newState)}
+                label={item.name}
+              />
+            </div>
+          ))}
+          {flatData.length > maxVisible && (
+            <button type='button' className={styles.toggleButton} onClick={toggleShowAll}>
+              {showAll ? collapseText : showAllText}
+              <Icon name={showAll ? 'chevronUp' : 'chevronDown'} />
+            </button>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  const visibleRootNodes = showAll ? treeData : treeData.slice(0, maxVisible);
+  return (
+    <div className={styles.filterTree}>
+      <div className={styles.tree}>
+        {visibleRootNodes.map((node) => (
+          <TreeNode
+            key={node.id}
+            node={node}
+            expanded={expandedMap[node.id] || false}
+            checked={checkedMap[node.id] || false}
+            indeterminate={indeterminateMap[node.id] || false}
+            onToggleExpand={node.children ? () => toggleExpand(node.id) : undefined}
+            onCheckboxChange={handleCheckboxChangeTree}
+          />
+        ))}
+        {treeData.length > maxVisible && (
+          <button type='button' className={styles.toggleButton} onClick={toggleShowAll}>
+            {showAll ? collapseText : showAllText}
+            <Icon name={showAll ? 'chevronUp' : 'chevronDown'} />
+          </button>
+        )}
+      </div>
+    </div>
+  );
+};
+
+export { FilterTree };
+export default FilterTree;
+
+
+./shared/ui/filter-tree/index.ts
+
+export { default as FilterTree } from './FilterTree';
+export type { FilterTreeProps } from './FilterTree';
+
+
+./shared/ui/filter-tree/types.ts
+
+export interface Category {
+  id: number;
+  name: string;
+  icon: string;
+}
+
+export interface Subcategory {
+  id: number;
+  name: string;
+  categoryId: number;
+}
+
+export interface FilterTreeNode {
+  id: string;
+  label: string;
+  children?: FilterTreeNode[];
+  categoryId?: number;
+  subcategoryId?: number;
+}
+
+
+./shared/ui/filter-tree/utils.ts
+
+import type { Category, Subcategory, FilterTreeNode } from './types';
+
+export function buildFilterTree(
+  categories: Category[] = [],
+  subcategories: Subcategory[] = []
+): FilterTreeNode[] {
+  if (!Array.isArray(categories) || !Array.isArray(subcategories)) {
+    console.error('Invalid data format in buildFilterTree', { categories, subcategories });
+    return [];
+  }
+  return categories.map((cat) => {
+    const children = subcategories
+      .filter((sub) => sub.categoryId === cat.id)
+      .map((sub) => ({
+        id: `sub_${sub.id}`,
+        label: sub.name,
+        subcategoryId: sub.id,
+        categoryId: cat.id,
+      }));
+    return {
+      id: `cat_${cat.id}`,
+      label: cat.name,
+      children: children.length ? children : undefined,
+      categoryId: cat.id,
+    };
+  });
+}
+
+
+./shared/ui/header-login/HeaderLogin.stories.tsx
+
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { HeaderLogin } from './HeaderLogin';
+
+const meta: Meta<typeof HeaderLogin> = {
+  title: 'components/HeaderLogin',
+  component: HeaderLogin,
+};
+
+export default meta;
+
+type Story = StoryObj<typeof HeaderLogin>;
+
+export const Default: Story = {};
+
+./shared/ui/header-login/HeaderLogin.tsx
+
+import React from 'react';
+import { Logo } from '../logo';
+import { Icon } from '../icons';
+import styles from './HeaderLogin.module.css';
+
+/**
+ * Интерфейс пропсов для компонента HeaderLogin
+ * @property {() => void} [onLogoClick] - Обработчик клика по логотипу (опционально)
+ * @property {() => void} [onClose] - Обработчик закрытия компонента (опционально)
+ * @property {string} [className] - Дополнительные CSS-классы для кастомизации (опционально)
+ */
+export interface HeaderLoginProps {
+    onLogoClick?: () => void;
+    onClose?: () => void;
+    className?: string;
+}
+
+/**
+ * Компонент шапки для страницы авторизации
+ * Содержит логотип слева и кнопку закрытия справа
+ * 
+ * @param {HeaderLoginProps} props - Пропсы компонента
+ * @returns {JSX.Element} Разметка шапки авторизации
+ */
+export const HeaderLogin: React.FC<HeaderLoginProps> = ({ 
+    onLogoClick,
+    onClose,
+    className
+}) => {
+    return (
+        <header className={`${styles.header} ${className || ''}`}>
+            {/* Левая часть шапки - содержит логотип */}
+            <div className={styles.left}>
+                <Logo
+                    // onClick={onLogoClick} 
+                    // TODO: Добавить обработчик клика в компонент Logo
+                    // Текущий статус: закомментирован, так как компонент Logo
+                    // пока не поддерживает пропс onClick
+                />
+            </div>
+
+            {/* Правая часть шапки - содержит кнопку закрытия */}
+            <div className={styles.right}>
+                <div
+                    className={styles.closeBtn}
+                    onClick={onClose} // Обработчик нажатия на кнопку закрытия
+                    role="button" // Указываем, что элемент является кнопкой для доступности
+                    tabIndex={0} // Делаем элемент фокусируемым с клавиатуры
+                    aria-label="Закрыть" // Описание для скринридеров
+                >
+                    {/* Текст кнопки закрытия */}
+                    <span className={styles.closeText}>Закрыть</span>
+                    {/* Иконка крестика */}
+                    <Icon name="cross" />
+                </div>
+            </div>
+        </header>
+    );
+};
+
+
+./shared/ui/icons/Icon.stories.tsx
+
+import type { Meta, StoryObj } from '@storybook/react';
+import { Icon, type IconName } from './Icon';
+
+const iconNames: IconName[] = [
+  'add',
+  'chevronDown',
+  'eye',
+  'logout',
+  'request',
+  'arrowSquareLeft',
+  'chevronRight',
+  'filterSquare',
+  'messageText',
+  'scrollOne',
+  'arrowSquareRight',
+  'chevronUp',
+  'galleryAdd',
+  'moon',
+  'scroll',
+  'book',
+  'clock',
+  'galleryEdit',
+  'moreSquare',
+  'search',
+  'briefcase',
+  'count',
+  'global',
+  'notification',
+  'share',
+  'calendar',
+  'cross',
+  'home',
+  'palette',
+  'sort',
+  'checkboxDone',
+  'done',
+  'idea',
+  'plusCircle',
+  'sun',
+  'checkboxEmpty',
+  'edit',
+  'lifestyle',
+  'radiobuttonActive',
+  'userCircle',
+  'checkboxRemove',
+  'eyeSlash',
+  'like',
+  'radiobuttonEmpty',
+  'user',
+];
+
+const meta: Meta<typeof Icon> = {
+  title: 'Components/Icon',
+  component: Icon,
+  tags: ['autodocs'],
+  argTypes: {
+    name: {
+      control: 'select',
+      options: iconNames,
+      description: 'Название иконки',
+    },
+    color: {
+      control: 'color',
+      description: 'Цвет иконки (через style)',
+    },
+    className: { control: 'text' },
+  },
+};
+
+export default meta;
+
+type Story = StoryObj<typeof Icon>;
+
+export const SingleIcon: Story = {
+  args: {
+    name: 'home',
+    style: { color: 'var(--color-text)' },
+  },
+};
+
+export const AllIcons: Story = {
+  render: () => (
+    <div
+      style={{
+        display: 'grid',
+        gridTemplateColumns: 'repeat(auto-fill, minmax(80px, 1fr))',
+        gap: '1rem',
+        padding: '1.5rem',
+      }}
+    >
+      {iconNames.map((name) => (
+        <div
+          key={name}
+          style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.5rem' }}
+        >
+          <Icon
+            name={name}
+            style={{
+              fontSize: '24px',
+              color: 'var(--color-text)',
+            }}
+          />
+          <span
+            style={{
+              fontSize: '0.75rem',
+              textAlign: 'center',
+              color: 'var(--color-caption)',
+              fontFamily: 'Roboto',
+            }}
+          >
+            {name}
+          </span>
+        </div>
+      ))}
+    </div>
+  ),
+  parameters: {
+    controls: { hideNoControlsWarning: true },
+  },
+};
+
+
+./shared/ui/icons/Icon.tsx
+
+import React from 'react';
+import type { SVGProps } from 'react';
+
+import AddIcon from './svg/Add';
+import ArrowSquareLeftIcon from './svg/ArrowSquareLeft';
+import ArrowSquareRightIcon from './svg/ArrowSquareRight';
+import BookIcon from './svg/Book';
+import BriefcaseIcon from './svg/Briefcase';
+import CalendarIcon from './svg/Calendar';
+import CheckboxDoneIcon from './svg/CheckboxDone';
+import CheckboxEmptyIcon from './svg/CheckboxEmpty';
+import CheckboxRemoveIcon from './svg/CheckboxRemove';
+import ChevronDownIcon from './svg/ChevronDown';
+import ChevronRightIcon from './svg/ChevronRight';
+import ChevronUpIcon from './svg/ChevronUp';
+import ClockIcon from './svg/Clock';
+import CountIcon from './svg/Count';
+import CrossIcon from './svg/Cross';
+import DoneIcon from './svg/Done';
+import EditIcon from './svg/Edit';
+import EyeIcon from './svg/Eye';
+import EyeSlashIcon from './svg/EyeSlash';
+import FilterSquareIcon from './svg/FilterSquare';
+import GalleryAddIcon from './svg/GalleryAdd';
+import GalleryEditIcon from './svg/GalleryEdit';
+import GlobalIcon from './svg/Global';
+import HomeIcon from './svg/Home';
+import IdeaIcon from './svg/Idea';
+import LikeIcon from './svg/Like';
+import LifestyleIcon from './svg/Lifestyle';
+import LogoutIcon from './svg/Logout';
+import MessageTextIcon from './svg/MessageText';
+import MoonIcon from './svg/Moon';
+import MoreSquareIcon from './svg/MoreSquare';
+import NotificationIcon from './svg/Notification';
+import PaletteIcon from './svg/Palette';
+import PlusCircleIcon from './svg/PlusCircle';
+import RadiobuttonActiveIcon from './svg/RadiobuttonActive';
+import RadiobuttonEmptyIcon from './svg/RadiobuttonEmpty';
+import RequestIcon from './svg/Request';
+import ScrollIcon from './svg/Scroll';
+import ScrollOneIcon from './svg/Scroll1';
+import SearchIcon from './svg/Search';
+import ShareIcon from './svg/Share';
+import SortIcon from './svg/Sort';
+import SunIcon from './svg/Sun';
+import UserIcon from './svg/User';
+import UserCircleIcon from './svg/UserCircle';
+
+const iconMap = {
+  add: AddIcon,
+  arrowSquareLeft: ArrowSquareLeftIcon,
+  arrowSquareRight: ArrowSquareRightIcon,
+  book: BookIcon,
+  briefcase: BriefcaseIcon,
+  calendar: CalendarIcon,
+  checkboxDone: CheckboxDoneIcon,
+  checkboxEmpty: CheckboxEmptyIcon,
+  checkboxRemove: CheckboxRemoveIcon,
+  chevronDown: ChevronDownIcon,
+  chevronRight: ChevronRightIcon,
+  chevronUp: ChevronUpIcon,
+  clock: ClockIcon,
+  count: CountIcon,
+  cross: CrossIcon,
+  done: DoneIcon,
+  edit: EditIcon,
+  eye: EyeIcon,
+  eyeSlash: EyeSlashIcon,
+  filterSquare: FilterSquareIcon,
+  galleryAdd: GalleryAddIcon,
+  galleryEdit: GalleryEditIcon,
+  global: GlobalIcon,
+  home: HomeIcon,
+  idea: IdeaIcon,
+  like: LikeIcon,
+  lifestyle: LifestyleIcon,
+  logout: LogoutIcon,
+  messageText: MessageTextIcon,
+  moon: MoonIcon,
+  moreSquare: MoreSquareIcon,
+  notification: NotificationIcon,
+  palette: PaletteIcon,
+  plusCircle: PlusCircleIcon,
+  radiobuttonActive: RadiobuttonActiveIcon,
+  radiobuttonEmpty: RadiobuttonEmptyIcon,
+  request: RequestIcon,
+  scroll: ScrollIcon,
+  scrollOne: ScrollOneIcon,
+  search: SearchIcon,
+  share: ShareIcon,
+  sort: SortIcon,
+  sun: SunIcon,
+  user: UserIcon,
+  userCircle: UserCircleIcon,
+};
+
+export type IconName = keyof typeof iconMap;
+
+export interface IconProps extends SVGProps<SVGSVGElement> {
+  name: IconName;
+  className?: string;
+}
+
+const Icon: React.FC<IconProps> = ({ name, className, ...props }) => {
+  const IconComponent = iconMap[name];
+
+  return (
+    <IconComponent
+      {...props}
+      className={className}
+      style={{
+        display: 'inline-block',
+        verticalAlign: 'middle',
+        width: '1.5rem',
+        height: '1.5rem',
+        flexShrink: 0,
+        ...props.style,
+      }}
+    />
+  );
+};
+
+export { Icon };
+export default Icon;
+
+
+./shared/ui/icons/index.ts
+
+export { default as Icon } from './Icon';
+export type { IconName, IconProps } from './Icon';
+
+
+./shared/ui/icons/svg/Add.tsx
+
+import type { SVGProps } from 'react';
+const SvgAdd = (props: SVGProps<SVGSVGElement>) => (
+  <svg
+    xmlns='http://www.w3.org/2000/svg'
+    width='1em'
+    height='1em'
+    fill='currentColor'
+    viewBox='0 0 24 24'
+    {...props}
+  >
+    <path
+      fill='currentColor'
+      d='M18 12.75H6c-.41 0-.75-.34-.75-.75s.34-.75.75-.75h12c.41 0 .75.34.75.75s-.34.75-.75.75'
+    />
+    <path
+      fill='currentColor'
+      d='M12 18.75c-.41 0-.75-.34-.75-.75V6c0-.41.34-.75.75-.75s.75.34.75.75v12c0 .41-.34.75-.75.75'
+    />
+  </svg>
+);
+export default SvgAdd;
+
+
+./shared/ui/icons/svg/ArrowSquareLeft.tsx
+
+import type { SVGProps } from 'react';
+const SvgArrowSquareLeft = (props: SVGProps<SVGSVGElement>) => (
+  <svg
+    xmlns='http://www.w3.org/2000/svg'
+    width='1em'
+    height='1em'
+    fill='currentColor'
+    viewBox='0 0 24 24'
+    {...props}
+  >
+    <path
+      fill='currentColor'
+      d='M14.79 22H9.21C4.157 22 2 19.842 2 14.79V9.21C2 4.157 4.158 2 9.21 2h5.58C19.843 2 22 4.158 22 9.21v5.58c0 5.052-2.158 7.21-7.21 7.21M9.21 3.395c-4.29 0-5.815 1.526-5.815 5.814v5.582c0 4.288 1.526 5.814 5.814 5.814h5.582c4.288 0 5.814-1.526 5.814-5.814V9.209c0-4.288-1.526-5.814-5.814-5.814z'
+    />
+    <path
+      fill='currentColor'
+      d='M13.172 15.981a.7.7 0 0 1-.493-.204l-3.284-3.284a.7.7 0 0 1 0-.986l3.284-3.284c.27-.27.716-.27.986 0s.27.717 0 .986L10.875 12l2.79 2.79c.27.27.27.717 0 .987a.66.66 0 0 1-.493.204'
+    />
+  </svg>
+);
+export default SvgArrowSquareLeft;
+
+
+./shared/ui/icons/svg/ArrowSquareRight.tsx
+
+import type { SVGProps } from 'react';
+const SvgArrowSquareRight = (props: SVGProps<SVGSVGElement>) => (
+  <svg
+    xmlns='http://www.w3.org/2000/svg'
+    width='1em'
+    height='1em'
+    fill='currentColor'
+    viewBox='0 0 24 24'
+    {...props}
+  >
+    <path
+      fill='currentColor'
+      d='M14.79 22H9.21C4.157 22 2 19.842 2 14.79V9.21C2 4.157 4.158 2 9.21 2h5.58C19.843 2 22 4.158 22 9.21v5.58c0 5.052-2.158 7.21-7.21 7.21M9.21 3.395c-4.29 0-5.815 1.526-5.815 5.814v5.582c0 4.288 1.526 5.814 5.814 5.814h5.582c4.288 0 5.814-1.526 5.814-5.814V9.209c0-4.288-1.526-5.814-5.814-5.814z'
+    />
+    <path
+      fill='currentColor'
+      d='M10.828 15.981a.7.7 0 0 1-.493-.204.7.7 0 0 1 0-.986L13.125 12l-2.79-2.79a.7.7 0 0 1 0-.987c.27-.27.716-.27.986 0l3.284 3.284c.27.27.27.716 0 .986l-3.284 3.284a.7.7 0 0 1-.493.204'
+    />
+  </svg>
+);
+export default SvgArrowSquareRight;
+
+
+./shared/ui/icons/svg/Book.tsx
+
+import type { SVGProps } from 'react';
+const SvgBook = (props: SVGProps<SVGSVGElement>) => (
+  <svg
+    xmlns='http://www.w3.org/2000/svg'
+    width='1em'
+    height='1em'
+    fill='currentColor'
+    viewBox='0 0 24 24'
+    {...props}
+  >
+    <path
+      fill='currentColor'
+      d='M12 21.755c-.28 0-.558-.065-.79-.195-1.74-.95-4.8-1.954-6.717-2.205l-.27-.037C3.005 19.168 2 18.025 2 16.788V5.55c0-.735.288-1.404.819-1.888a2.52 2.52 0 0 1 1.944-.651c2.046.158 5.135 1.181 6.884 2.279l.223.13a.36.36 0 0 0 .26.01l.15-.094c1.748-1.097 4.836-2.14 6.892-2.316h.112a2.47 2.47 0 0 1 1.897.66c.53.484.819 1.154.819 1.889v11.228c0 1.246-1.005 2.381-2.233 2.53l-.306.037c-1.917.251-4.987 1.265-6.689 2.205-.223.13-.493.186-.772.186M4.54 4.397c-.298 0-.568.102-.782.297a1.15 1.15 0 0 0-.363.856v11.238c0 .548.475 1.079 1.005 1.153l.28.037c2.092.28 5.301 1.33 7.162 2.344.084.038.204.047.251.028 1.86-1.032 5.088-2.093 7.19-2.372l.317-.037c.53-.065 1.005-.605 1.005-1.153V5.56c0-.345-.13-.642-.363-.866a1.22 1.22 0 0 0-.893-.297h-.112c-1.776.158-4.642 1.116-6.204 2.093l-.15.102c-.51.316-1.236.316-1.73.01l-.223-.13c-1.59-.978-4.456-1.926-6.279-2.075z'
+    />
+    <path
+      fill='currentColor'
+      d='M12 20.974a.703.703 0 0 1-.698-.698V6.322c0-.381.316-.697.698-.697s.698.316.698.697v13.954c0 .39-.317.698-.698.698M8.047 9.81H5.954a.703.703 0 0 1-.698-.697c0-.381.316-.698.698-.698h2.093c.38 0 .697.317.697.698a.703.703 0 0 1-.697.698M8.744 12.602h-2.79a.703.703 0 0 1-.698-.698c0-.382.316-.698.698-.698h2.79c.382 0 .698.316.698.698a.703.703 0 0 1-.698.697'
+    />
+  </svg>
+);
+export default SvgBook;
+
+
+./shared/ui/icons/svg/Briefcase.tsx
+
+import type { SVGProps } from 'react';
+const SvgBriefcase = (props: SVGProps<SVGSVGElement>) => (
+  <svg
+    xmlns='http://www.w3.org/2000/svg'
+    width='1em'
+    height='1em'
+    fill='currentColor'
+    viewBox='0 0 24 24'
+    {...props}
+  >
+    <path
+      fill='currentColor'
+      d='M15.49 22H8.05c-4.298 0-5.098-2-5.303-3.944l-.697-7.451c-.103-.977-.13-2.419.837-3.498.837-.93 2.223-1.377 4.232-1.377h9.303c2.018 0 3.404.456 4.232 1.377.968 1.079.94 2.52.837 3.507l-.697 7.433C20.588 20 19.788 22 15.49 22M7.118 7.116c-1.572 0-2.65.307-3.2.921-.456.503-.604 1.275-.483 2.428l.697 7.451c.158 1.47.558 2.689 3.917 2.689h7.441c3.35 0 3.758-1.219 3.917-2.698l.697-7.433c.121-1.162-.027-1.934-.483-2.437-.55-.614-1.628-.92-3.2-.92z'
+    />
+    <path
+      fill='currentColor'
+      d='M15.49 7.116a.703.703 0 0 1-.698-.697v-.745c0-1.655 0-2.279-2.279-2.279h-1.488c-2.28 0-2.28.624-2.28 2.28v.744a.703.703 0 0 1-.697.697.703.703 0 0 1-.697-.697v-.745C7.35 4.037 7.35 2 11.025 2h1.488c3.675 0 3.675 2.037 3.675 3.674v.745a.703.703 0 0 1-.698.697M11.77 16.419c-2.56 0-2.56-1.582-2.56-2.53v-.959c0-1.311.317-1.628 1.629-1.628h1.86c1.312 0 1.628.317 1.628 1.628v.93c0 .968 0 2.559-2.558 2.559m-1.164-3.721v1.19c0 .959 0 1.135 1.163 1.135s1.163-.149 1.163-1.144v-1.181h-2.326'
+    />
+    <path
+      fill='currentColor'
+      d='M13.63 14.577a.694.694 0 0 1-.689-.614.7.7 0 0 1 .605-.782 14.7 14.7 0 0 0 6.79-2.679.693.693 0 0 1 .977.159.7.7 0 0 1-.158.976 16.15 16.15 0 0 1-7.442 2.94zM9.91 14.586h-.085a15.96 15.96 0 0 1-7.181-2.688.7.7 0 0 1-.186-.968.7.7 0 0 1 .967-.186 14.66 14.66 0 0 0 6.55 2.456c.38.046.66.39.613.772a.67.67 0 0 1-.679.614'
+    />
+  </svg>
+);
+export default SvgBriefcase;
+
+
+./shared/ui/icons/svg/Calendar.tsx
+
+import type { SVGProps } from 'react';
+const SvgCalendar = (props: SVGProps<SVGSVGElement>) => (
+  <svg
+    xmlns='http://www.w3.org/2000/svg'
+    width='1em'
+    height='1em'
+    fill='currentColor'
+    viewBox='0 0 24 24'
+    {...props}
+  >
+    <path
+      fill='currentColor'
+      d='M8.349 6.186a.703.703 0 0 1-.698-.698v-2.79c0-.382.317-.698.698-.698s.698.316.698.698v2.79a.703.703 0 0 1-.698.698M15.79 6.186a.703.703 0 0 1-.697-.698v-2.79c0-.382.316-.698.698-.698s.698.316.698.698v2.79a.703.703 0 0 1-.698.698M8.814 14.326a.9.9 0 0 1-.353-.075 1 1 0 0 1-.307-.195.96.96 0 0 1-.27-.66c0-.122.028-.243.074-.354q.07-.168.196-.307a1 1 0 0 1 .307-.195.95.95 0 0 1 1.013.195c.168.177.27.418.27.66 0 .056-.01.121-.018.186a.6.6 0 0 1-.056.168.7.7 0 0 1-.084.167c-.028.047-.074.093-.112.14a.98.98 0 0 1-.66.27M12.07 14.326a.9.9 0 0 1-.354-.075 1 1 0 0 1-.307-.195.96.96 0 0 1-.27-.66c0-.122.029-.243.075-.354q.07-.168.195-.307a1 1 0 0 1 .307-.195.93.93 0 0 1 1.014.195c.168.177.27.418.27.66a1.4 1.4 0 0 1-.018.186.6.6 0 0 1-.056.168.7.7 0 0 1-.084.167c-.028.047-.074.093-.112.14a.98.98 0 0 1-.66.27M15.326 14.326a.9.9 0 0 1-.354-.075 1 1 0 0 1-.307-.195l-.111-.14a.7.7 0 0 1-.084-.167.6.6 0 0 1-.056-.168 1.4 1.4 0 0 1-.018-.186c0-.242.102-.483.27-.66a1 1 0 0 1 .306-.195.93.93 0 0 1 1.014.195c.168.177.27.418.27.66a1.4 1.4 0 0 1-.019.186.6.6 0 0 1-.055.168.7.7 0 0 1-.084.167c-.028.047-.075.093-.112.14a.98.98 0 0 1-.66.27M8.814 17.581a.9.9 0 0 1-.353-.074 1.1 1.1 0 0 1-.307-.195.98.98 0 0 1-.27-.66c0-.122.028-.243.074-.354a.9.9 0 0 1 .196-.307c.344-.344.976-.344 1.32 0 .168.177.27.418.27.66a.98.98 0 0 1-.27.66.98.98 0 0 1-.66.27M12.07 17.581a.98.98 0 0 1-.66-.27.98.98 0 0 1-.27-.66c0-.12.028-.242.074-.353a.9.9 0 0 1 .195-.307c.345-.344.977-.344 1.321 0a.9.9 0 0 1 .196.307.9.9 0 0 1 .074.353.98.98 0 0 1-.27.66.98.98 0 0 1-.66.27M15.326 17.581a.98.98 0 0 1-.66-.27.9.9 0 0 1-.196-.306.9.9 0 0 1-.075-.354c0-.12.028-.242.075-.353a.9.9 0 0 1 .195-.307.93.93 0 0 1 1.014-.196.7.7 0 0 1 .168.084c.046.028.093.075.14.112.167.177.269.418.269.66a.98.98 0 0 1-.27.66.98.98 0 0 1-.66.27M19.977 9.99H4.163a.703.703 0 0 1-.698-.697c0-.381.317-.698.698-.698h15.814c.381 0 .698.317.698.698a.703.703 0 0 1-.698.698'
+    />
+    <path
+      fill='currentColor'
+      d='M15.79 22H8.35C4.953 22 3 20.047 3 16.651V8.744C3 5.35 4.953 3.395 8.349 3.395h7.442c3.395 0 5.349 1.954 5.349 5.35v7.906c0 3.396-1.954 5.349-5.35 5.349M8.35 4.79c-2.66 0-3.954 1.294-3.954 3.954v7.907c0 2.66 1.293 3.954 3.954 3.954h7.442c2.66 0 3.953-1.293 3.953-3.954V8.744c0-2.66-1.293-3.953-3.953-3.953z'
+    />
+  </svg>
+);
+export default SvgCalendar;
+
+
+./shared/ui/icons/svg/CheckboxDone.tsx
+
+import type { SVGProps } from 'react';
+const SvgCheckboxDone = (props: SVGProps<SVGSVGElement>) => (
+  <svg
+    xmlns='http://www.w3.org/2000/svg'
+    width='1em'
+    height='1em'
+    fill='currentColor'
+    viewBox='0 0 24 24'
+    {...props}
+  >
+    <path
+      fill='currentColor'
+      d='M14.791 2C19.841 2 22 4.158 22 9.209v5.582C22 19.841 19.842 22 14.791 22H9.209C4.159 22 2 19.842 2 14.791V9.209C2 4.159 4.158 2 9.209 2zm1.99 6.63a.755.755 0 0 0-1.061 0l-5.14 5.14-2.3-2.3a.755.755 0 0 0-1.06 0c-.29.29-.29.77 0 1.06l2.83 2.83a.75.75 0 0 0 1.06 0l5.67-5.67c.29-.29.29-.77 0-1.06'
+    />
+  </svg>
+);
+export default SvgCheckboxDone;
+
+
+./shared/ui/icons/svg/CheckboxEmpty.tsx
+
+import type { SVGProps } from 'react';
+const SvgCheckboxEmpty = (props: SVGProps<SVGSVGElement>) => (
+  <svg
+    xmlns='http://www.w3.org/2000/svg'
+    width='1em'
+    height='1em'
+    fill='currentColor'
+    viewBox='0 0 24 24'
+    {...props}
+  >
+    <path
+      fill='currentColor'
+      stroke='currentColor'
+      d='M9.209 2.5h5.582c2.468 0 4.11.53 5.145 1.564S21.5 6.741 21.5 9.21v5.582c0 2.468-.53 4.11-1.564 5.145S17.259 21.5 14.79 21.5H9.209c-2.468 0-4.11-.53-5.145-1.564S2.5 17.259 2.5 14.79V9.209c0-2.468.53-4.11 1.564-5.145S6.741 2.5 9.21 2.5Zm0 .396c-2.18 0-3.805.382-4.868 1.445S2.896 7.03 2.896 9.209v5.582c0 2.18.382 3.805 1.445 4.868s2.689 1.446 4.868 1.446h5.582c2.18 0 3.805-.383 4.868-1.446s1.446-2.689 1.446-4.868V9.209c0-2.18-.383-3.805-1.446-4.868s-2.689-1.445-4.868-1.445z'
+    />
+  </svg>
+);
+export default SvgCheckboxEmpty;
+
+
+./shared/ui/icons/svg/CheckboxRemove.tsx
+
+import type { SVGProps } from 'react';
+const SvgCheckboxRemove = (props: SVGProps<SVGSVGElement>) => (
+  <svg
+    xmlns='http://www.w3.org/2000/svg'
+    width='1em'
+    height='1em'
+    fill='currentColor'
+    viewBox='0 0 24 24'
+    {...props}
+  >
+    <path
+      fill='currentColor'
+      d='M14.791 2C19.841 2 22 4.158 22 9.209v5.582C22 19.841 19.842 22 14.791 22H9.209C4.159 22 2 19.842 2 14.791V9.209C2 4.159 4.158 2 9.209 2zM8 11.25c-.41 0-.75.34-.75.75s.34.75.75.75h8c.41 0 .75-.34.75-.75s-.34-.75-.75-.75z'
+    />
+  </svg>
+);
+export default SvgCheckboxRemove;
+
+
+./shared/ui/icons/svg/ChevronDown.tsx
+
+import type { SVGProps } from 'react';
+const SvgChevronDown = (props: SVGProps<SVGSVGElement>) => (
+  <svg
+    xmlns='http://www.w3.org/2000/svg'
+    width='1em'
+    height='1em'
+    fill='currentColor'
+    viewBox='0 0 24 24'
+    {...props}
+  >
+    <path
+      fill='currentColor'
+      d='M12 15.935c-.646 0-1.292-.249-1.781-.738L4.2 9.179a.696.696 0 0 1 0-.978.696.696 0 0 1 .978 0l6.018 6.018a1.136 1.136 0 0 0 1.606 0L18.821 8.2a.696.696 0 0 1 .978 0 .696.696 0 0 1 0 .978l-6.018 6.018c-.489.49-1.135.738-1.781.738'
+    />
+  </svg>
+);
+export default SvgChevronDown;
+
+
+./shared/ui/icons/svg/ChevronRight.tsx
+
+import type { SVGProps } from 'react';
+const SvgChevronRight = (props: SVGProps<SVGSVGElement>) => (
+  <svg
+    xmlns='http://www.w3.org/2000/svg'
+    width='1em'
+    height='1em'
+    fill='currentColor'
+    viewBox='0 0 24 24'
+    {...props}
+  >
+    <path
+      fill='currentColor'
+      d='M8.69 20a.69.69 0 0 1-.49-.203.696.696 0 0 1 0-.978l6.018-6.017a1.136 1.136 0 0 0 0-1.606L8.2 5.179a.696.696 0 0 1 0-.978.696.696 0 0 1 .978 0l6.017 6.017c.47.47.738 1.107.738 1.78 0 .675-.258 1.311-.738 1.782l-6.017 6.017a.73.73 0 0 1-.49.203'
+    />
+  </svg>
+);
+export default SvgChevronRight;
+
+
+./shared/ui/icons/svg/ChevronUp.tsx
+
+import type { SVGProps } from 'react';
+const SvgChevronUp = (props: SVGProps<SVGSVGElement>) => (
+  <svg
+    xmlns='http://www.w3.org/2000/svg'
+    width='1em'
+    height='1em'
+    fill='currentColor'
+    viewBox='0 0 24 24'
+    {...props}
+  >
+    <path
+      fill='currentColor'
+      d='M19.31 15.933a.68.68 0 0 1-.49-.203l-6.017-6.018a1.136 1.136 0 0 0-1.606 0L5.179 15.73a.696.696 0 0 1-.978 0 .696.696 0 0 1 0-.978l6.018-6.018a2.53 2.53 0 0 1 3.562 0l6.018 6.018a.696.696 0 0 1 0 .978.73.73 0 0 1-.489.203'
+    />
+  </svg>
+);
+export default SvgChevronUp;
+
+
+./shared/ui/icons/svg/Clock.tsx
+
+import type { SVGProps } from 'react';
+const SvgClock = (props: SVGProps<SVGSVGElement>) => (
+  <svg
+    xmlns='http://www.w3.org/2000/svg'
+    width='1em'
+    height='1em'
+    fill='currentColor'
+    viewBox='0 0 24 24'
+    {...props}
+  >
+    <path
+      fill='currentColor'
+      d='M12 22C6.484 22 2 17.516 2 12S6.484 2 12 2s10 4.484 10 10-4.484 10-10 10m0-18.605c-4.744 0-8.605 3.86-8.605 8.605 0 4.744 3.86 8.605 8.605 8.605 4.744 0 8.605-3.86 8.605-8.605 0-4.744-3.86-8.605-8.605-8.605'
+    />
+    <path
+      fill='currentColor'
+      d='M15.452 15.656a.62.62 0 0 1-.354-.103l-2.884-1.72c-.716-.428-1.246-1.368-1.246-2.196V7.823c0-.381.316-.697.697-.697.382 0 .698.316.698.697v3.814c0 .335.28.828.568.996l2.883 1.72a.696.696 0 0 1 .242.959.72.72 0 0 1-.605.344'
+    />
+  </svg>
+);
+export default SvgClock;
+
+
+./shared/ui/icons/svg/Count.tsx
+
+import type { SVGProps } from 'react';
+const SvgCount = (props: SVGProps<SVGSVGElement>) => (
+  <svg
+    xmlns='http://www.w3.org/2000/svg'
+    width='1em'
+    height='1em'
+    fill='currentColor'
+    viewBox='0 0 40 20'
+    {...props}
+  >
+    <path
+      fill='currentColor'
+      d='M26.723 16.092a.57.57 0 0 1 .169-.408l5.015-5.015c.369-.369.369-.969 0-1.338l-5.015-5.015a.58.58 0 0 1 0-.815.58.58 0 0 1 .815 0l5.015 5.015a2.11 2.11 0 0 1 0 2.969l-5.015 5.014a.58.58 0 0 1-.815 0 .6.6 0 0 1-.17-.407M6.72 10c0-.538.208-1.077.616-1.484L12.351 3.5a.58.58 0 0 1 .815 0 .58.58 0 0 1 0 .815L8.151 9.33c-.369.369-.369.969 0 1.338l5.015 5.015a.58.58 0 0 1 0 .815.58.58 0 0 1-.815 0l-5.015-5.014A2.1 2.1 0 0 1 6.721 10'
+    />
+  </svg>
+);
+export default SvgCount;
+
+
+./shared/ui/icons/svg/Cross.tsx
+
+import type { SVGProps } from 'react';
+const SvgCross = (props: SVGProps<SVGSVGElement>) => (
+  <svg
+    xmlns='http://www.w3.org/2000/svg'
+    width='1em'
+    height='1em'
+    fill='currentColor'
+    viewBox='0 0 24 24'
+    {...props}
+  >
+    <path
+      fill='currentColor'
+      d='m16.744 8.288-8.486 8.485c-.29.29-.77.29-1.06 0a.755.755 0 0 1 0-1.06l8.485-8.486c.29-.29.77-.29 1.06 0s.29.77 0 1.06'
+    />
+    <path
+      fill='currentColor'
+      d='M16.744 16.773c-.29.29-.771.29-1.06 0L7.197 8.288a.755.755 0 0 1 0-1.061c.29-.29.77-.29 1.06 0l8.486 8.485c.29.29.29.77 0 1.06'
+    />
+  </svg>
+);
+export default SvgCross;
+
+
+./shared/ui/icons/svg/Done.tsx
+
+import type { SVGProps } from 'react';
+
+const SvgDone = (props: SVGProps<SVGSVGElement>) => (
+  <svg
+    xmlns='http://www.w3.org/2000/svg'
+    width='1em'
+    height='1em'
+    fill='none'
+    viewBox='0 0 24 24'
+    {...props}
+  >
+    <path stroke='currentColor' strokeWidth={1.5} d='M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z' />
+    <path
+      stroke='currentColor'
+      strokeLinecap='round'
+      strokeWidth={1.5}
+      d='m8.844 12.202 1.562 1.561a1.17 1.17 0 0 0 1.652 0l3.467-3.466'
+    />
+  </svg>
+);
+export default SvgDone;
+
+
+./shared/ui/icons/svg/Edit.tsx
+
+import type { SVGProps } from 'react';
+const SvgEdit = (props: SVGProps<SVGSVGElement>) => (
+  <svg
+    xmlns='http://www.w3.org/2000/svg'
+    width='1em'
+    height='1em'
+    fill='currentColor'
+    viewBox='0 0 24 24'
+    {...props}
+  >
+    <path
+      fill='currentColor'
+      d='M6.086 18.97c-.572 0-1.107-.197-1.491-.562-.488-.46-.723-1.154-.638-1.904l.347-3.04c.066-.571.413-1.33.816-1.744l7.7-8.15c1.923-2.035 3.93-2.092 5.965-.169 2.036 1.923 2.092 3.93.17 5.965l-7.701 8.15c-.394.423-1.126.817-1.698.91l-3.02.516c-.16.01-.3.029-.45.029M15.83 3.393c-.722 0-1.35.45-1.989 1.125l-7.7 8.16c-.187.197-.403.666-.44.938l-.348 3.039c-.037.31.038.563.207.722s.422.216.731.169l3.02-.516c.272-.047.723-.29.91-.488l7.7-8.15c1.163-1.238 1.586-2.383-.112-3.977-.75-.722-1.398-1.022-1.98-1.022'
+    />
+    <path
+      fill='currentColor'
+      d='M17.153 10.933h-.066a6.43 6.43 0 0 1-5.73-5.422.715.715 0 0 1 .59-.806.715.715 0 0 1 .807.59 5.04 5.04 0 0 0 4.484 4.24.704.704 0 0 1 .628.77.726.726 0 0 1-.713.627M20.586 22H3.703A.71.71 0 0 1 3 21.297c0-.385.319-.704.703-.704h16.883c.385 0 .703.319.703.704a.71.71 0 0 1-.703.703'
+    />
+  </svg>
+);
+export default SvgEdit;
+
+
+./shared/ui/icons/svg/Eye.tsx
+
+import type { SVGProps } from 'react';
+const SvgEye = (props: SVGProps<SVGSVGElement>) => (
+  <svg
+    xmlns='http://www.w3.org/2000/svg'
+    width='1em'
+    height='1em'
+    fill='currentColor'
+    viewBox='0 0 24 24'
+    {...props}
+  >
+    <path
+      fill='currentColor'
+      d='M12 16.33c-2.39 0-4.33-1.94-4.33-4.33S9.61 7.67 12 7.67s4.33 1.94 4.33 4.33-1.94 4.33-4.33 4.33m0-7.16c-1.56 0-2.83 1.27-2.83 2.83s1.27 2.83 2.83 2.83 2.83-1.27 2.83-2.83S13.56 9.17 12 9.17'
+    />
+    <path
+      fill='currentColor'
+      d='M12 21.02c-3.76 0-7.31-2.2-9.75-6.02-1.06-1.65-1.06-4.34 0-6 2.45-3.82 6-6.02 9.75-6.02s7.3 2.2 9.74 6.02c1.06 1.65 1.06 4.34 0 6-2.44 3.82-5.99 6.02-9.74 6.02m0-16.54c-3.23 0-6.32 1.94-8.48 5.33-.75 1.17-.75 3.21 0 4.38 2.16 3.39 5.25 5.33 8.48 5.33s6.32-1.94 8.48-5.33c.75-1.17.75-3.21 0-4.38-2.16-3.39-5.25-5.33-8.48-5.33'
+    />
+  </svg>
+);
+export default SvgEye;
+
+
+./shared/ui/icons/svg/EyeSlash.tsx
+
+import type { SVGProps } from 'react';
+const SvgEyeSlash = (props: SVGProps<SVGSVGElement>) => (
+  <svg
+    xmlns='http://www.w3.org/2000/svg'
+    width='1em'
+    height='1em'
+    fill='currentColor'
+    viewBox='0 0 24 24'
+    {...props}
+  >
+    <path
+      fill='currentColor'
+      d='M9.645 15.05a.7.7 0 0 1-.493-.204 4 4 0 0 1-1.182-2.847A4.03 4.03 0 0 1 12 7.97c1.07 0 2.084.42 2.846 1.182a.697.697 0 0 1 0 .986l-4.707 4.708a.7.7 0 0 1-.493.204m2.354-5.684a2.636 2.636 0 0 0-2.29 3.935l3.592-3.59A2.6 2.6 0 0 0 12 9.365'
+    />
+    <path
+      fill='currentColor'
+      d='M6.045 18.055a.7.7 0 0 1-.456-.167c-.996-.847-1.889-1.889-2.652-3.098-.986-1.535-.986-4.038 0-5.582 2.27-3.554 5.573-5.6 9.062-5.6 2.047 0 4.065.706 5.833 2.037a.698.698 0 0 1-.837 1.116c-1.526-1.154-3.256-1.758-4.996-1.758-3.005 0-5.88 1.805-7.89 4.958-.697 1.089-.697 2.987 0 4.075.698 1.089 1.498 2.028 2.382 2.791a.704.704 0 0 1 .075.986.68.68 0 0 1-.521.242M12 20.39a9.2 9.2 0 0 1-3.61-.744.7.7 0 0 1-.373-.912.7.7 0 0 1 .912-.372 7.8 7.8 0 0 0 3.06.633c3.006 0 5.88-1.805 7.89-4.959.698-1.088.698-2.986 0-4.075a13 13 0 0 0-.94-1.302.707.707 0 0 1 .103-.986.7.7 0 0 1 .986.102c.363.447.716.93 1.033 1.433.986 1.535.986 4.037 0 5.582-2.27 3.554-5.573 5.6-9.062 5.6'
+    />
+    <path
+      fill='currentColor'
+      d='M12.641 15.971a.705.705 0 0 1-.688-.567.685.685 0 0 1 .558-.81 2.62 2.62 0 0 0 2.065-2.065.706.706 0 0 1 .819-.558.7.7 0 0 1 .558.819 4 4 0 0 1-3.182 3.181c-.046-.009-.084 0-.13 0M2.695 22a.7.7 0 0 1-.493-.205.7.7 0 0 1 0-.986l6.95-6.95c.27-.27.716-.27.986 0s.27.717 0 .987l-6.95 6.95a.7.7 0 0 1-.493.204M14.353 10.343a.7.7 0 0 1-.493-.205.7.7 0 0 1 0-.986l6.95-6.95c.269-.27.716-.27.985 0 .27.27.27.717 0 .987l-6.95 6.95a.7.7 0 0 1-.492.204'
+    />
+  </svg>
+);
+export default SvgEyeSlash;
+
+
+./shared/ui/icons/svg/FilterSquare.tsx
+
+import type { SVGProps } from 'react';
+const SvgFilterSquare = (props: SVGProps<SVGSVGElement>) => (
+  <svg
+    xmlns='http://www.w3.org/2000/svg'
+    width='1em'
+    height='1em'
+    fill='currentColor'
+    viewBox='0 0 24 24'
+    {...props}
+  >
+    <path
+      fill='currentColor'
+      d='M11.424 18.419c-.307 0-.614-.075-.894-.233a1.75 1.75 0 0 1-.911-1.544v-2.865c0-.177-.14-.521-.28-.698l-2.018-2.12c-.381-.382-.67-1.052-.67-1.564V8.158c0-1.032.782-1.832 1.777-1.832h7.135c.977 0 1.777.8 1.777 1.776v1.191c0 .651-.372 1.367-.744 1.74l-2.354 2.083c-.149.13-.307.456-.307.726v2.325c0 .586-.353 1.238-.828 1.517l-.735.474a1.8 1.8 0 0 1-.948.26M8.428 7.72c-.223 0-.381.186-.381.437v1.237c0 .121.13.438.279.586l2.065 2.177c.316.4.623 1.042.623 1.619v2.865c0 .186.121.288.196.325.102.056.27.093.418 0l.744-.483a.58.58 0 0 0 .168-.335v-2.326c0-.66.325-1.395.79-1.777L15.637 10c.121-.121.307-.493.307-.726V8.102a.39.39 0 0 0-.381-.381z'
+    />
+    <path
+      fill='currentColor'
+      d='M14.79 22H9.21C4.157 22 2 19.842 2 14.79V9.21C2 4.157 4.158 2 9.21 2h5.58C19.843 2 22 4.158 22 9.21v5.58c0 5.052-2.158 7.21-7.21 7.21M9.21 3.395c-4.29 0-5.815 1.526-5.815 5.814v5.582c0 4.288 1.526 5.814 5.814 5.814h5.582c4.288 0 5.814-1.526 5.814-5.814V9.209c0-4.288-1.526-5.814-5.814-5.814z'
+    />
+  </svg>
+);
+export default SvgFilterSquare;
+
+
+./shared/ui/icons/svg/GalleryAdd.tsx
+
+import type { SVGProps } from 'react';
+const SvgGalleryAdd = (props: SVGProps<SVGSVGElement>) => (
+  <svg
+    xmlns='http://www.w3.org/2000/svg'
+    width='1em'
+    height='1em'
+    fill='currentColor'
+    viewBox='0 0 24 24'
+    {...props}
+  >
+    <path
+      fill='currentColor'
+      d='M9.21 10.837A2.557 2.557 0 0 1 6.65 8.28 2.557 2.557 0 0 1 9.21 5.721a2.557 2.557 0 0 1 2.558 2.558 2.557 2.557 0 0 1-2.558 2.558m0-3.72a1.163 1.163 0 1 0 0 2.326 1.163 1.163 0 0 0 0-2.327'
+    />
+    <path
+      fill='currentColor'
+      d='M14.79 22H9.21C4.157 22 2 19.842 2 14.79V9.21C2 4.157 4.158 2 9.21 2h3.72c.382 0 .698.316.698.698a.703.703 0 0 1-.698.697H9.21c-4.29 0-5.815 1.526-5.815 5.814v5.582c0 4.288 1.526 5.814 5.814 5.814h5.582c4.288 0 5.814-1.526 5.814-5.814V10.14c0-.382.316-.698.697-.698.382 0 .698.316.698.697v4.652C22 19.84 19.842 22 14.79 22'
+    />
+    <path
+      fill='currentColor'
+      d='M20.605 6.186h-5.117a.703.703 0 0 1-.697-.698c0-.381.316-.697.697-.697h5.117c.38 0 .697.316.697.697a.703.703 0 0 1-.697.698'
+    />
+    <path
+      fill='currentColor'
+      d='M18.046 8.744a.703.703 0 0 1-.697-.697V2.93c0-.381.316-.697.697-.697.382 0 .698.316.698.697v5.117a.703.703 0 0 1-.698.697M3.32 19.163a.699.699 0 0 1-.39-1.275l4.586-3.079c1.005-.67 2.39-.595 3.303.177l.306.27c.466.4 1.256.4 1.712 0l3.87-3.321c.995-.847 2.54-.847 3.535 0l1.516 1.302a.703.703 0 0 1 .074.986.704.704 0 0 1-.986.075l-1.516-1.303c-.465-.4-1.256-.4-1.711 0l-3.87 3.321c-.986.847-2.54.847-3.535 0l-.307-.27c-.428-.362-1.135-.4-1.61-.074l-4.576 3.08a.8.8 0 0 1-.4.11'
+    />
+  </svg>
+);
+export default SvgGalleryAdd;
+
+
+./shared/ui/icons/svg/GalleryEdit.tsx
+
+import type { SVGProps } from 'react';
+const SvgGalleryEdit = (props: SVGProps<SVGSVGElement>) => (
+  <svg
+    xmlns='http://www.w3.org/2000/svg'
+    width='1em'
+    height='1em'
+    fill='currentColor'
+    viewBox='0 0 24 24'
+    {...props}
+  >
+    <path
+      fill='currentColor'
+      d='M9.207 10.84A2.556 2.556 0 0 1 6.65 8.282a2.556 2.556 0 0 1 2.557-2.557 2.556 2.556 0 0 1 2.558 2.557 2.556 2.556 0 0 1-2.558 2.558m0-3.72a1.163 1.163 0 1 0 .001 2.326 1.163 1.163 0 0 0 0-2.326'
+    />
+    <path
+      fill='currentColor'
+      d='M14.788 22h-5.58C4.158 22 2 19.842 2 14.793v-5.58c0-5.05 2.158-7.208 7.208-7.208h3.72c.38 0 .697.316.697.697a.703.703 0 0 1-.697.698h-3.72c-4.288 0-5.813 1.525-5.813 5.812v5.58c0 4.288 1.525 5.813 5.813 5.813h5.58c4.287 0 5.812-1.525 5.812-5.812v-4.65c0-.382.316-.698.698-.698.38 0 .697.316.697.697v4.65c0 5.05-2.158 7.208-7.208 7.208'
+    />
+    <path
+      fill='currentColor'
+      d='M15.41 9.91c-.362 0-.697-.13-.939-.381a1.35 1.35 0 0 1-.363-1.154l.186-1.292c.047-.326.242-.726.484-.958l3.376-3.376c1.349-1.349 2.52-.577 3.097 0 .549.549.8 1.125.744 1.72-.047.475-.288.93-.744 1.377l-3.376 3.376a1.96 1.96 0 0 1-.958.483l-1.293.186c-.074.019-.148.019-.213.019m3.72-6.166L15.756 7.12a.5.5 0 0 0-.084.177l-.177 1.209 1.218-.168a.5.5 0 0 0 .177-.093l3.376-3.376c.205-.204.326-.39.335-.53.019-.195-.177-.437-.335-.595-.483-.484-.707-.428-1.134 0'
+    />
+    <path
+      fill='currentColor'
+      d='M20.275 6.543a.6.6 0 0 1-.186-.028 3.79 3.79 0 0 1-2.595-2.594.69.69 0 0 1 .483-.856.69.69 0 0 1 .856.484 2.4 2.4 0 0 0 1.637 1.637.697.697 0 0 1 .483.855.735.735 0 0 1-.678.502M3.32 19.164a.699.699 0 0 1-.39-1.275l4.585-3.078c1.004-.67 2.39-.595 3.301.177l.307.27c.465.4 1.256.4 1.712 0l3.868-3.32c.986-.847 2.54-.847 3.534 0l1.516 1.301a.703.703 0 0 1 .075.986.703.703 0 0 1-.986.075l-1.516-1.302c-.465-.4-1.256-.4-1.711 0l-3.87 3.32c-.985.846-2.538.846-3.533 0l-.307-.27c-.428-.363-1.135-.4-1.609-.074l-4.575 3.078a.8.8 0 0 1-.4.111'
+    />
+  </svg>
+);
+export default SvgGalleryEdit;
+
+
+./shared/ui/icons/svg/Global.tsx
+
+import type { SVGProps } from 'react';
+const SvgGlobal = (props: SVGProps<SVGSVGElement>) => (
+  <svg
+    xmlns='http://www.w3.org/2000/svg'
+    width='1em'
+    height='1em'
+    fill='currentColor'
+    viewBox='0 0 24 24'
+    {...props}
+  >
+    <path
+      fill='currentColor'
+      d='M12 22C6.484 22 2 17.516 2 12S6.484 2 12 2s10 4.484 10 10-4.484 10-10 10m0-18.605c-4.744 0-8.605 3.86-8.605 8.605 0 4.744 3.86 8.605 8.605 8.605 4.744 0 8.605-3.86 8.605-8.605 0-4.744-3.86-8.605-8.605-8.605'
+    />
+    <path
+      fill='currentColor'
+      d='M9.21 21.07h-.93a.703.703 0 0 1-.698-.698c0-.381.297-.688.679-.698a27.43 27.43 0 0 1 0-15.348.693.693 0 0 1-.68-.698c0-.381.317-.698.698-.698h.93c.224 0 .438.112.568.289.13.186.168.418.093.632a26 26 0 0 0 0 16.307.7.7 0 0 1-.093.633.73.73 0 0 1-.567.279M14.79 21.07a.693.693 0 0 1-.66-.921 26 26 0 0 0 0-16.307.697.697 0 1 1 1.32-.447 27.27 27.27 0 0 1 .001 17.182.69.69 0 0 1-.66.493'
+    />
+    <path
+      fill='currentColor'
+      d='M12 16.837a27.1 27.1 0 0 1-7.674-1.098.7.7 0 0 1-.698.68.703.703 0 0 1-.698-.698v-.93c0-.224.112-.437.289-.568a.7.7 0 0 1 .632-.093 26 26 0 0 0 16.307 0 .7.7 0 0 1 .633.093c.186.13.288.344.288.568v.93a.703.703 0 0 1-.698.698.693.693 0 0 1-.697-.68A27.3 27.3 0 0 1 12 16.838M20.372 9.907a.6.6 0 0 1-.223-.037 26 26 0 0 0-16.307 0 .697.697 0 0 1-.884-.437.71.71 0 0 1 .447-.884 27.27 27.27 0 0 1 17.181 0c.363.12.567.52.437.884a.68.68 0 0 1-.65.474'
+    />
+  </svg>
+);
+export default SvgGlobal;
+
+
+./shared/ui/icons/svg/Home.tsx
+
+import type { SVGProps } from 'react';
+const SvgHome = (props: SVGProps<SVGSVGElement>) => (
+  <svg
+    xmlns='http://www.w3.org/2000/svg'
+    width='1em'
+    height='1em'
+    fill='currentColor'
+    viewBox='0 0 24 24'
+    {...props}
+  >
+    <path
+      fill='currentColor'
+      d='M17.386 22H6.614C4.065 22 2 19.923 2 17.372v-6.9c0-1.267.781-2.86 1.786-3.642L8.8 2.919c1.507-1.174 3.916-1.23 5.48-.13l5.748 4.032C21.135 7.594 22 9.25 22 10.6v6.78A4.62 4.62 0 0 1 17.386 22M9.656 4.018l-5.014 3.91c-.66.522-1.247 1.705-1.247 2.543v6.9a3.23 3.23 0 0 0 3.219 3.232h10.772a3.22 3.22 0 0 0 3.219-3.222v-6.78c0-.893-.642-2.132-1.377-2.635l-5.749-4.032c-1.06-.745-2.81-.708-3.823.084'
+    />
+    <path
+      fill='currentColor'
+      d='M12 18.75c-.41 0-.75-.34-.75-.75v-3c0-.41.34-.75.75-.75s.75.34.75.75v3c0 .41-.34.75-.75.75'
+    />
+  </svg>
+);
+export default SvgHome;
+
+
+./shared/ui/icons/svg/Idea.tsx
+
+import type { SVGProps } from 'react';
+const SvgIdea = (props: SVGProps<SVGSVGElement>) => (
+  <svg
+    xmlns='http://www.w3.org/2000/svg'
+    width='1em'
+    height='1em'
+    fill='none'
+    viewBox='0 0 24 24'
+    {...props}
+  >
+    <path
+      stroke='currentColor'
+      strokeLinecap='round'
+      strokeLinejoin='round'
+      strokeWidth={1.5}
+      d='M6.09 14.999a6.9 6.9 0 0 1-.59-2.794C5.5 8.5 8.41 5.499 12 5.499s6.5 3.002 6.5 6.706a6.9 6.9 0 0 1-.59 2.794m-5.91-13v1m10 9h-1m-18 0H2m17.07-7.071-.707.707m-12.726.001-.707-.707m9.587 14.377c1.01-.327 1.416-1.252 1.53-2.182.034-.278-.195-.509-.475-.509H8.477a.483.483 0 0 0-.488.534c.112.928.394 1.606 1.464 2.156m5.064.001-5.064-.001m5.064.001c-.121 1.945-.683 2.715-2.51 2.693-1.954.036-2.404-.917-2.554-2.694'
+    />
+  </svg>
+);
+export default SvgIdea;
+
+
+./shared/ui/icons/svg/index.ts
+
+export { default as Add } from './Add';
+export { default as ArrowSquareLeft } from './ArrowSquareLeft';
+export { default as ArrowSquareRight } from './ArrowSquareRight';
+export { default as Book } from './Book';
+export { default as Briefcase } from './Briefcase';
+export { default as Calendar } from './Calendar';
+export { default as CheckboxDone } from './CheckboxDone';
+export { default as CheckboxEmpty } from './CheckboxEmpty';
+export { default as CheckboxRemove } from './CheckboxRemove';
+export { default as ChevronDown } from './ChevronDown';
+export { default as ChevronRight } from './ChevronRight';
+export { default as ChevronUp } from './ChevronUp';
+export { default as Clock } from './Clock';
+export { default as Count } from './Count';
+export { default as Cross } from './Cross';
+export { default as Done } from './Done';
+export { default as Edit } from './Edit';
+export { default as EyeSlash } from './EyeSlash';
+export { default as Eye } from './Eye';
+export { default as FilterSquare } from './FilterSquare';
+export { default as GalleryAdd } from './GalleryAdd';
+export { default as GalleryEdit } from './GalleryEdit';
+export { default as Global } from './Global';
+export { default as Home } from './Home';
+export { default as Idea } from './Idea';
+export { default as Lifestyle } from './Lifestyle';
+export { default as Like } from './Like';
+export { default as Logout } from './Logout';
+export { default as MessageText } from './MessageText';
+export { default as Moon } from './Moon';
+export { default as MoreSquare } from './MoreSquare';
+export { default as Notification } from './Notification';
+export { default as Palette } from './Palette';
+export { default as PlusCircle } from './PlusCircle';
+export { default as RadiobuttonActive } from './RadiobuttonActive';
+export { default as RadiobuttonEmpty } from './RadiobuttonEmpty';
+export { default as Request } from './Request';
+export { default as Scroll1 } from './Scroll1';
+export { default as Scroll } from './Scroll';
+export { default as Search } from './Search';
+export { default as Share } from './Share';
+export { default as Sort } from './Sort';
+export { default as Sun } from './Sun';
+export { default as UserCircle } from './UserCircle';
+export { default as User } from './User';
+
+
+./shared/ui/icons/svg/Lifestyle.tsx
+
+import type { SVGProps } from 'react';
+
+const SvgLifestyle = (props: SVGProps<SVGSVGElement>) => (
+  <svg
+    xmlns='http://www.w3.org/2000/svg'
+    width='1em'
+    height='1em'
+    fill='none'
+    viewBox='0 0 24 24'
+    {...props}
+  >
+    <path
+      stroke='currentColor'
+      strokeLinecap='round'
+      strokeLinejoin='round'
+      strokeWidth={1.5}
+      d='M14.823 8.637c-3.838-2.479-7.809-.7-11.478-4.584-.855-.907-.358 10.165 4.235 14.361 3.358 3.065 8.542 2.723 10.29-.255 1.749-2.979.79-7.044-3.048-9.522'
+    />
+    <path
+      stroke='currentColor'
+      strokeLinecap='round'
+      strokeLinejoin='round'
+      strokeWidth={1.5}
+      d='M8.395 12.159c3.712 3.496 7.554 5.568 12.605 6.345'
+    />
+  </svg>
+);
+export default SvgLifestyle;
+
+
+./shared/ui/icons/svg/Like.tsx
+
+import type { SVGProps } from 'react';
+const SvgLike = (props: SVGProps<SVGSVGElement>) => (
+  <svg
+    xmlns='http://www.w3.org/2000/svg'
+    width='1em'
+    height='1em'
+    fill='none'
+    viewBox='0 0 24 24'
+    {...props}
+  >
+    <path
+      fill='none'
+      stroke='currentColor'
+      strokeLinecap='round'
+      strokeLinejoin='round'
+      strokeWidth={1}
+      d='M7.95 4C5.216 4 3 6.152 3 8.807 3 13.614 8.85 17.983 12 19c3.15-1.017 9-5.386 9-10.193C21 6.152 18.784 4 16.05 4A4.99 4.99 0 0 0 12 6.042 4.99 4.99 0 0 0 7.95 4'
+    />
+  </svg>
+);
+export default SvgLike;
+
+
+./shared/ui/icons/svg/Logout.tsx
+
+import type { SVGProps } from 'react';
+const SvgLogout = (props: SVGProps<SVGSVGElement>) => (
+  <svg
+    xmlns='http://www.w3.org/2000/svg'
+    width='1em'
+    height='1em'
+    fill='currentColor'
+    viewBox='0 0 24 24'
+    {...props}
+  >
+    <path
+      fill='currentColor'
+      d='M8.867 22h.126c4.324 0 6.407-1.704 6.768-5.52a.73.73 0 0 0-.662-.8.745.745 0 0 0-.799.663c-.282 3.057-1.723 4.196-5.316 4.196h-.127c-3.963 0-5.365-1.402-5.365-5.365V8.826c0-3.963 1.402-5.365 5.365-5.365h.127c3.612 0 5.053 1.158 5.316 4.274.049.4.39.701.799.662a.73.73 0 0 0 .671-.788C15.44 3.733 13.346 2 8.993 2h-.126C4.086 2 2.04 4.045 2.04 8.826v6.348C2.041 19.955 4.086 22 8.867 22'
+    />
+    <path
+      fill='currentColor'
+      d='M9.1 12.73h11.081c.4 0 .73-.33.73-.73s-.33-.73-.73-.73H9.101c-.4 0-.73.33-.73.73s.33.73.73.73'
+    />
+    <path
+      fill='currentColor'
+      d='M18.01 15.992c.185 0 .37-.068.516-.214l3.262-3.262a.735.735 0 0 0 0-1.032l-3.262-3.262a.735.735 0 0 0-1.032 0 .735.735 0 0 0 0 1.032L20.24 12l-2.746 2.746a.735.735 0 0 0 0 1.032.7.7 0 0 0 .516.214'
+    />
+  </svg>
+);
+export default SvgLogout;
+
+
+./shared/ui/icons/svg/MessageText.tsx
+
+import type { SVGProps } from 'react';
+const SvgMessageText = (props: SVGProps<SVGSVGElement>) => (
+  <svg
+    xmlns='http://www.w3.org/2000/svg'
+    width='1em'
+    height='1em'
+    fill='currentColor'
+    viewBox='0 0 24 24'
+    {...props}
+  >
+    <path
+      fill='currentColor'
+      d='M11.972 22c-.64 0-1.243-.325-1.67-.89l-1.391-1.856a.44.44 0 0 0-.186-.093h-.463C4.393 19.161 2 18.113 2 12.9V8.262C2 4.162 4.161 2 8.262 2h7.42c4.1 0 6.262 2.161 6.262 6.262V12.9c0 4.1-2.161 6.261-6.261 6.261h-.464a.24.24 0 0 0-.186.093l-1.391 1.855c-.427.566-1.03.891-1.67.891M8.262 3.391c-3.321 0-4.87 1.55-4.87 4.87V12.9c0 4.193 1.437 4.87 4.87 4.87h.463c.474 0 1.012.269 1.3.65l1.39 1.855c.325.426.79.426 1.114 0l1.391-1.856c.306-.408.789-.65 1.299-.65h.464c3.32 0 4.87-1.548 4.87-4.87V8.263c0-3.321-1.55-4.87-4.87-4.87z'
+    />
+    <path
+      fill='currentColor'
+      d='M16.61 8.957H7.334a.7.7 0 0 1-.696-.695.7.7 0 0 1 .696-.696h9.276a.7.7 0 0 1 .696.696.7.7 0 0 1-.696.695M12.9 13.596H7.334a.7.7 0 0 1-.696-.696.7.7 0 0 1 .696-.696H12.9a.7.7 0 0 1 .695.696.7.7 0 0 1-.695.695'
+    />
+  </svg>
+);
+export default SvgMessageText;
+
+
+./shared/ui/icons/svg/Moon.tsx
+
+import type { SVGProps } from 'react';
+const SvgMoon = (props: SVGProps<SVGSVGElement>) => (
+  <svg
+    xmlns='http://www.w3.org/2000/svg'
+    width='1em'
+    height='1em'
+    fill='currentColor'
+    viewBox='0 0 24 24'
+    {...props}
+  >
+    <path
+      fill='currentColor'
+      d='M12.426 22c-.159 0-.317 0-.475-.01-5.209-.232-9.562-4.427-9.925-9.543C1.71 8.057 4.25 3.955 8.342 2.234c1.163-.483 1.777-.111 2.037.159.26.26.623.865.14 1.971a7.6 7.6 0 0 0-.633 3.116c.019 4.121 3.442 7.618 7.618 7.786.605.028 1.2-.019 1.777-.121 1.227-.223 1.739.27 1.934.586.196.316.419.995-.325 2C18.918 20.428 15.783 22 12.425 22m-9.014-9.655c.317 4.428 4.093 8.055 8.595 8.25a9.05 9.05 0 0 0 7.748-3.683 1.9 1.9 0 0 0 .233-.41 1.5 1.5 0 0 0-.465.029 9.7 9.7 0 0 1-2.084.14c-4.911-.196-8.93-4.317-8.957-9.172 0-1.284.25-2.52.762-3.683.093-.205.112-.344.121-.419-.083 0-.232.019-.474.121-3.544 1.488-5.739 5.041-5.479 8.827'
+    />
+  </svg>
+);
+export default SvgMoon;
+
+
+./shared/ui/icons/svg/MoreSquare.tsx
+
+import type { SVGProps } from 'react';
+const SvgMoreSquare = (props: SVGProps<SVGSVGElement>) => (
+  <svg
+    xmlns='http://www.w3.org/2000/svg'
+    width='1em'
+    height='1em'
+    fill='currentColor'
+    viewBox='0 0 24 24'
+    {...props}
+  >
+    <path
+      fill='currentColor'
+      d='M14.79 22H9.21C4.157 22 2 19.842 2 14.79V9.21C2 4.157 4.158 2 9.21 2h5.58C19.843 2 22 4.158 22 9.21v5.58c0 5.052-2.158 7.21-7.21 7.21M9.21 3.395c-4.29 0-5.815 1.526-5.815 5.814v5.582c0 4.288 1.526 5.814 5.814 5.814h5.582c4.288 0 5.814-1.526 5.814-5.814V9.209c0-4.288-1.526-5.814-5.814-5.814z'
+    />
+    <path
+      fill='currentColor'
+      d='M12 12.93a.927.927 0 0 1-.93-.93c0-.512.418-.93.93-.93s.93.418.93.93-.409.93-.93.93M15.72 12.93a.927.927 0 0 1-.93-.93c0-.512.42-.93.93-.93.512 0 .931.418.931.93s-.41.93-.93.93M8.279 12.93a.927.927 0 0 1-.93-.93c0-.512.418-.93.93-.93.511 0 .93.418.93.93s-.41.93-.93.93'
+    />
+  </svg>
+);
+export default SvgMoreSquare;
+
+
+./shared/ui/icons/svg/Notification.tsx
+
+import type { SVGProps } from 'react';
+
+const SvgNotification = (props: SVGProps<SVGSVGElement>) => (
+  <svg
+    xmlns='http://www.w3.org/2000/svg'
+    width='1em'
+    height='1em'
+    fill='none'
+    viewBox='0 0 24 24'
+    {...props}
+  >
+    <path
+      stroke='currentColor'
+      strokeLinecap='round'
+      strokeLinejoin='round'
+      strokeWidth={1.5}
+      d='M3.527 14.493c-.192 1.255.664 2.125 1.712 2.559 4.016 1.665 9.606 1.665 13.622 0 1.048-.434 1.904-1.305 1.712-2.559-.117-.771-.7-1.413-1.13-2.04-.565-.832-.62-1.738-.621-2.703 0-3.728-3.03-6.75-6.772-6.75-3.741 0-6.773 3.022-6.773 6.75 0 .965-.055 1.872-.62 2.703-.43.627-1.012 1.269-1.13 2.04'
+    />
+    <path
+      stroke='currentColor'
+      strokeLinecap='round'
+      strokeLinejoin='round'
+      strokeWidth={1.5}
+      d='M8.45 18.3c.412 1.552 1.869 2.7 3.6 2.7 1.733 0 3.187-1.148 3.6-2.7'
+    />
+  </svg>
+);
+export default SvgNotification;
+
+
+./shared/ui/icons/svg/Palette.tsx
+
+import type { SVGProps } from 'react';
+
+const SvgPalette = (props: SVGProps<SVGSVGElement>) => (
+  <svg
+    xmlns='http://www.w3.org/2000/svg'
+    width='1em'
+    height='1em'
+    fill='none'
+    viewBox='0 0 24 24'
+    {...props}
+  >
+    <path
+      fill='currentColor'
+      d='M15.404 8.784a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5M10.906 7.971a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5M7.404 10.69a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5M6.435 14.906a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5M8.654 18.698a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5'
+    />
+    <path
+      stroke='currentColor'
+      strokeLinejoin='round'
+      strokeWidth={1.5}
+      d='M21.25 12.25A9.25 9.25 0 1 0 12 21.5c1.318 0 2.224-1.28 2.329-2.594l.117-1.473a3 3 0 0 1 2.758-2.752l1.651-.129c1.28-.1 2.395-1.019 2.395-2.302Z'
+    />
+  </svg>
+);
+export default SvgPalette;
+
+
+./shared/ui/icons/svg/PlusCircle.tsx
+
+import type { SVGProps } from 'react';
+const SvgPlusCircle = (props: SVGProps<SVGSVGElement>) => (
+  <svg
+    xmlns='http://www.w3.org/2000/svg'
+    width='1em'
+    height='1em'
+    fill='currentColor'
+    viewBox='0 0 24 24'
+    {...props}
+  >
+    <path
+      fill='currentColor'
+      d='M12 22C6.484 22 2 17.516 2 12S6.484 2 12 2s10 4.484 10 10-4.484 10-10 10m0-18.605c-4.744 0-8.605 3.86-8.605 8.605 0 4.744 3.86 8.605 8.605 8.605 4.744 0 8.605-3.86 8.605-8.605 0-4.744-3.86-8.605-8.605-8.605'
+    />
+    <path
+      fill='currentColor'
+      d='M15.721 12.698H8.28A.703.703 0 0 1 7.582 12c0-.381.316-.698.697-.698h7.442c.381 0 .698.317.698.698a.703.703 0 0 1-.698.698'
+    />
+    <path
+      fill='currentColor'
+      d='M12 16.419a.703.703 0 0 1-.698-.698V8.279c0-.381.316-.698.698-.698s.698.317.698.698v7.442a.703.703 0 0 1-.698.698'
+    />
+  </svg>
+);
+export default SvgPlusCircle;
+
+
+./shared/ui/icons/svg/RadiobuttonActive.tsx
+
+import type { SVGProps } from 'react';
+const SvgRadiobuttonActive = (props: SVGProps<SVGSVGElement>) => (
+  <svg
+    xmlns='http://www.w3.org/2000/svg'
+    width='1em'
+    height='1em'
+    fill='currentColor'
+    viewBox='0 0 24 24'
+    {...props}
+  >
+    <path
+      fill='currentColor'
+      d='M12 22C6.484 22 2 17.516 2 12S6.484 2 12 2s10 4.484 10 10-4.484 10-10 10m0-18.605c-4.744 0-8.605 3.86-8.605 8.605 0 4.744 3.86 8.605 8.605 8.605 4.744 0 8.605-3.86 8.605-8.605 0-4.744-3.86-8.605-8.605-8.605'
+    />
+    <circle cx={12} cy={12} r={5} fill='currentColor' />
+  </svg>
+);
+export default SvgRadiobuttonActive;
+
+
+./shared/ui/icons/svg/RadiobuttonEmpty.tsx
+
+import type { SVGProps } from 'react';
+const SvgRadiobuttonEmpty = (props: SVGProps<SVGSVGElement>) => (
+  <svg
+    xmlns='http://www.w3.org/2000/svg'
+    width='1em'
+    height='1em'
+    fill='currentColor'
+    viewBox='0 0 24 24'
+    {...props}
+  >
+    <path
+      fill='currentColor'
+      d='M12 22C6.484 22 2 17.516 2 12S6.484 2 12 2s10 4.484 10 10-4.484 10-10 10m0-18.605c-4.744 0-8.605 3.86-8.605 8.605 0 4.744 3.86 8.605 8.605 8.605 4.744 0 8.605-3.86 8.605-8.605 0-4.744-3.86-8.605-8.605-8.605'
+    />
+  </svg>
+);
+export default SvgRadiobuttonEmpty;
+
+
+./shared/ui/icons/svg/Request.tsx
+
+import type { SVGProps } from 'react';
+const SvgRequest = (props: SVGProps<SVGSVGElement>) => (
+  <svg
+    xmlns='http://www.w3.org/2000/svg'
+    width='1em'
+    height='1em'
+    fill='currentColor'
+    viewBox='0 0 24 24'
+    {...props}
+  >
+    <path
+      fill='currentColor'
+      d='M16.651 20.21H7.35C3.953 20.21 2 18.255 2 14.86V8.35C2 4.953 3.953 3 7.349 3h9.302C20.047 3 22 4.953 22 8.349v6.512c0 3.395-1.953 5.348-5.349 5.348M7.35 4.394c-2.66 0-3.954 1.293-3.954 3.954v6.512c0 2.66 1.293 3.953 3.954 3.953h9.302c2.66 0 3.954-1.293 3.954-3.953V8.349c0-2.66-1.293-3.954-3.954-3.954z'
+    />
+    <path
+      fill='currentColor'
+      d='M12 12.414c-.782 0-1.572-.242-2.177-.735L6.911 9.353a.696.696 0 0 1 .866-1.088l2.911 2.326c.707.567 1.907.567 2.614 0l2.912-2.326a.687.687 0 0 1 .977.112.687.687 0 0 1-.112.976l-2.912 2.326c-.595.493-1.386.735-2.167.735'
+    />
+  </svg>
+);
+export default SvgRequest;
+
+
+./shared/ui/icons/svg/Scroll.tsx
+
+import type { SVGProps } from 'react';
+const SvgScroll = (props: SVGProps<SVGSVGElement>) => (
+  <svg
+    xmlns='http://www.w3.org/2000/svg'
+    width='1em'
+    height='1em'
+    fill='currentColor'
+    viewBox='0 0 24 24'
+    {...props}
+  >
+    <path
+      fill='currentColor'
+      d='M2 14.79V9.21C2 4.157 4.158 2 9.21 2h5.58C19.843 2 22 4.158 22 9.21v5.58c0 5.052-2.158 7.21-7.21 7.21H9.21C4.157 22 2 19.842 2 14.79m18.605-5.58c0-4.29-1.526-5.815-5.814-5.815H9.209c-4.288 0-5.814 1.526-5.814 5.814v5.582c0 4.288 1.526 5.814 5.814 5.814h5.582c4.288 0 5.814-1.526 5.814-5.814z'
+    />
+    <path
+      fill='currentColor'
+      d='M8.484 9.767a.7.7 0 0 1 .205-.493l2.316-2.316a1.4 1.4 0 0 1 1.981 0l2.317 2.316c.27.27.27.717 0 .987a.7.7 0 0 1-.987 0L12 7.944l-2.325 2.317a.7.7 0 0 1-.986 0 .73.73 0 0 1-.205-.494M8.483 14.233a.7.7 0 0 1 .205-.494c.27-.27.716-.27.986 0L12 16.057l2.325-2.317c.27-.27.717-.27.986 0 .27.27.27.717 0 .987l-2.316 2.316a1.4 1.4 0 0 1-1.981 0l-2.317-2.316a.69.69 0 0 1-.214-.494'
+    />
+  </svg>
+);
+export default SvgScroll;
+
+
+./shared/ui/icons/svg/Scroll1.tsx
+
+import type { SVGProps } from 'react';
+const SvgScroll1 = (props: SVGProps<SVGSVGElement>) => (
+  <svg
+    xmlns='http://www.w3.org/2000/svg'
+    width='1em'
+    height='1em'
+    fill='currentColor'
+    viewBox='0 0 24 24'
+    {...props}
+  >
+    <path
+      fill='currentColor'
+      d='M12.5 22a2.35 2.35 0 0 1-1.67-.698l-5.642-5.688a.66.66 0 0 1 0-.924.65.65 0 0 1 .917 0l5.642 5.687a1.06 1.06 0 0 0 1.506 0l5.642-5.687a.65.65 0 0 1 .917 0c.25.253.25.671 0 .924l-5.642 5.688A2.35 2.35 0 0 1 12.5 22M12.5 2a2.35 2.35 0 0 0-1.67.698L5.188 8.386a.66.66 0 0 0 0 .924.65.65 0 0 0 .917 0l5.642-5.687a1.06 1.06 0 0 1 1.506 0l5.642 5.687a.65.65 0 0 0 .917 0 .66.66 0 0 0 0-.924L14.17 2.698A2.35 2.35 0 0 0 12.5 2'
+    />
+  </svg>
+);
+export default SvgScroll1;
+
+
+./shared/ui/icons/svg/Search.tsx
+
+import type { SVGProps } from 'react';
+const SvgSearch = (props: SVGProps<SVGSVGElement>) => (
+  <svg
+    xmlns='http://www.w3.org/2000/svg'
+    width='1em'
+    height='1em'
+    fill='currentColor'
+    viewBox='0 0 24 24'
+    {...props}
+  >
+    <path
+      fill='currentColor'
+      d='M11.535 21.07C6.279 21.07 2 16.79 2 11.535 2 6.279 6.28 2 11.535 2c5.256 0 9.535 4.28 9.535 9.535 0 5.256-4.28 9.535-9.535 9.535m0-17.675c-4.493 0-8.14 3.656-8.14 8.14s3.647 8.14 8.14 8.14 8.14-3.656 8.14-8.14-3.647-8.14-8.14-8.14M21.302 22a.7.7 0 0 1-.493-.205l-1.86-1.86a.7.7 0 0 1 0-.986c.27-.27.716-.27.986 0l1.86 1.86c.27.27.27.717 0 .986a.7.7 0 0 1-.493.205'
+    />
+  </svg>
+);
+export default SvgSearch;
+
+
+./shared/ui/icons/svg/Share.tsx
+
+import type { SVGProps } from 'react';
+const SvgShare = (props: SVGProps<SVGSVGElement>) => (
+  <svg
+    xmlns='http://www.w3.org/2000/svg'
+    width='1em'
+    height='1em'
+    fill='none'
+    viewBox='0 0 24 24'
+    {...props}
+  >
+    <path
+      stroke='currentColor'
+      strokeLinejoin='round'
+      strokeWidth={1.5}
+      d='M17.5 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm-11 6.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z'
+    />
+    <path
+      stroke='currentColor'
+      strokeLinecap='round'
+      strokeLinejoin='round'
+      strokeWidth={1.5}
+      d='m15 6.788-6.33 3.835m0 2.659 6.67 3.942'
+    />
+    <path
+      stroke='currentColor'
+      strokeLinejoin='round'
+      strokeWidth={1.5}
+      d='M17.5 16a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Z'
+    />
+  </svg>
+);
+export default SvgShare;
+
+
+./shared/ui/icons/svg/Sort.tsx
+
+import type { SVGProps } from 'react';
+const SvgSort = (props: SVGProps<SVGSVGElement>) => (
+  <svg
+    xmlns='http://www.w3.org/2000/svg'
+    width='1em'
+    height='1em'
+    fill='currentColor'
+    viewBox='0 0 24 24'
+    {...props}
+  >
+    <path
+      fill='currentColor'
+      d='M10.564 7.822a.69.69 0 0 1-.49-.203L7.127 4.672 4.18 7.62a.697.697 0 0 1-.98 0 .697.697 0 0 1 0-.98l3.437-3.436a.69.69 0 0 1 .98 0l3.436 3.437a.697.697 0 0 1 0 .979.69.69 0 0 1-.49.203'
+    />
+    <path
+      fill='currentColor'
+      d='M7.126 21.014a.7.7 0 0 1-.692-.693V3.693c0-.379.314-.693.692-.693.38 0 .693.314.693.693V20.32a.7.7 0 0 1-.693.693M16.873 21.014a.7.7 0 0 1-.49-.203l-3.436-3.437a.697.697 0 0 1 0-.979.697.697 0 0 1 .98 0l2.946 2.947 2.947-2.947a.697.697 0 0 1 .98 0 .697.697 0 0 1 0 .98l-3.437 3.436a.7.7 0 0 1-.49.203'
+    />
+    <path
+      fill='currentColor'
+      d='M16.864 21.014a.7.7 0 0 1-.693-.693V3.693c0-.379.314-.693.693-.693s.693.314.693.693V20.32a.69.69 0 0 1-.693.693'
+    />
+  </svg>
+);
+export default SvgSort;
+
+
+./shared/ui/icons/svg/Sun.tsx
+
+import type { SVGProps } from 'react';
+const SvgSun = (props: SVGProps<SVGSVGElement>) => (
+  <svg
+    xmlns='http://www.w3.org/2000/svg'
+    width='1em'
+    height='1em'
+    fill='currentColor'
+    viewBox='0 0 24 24'
+    {...props}
+  >
+    <path
+      fill='currentColor'
+      d='M12.018 18.621a6.61 6.61 0 0 1-6.602-6.603 6.61 6.61 0 0 1 6.602-6.603 6.61 6.61 0 0 1 6.603 6.603 6.61 6.61 0 0 1-6.603 6.603m0-11.84a5.243 5.243 0 0 0-5.236 5.237 5.243 5.243 0 0 0 5.236 5.237 5.243 5.243 0 0 0 5.237-5.237 5.243 5.243 0 0 0-5.237-5.237M12.018 22c-.5 0-.91-.373-.91-.874v-.073c0-.501.41-.91.91-.91.501 0 .911.409.911.91 0 .5-.41.947-.91.947m6.503-2.568a.93.93 0 0 1-.647-.264l-.118-.119a.907.907 0 1 1 1.284-1.284l.119.118a.907.907 0 0 1-.638 1.549m-13.006 0a.93.93 0 0 1-.646-.264.907.907 0 0 1 0-1.285l.118-.118a.907.907 0 1 1 1.284 1.284l-.118.119a.9.9 0 0 1-.638.264m15.61-6.503h-.072c-.501 0-.91-.41-.91-.91 0-.502.409-.912.91-.912.5 0 .947.41.947.911s-.373.911-.874.911m-18.141 0H2.91c-.501 0-.911-.41-.911-.91 0-.502.41-.912.91-.912.502 0 .948.41.948.911s-.373.911-.874.911m15.419-6.384a.93.93 0 0 1-.647-.264.907.907 0 0 1 0-1.285l.118-.118a.907.907 0 1 1 1.285 1.284l-.119.119a.9.9 0 0 1-.637.264m-12.77 0a.93.93 0 0 1-.646-.264l-.118-.128a.907.907 0 1 1 1.284-1.284l.118.118a.907.907 0 0 1 0 1.284.88.88 0 0 1-.637.274m6.385-2.687c-.5 0-.91-.373-.91-.874V2.91c0-.501.41-.911.91-.911.501 0 .911.41.911.91 0 .502-.41.948-.91.948'
+    />
+  </svg>
+);
+export default SvgSun;
+
+
+./shared/ui/icons/svg/User.tsx
+
+import type { SVGProps } from 'react';
+const SvgUser = (props: SVGProps<SVGSVGElement>) => (
+  <svg
+    xmlns='http://www.w3.org/2000/svg'
+    width='1em'
+    height='1em'
+    fill='currentColor'
+    viewBox='0 0 24 24'
+    {...props}
+  >
+    <path
+      fill='currentColor'
+      d='M11.988 12.698a5.356 5.356 0 0 1-5.349-5.35C6.64 4.4 9.04 2 11.988 2s5.349 2.4 5.349 5.349-2.4 5.349-5.349 5.349m0-9.303A3.96 3.96 0 0 0 8.035 7.35a3.96 3.96 0 0 0 3.953 3.953 3.96 3.96 0 0 0 3.954-3.953 3.96 3.96 0 0 0-3.954-3.954M19.979 22a.703.703 0 0 1-.698-.698c0-3.209-3.274-5.814-7.293-5.814-4.018 0-7.293 2.605-7.293 5.814a.703.703 0 0 1-.698.698.703.703 0 0 1-.697-.698c0-3.972 3.897-7.209 8.688-7.209 4.79 0 8.689 3.237 8.689 7.21a.703.703 0 0 1-.698.697'
+    />
+  </svg>
+);
+export default SvgUser;
+
+
+./shared/ui/icons/svg/UserCircle.tsx
+
+import type { SVGProps } from 'react';
+const SvgUserCircle = (props: SVGProps<SVGSVGElement>) => (
+  <svg
+    xmlns='http://www.w3.org/2000/svg'
+    width='1em'
+    height='1em'
+    fill='none'
+    viewBox='0 0 24 24'
+    {...props}
+  >
+    <path
+      stroke='currentColor'
+      strokeLinecap='round'
+      strokeLinejoin='round'
+      strokeWidth={1.5}
+      d='M17.982 18.725A7.49 7.49 0 0 0 12 15.75a7.49 7.49 0 0 0-5.982 2.975m11.964 0a9 9 0 1 0-11.964 0m11.964 0A8.97 8.97 0 0 1 12 21a8.97 8.97 0 0 1-5.982-2.275M15 9.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0'
+    />
+  </svg>
+);
+export default SvgUserCircle;
+
+
+./shared/ui/ImageSlider/ImageSlider.stories.tsx
+
+import type { Meta, StoryObj } from '@storybook/react';
+import ImageSlider from './ImageSlider';
+
+const meta: Meta<typeof ImageSlider> = {
+  title: 'Components/ImageSlider',
+  component: ImageSlider,
+  tags: ['autodocs'],
+};
+
+export default meta;
+
+type Story = StoryObj<typeof ImageSlider>;
+
+const baseImages = [
+  'https://placehold.co/324x324/4A90E2/FFFFFF?text=1',
+  'https://placehold.co/324x324/50C878/FFFFFF?text=2',
+  'https://placehold.co/324x324/FF6F61/FFFFFF?text=3',
+];
+
+export const ThreeImages: Story = {
+  args: {
+    images: baseImages,
+  },
+};
+
+export const FourImages: Story = {
+  args: {
+    images: [...baseImages, 'https://placehold.co/324x324/9B59B6/FFFFFF?text=4'],
+  },
+};
+
+export const SevenImages: Story = {
+  args: {
+    images: [
+      ...baseImages,
+      'https://placehold.co/324x324/9B59B6/FFFFFF?text=4',
+      'https://placehold.co/324x324/F39C12/FFFFFF?text=5',
+      'https://placehold.co/324x324/34495E/FFFFFF?text=6',
+      'https://placehold.co/324x324/E74C3C/FFFFFF?text=7',
+    ],
+  },
+};
+
+
+./shared/ui/ImageSlider/ImageSlider.tsx
+
+import React, { useState, useMemo } from 'react';
+import styles from './ImageSlider.module.css';
+
+interface ImageSliderProps {
+  images: string[];
+}
+
+const ImageSlider: React.FC<ImageSliderProps> = ({ images }) => {
+  const [currentIndex, setCurrentIndex] = useState<number>(0);
+
+  const handlePrev = () => {
+    setCurrentIndex((prev) => (prev - 1 + images.length) % images.length);
+  };
+
+  const handleNext = () => {
+    setCurrentIndex((prev) => (prev + 1) % images.length);
+  };
+
+  const handleThumbnailClick = (index: number) => {
+    if (index < images.length) {
+      setCurrentIndex(index);
+    }
+  };
+
+  // Получаем до 3 изображений, начиная с currentIndex
+  const visibleThumbs = useMemo(() => {
+    const start = currentIndex;
+    return images.slice(start, start + 3);
+  }, [currentIndex, images]);
+
+  // Сколько изображений осталось после текущей группы из 3
+  const remainingCount = Math.max(0, images.length - (currentIndex + 3));
+  const showMore = remainingCount > 0;
+
+  const handleShowMoreClick = () => {
+    const nextIndex = currentIndex + 3;
+    if (nextIndex < images.length) {
+      setCurrentIndex(nextIndex);
+    }
+  };
+
+  return (
+    <div className={styles.sliderContainer}>
+      {/* Основное изображение */}
+      <div className={styles.mainSlider}>
+        <img
+          key={currentIndex}
+          src={images[currentIndex]}
+          alt={`Slide ${currentIndex + 1}`}
+          className={styles.mainImage}
+        />
+        <button className={`${styles.navBtn} ${styles.prev}`} onClick={handlePrev}>
+          &lt;
+        </button>
+        <button className={`${styles.navBtn} ${styles.next}`} onClick={handleNext}>
+          &gt;
+        </button>
+      </div>
+
+      {/* Миниатюры — всегда до 4 элементов */}
+      <div className={styles.thumbnails}>
+        {visibleThumbs.map((img: string, offset: number) => {
+          const actualIndex = currentIndex + offset;
+          return (
+            <div
+              key={actualIndex}
+              className={`${styles.thumbItem} ${actualIndex === currentIndex ? styles.active : ''}`}
+              onClick={() => handleThumbnailClick(actualIndex)}
+            >
+              <img src={img} alt={`Thumb ${actualIndex + 1}`} />
+            </div>
+          );
+        })}
+
+        {/* Заполняем пустые места, если visibleThumbs < 3 */}
+        {Array.from({ length: 3 - visibleThumbs.length }).map((_, i) => (
+          <div key={`empty-${i}`} className={styles.thumbItem} style={{ visibility: 'hidden' }} />
+        ))}
+
+        {/* 4-я миниатюра: всегда присутствует, если есть хоть одна скрытая */}
+        {showMore ? (
+          <div className={`${styles.thumbItem} ${styles.more}`} onClick={handleShowMoreClick}>
+            <img src={images[currentIndex + 3]} alt={`Thumb ${currentIndex + 4}`} />
+            <span className={styles.moreText}>+{remainingCount}</span>
+          </div>
+        ) : images.length > currentIndex + 3 ? (
+          <div
+            key={currentIndex + 3}
+            className={`${styles.thumbItem} ${
+              currentIndex + 3 === currentIndex ? styles.active : ''
+            }`}
+            onClick={() => handleThumbnailClick(currentIndex + 3)}
+          >
+            <img src={images[currentIndex + 3]} alt={`Thumb ${currentIndex + 4}`} />
+          </div>
+        ) : (
+          <div className={styles.thumbItem} style={{ visibility: 'hidden' }} />
+        )}
+      </div>
+    </div>
+  );
+};
+
+export default ImageSlider;
+
+
+./shared/ui/logo/index.ts
+
+export { default as Logo } from './Logo';
+
+
+./shared/ui/logo/Logo.stories.tsx
+
+import type { Meta, StoryObj } from '@storybook/react';
+import Logo from './Logo';
+
+const meta: Meta<typeof Logo> = {
+  title: 'components/Logo',
+  component: Logo,
+};
+
+export default meta;
+
+type Story = StoryObj<typeof Logo>;
+
+export const Default: Story = {};
+
+
+./shared/ui/logo/Logo.tsx
+
+import React from 'react';
+import styles from './Logo.module.scss';
+import starIcon from '../../assets/Star 6.png';
+
+const Logo: React.FC = () => {
+  return (
+    <div className={styles.logo}>
+      <div className={styles.logopic}>
+        <img src={starIcon} alt='Логотип' className={styles.logoicon} />
+      </div>
+      <p className={styles.logotext}>SkillSwap</p>
+    </div>
+  );
+};
+
+export default Logo;
+
+
+./shared/ui/multiselect/index.ts
+
+export { default as Multiselect } from './Multiselect';
+export type { MultiselectProps, MultiselectOption } from './Multiselect';
+
+./shared/ui/multiselect/Multiselect.stories.tsx
+
+import type { Meta, StoryObj } from '@storybook/react';
+import { Multiselect } from '.';
+import { useState } from 'react';
+
+const meta: Meta<typeof Multiselect> = {
+  title: 'Components/Multiselect',
+  component: Multiselect,
+  tags: ['autodocs'],
+  decorators: [
+    (Story) => (
+      <div style={{ padding: '20px', maxWidth: '300px' }}>
+        <Story />
+      </div>
+    ),
+  ],
+};
+export default meta;
+
+type Story = StoryObj<typeof Multiselect>;
+
+export const Categories: Story = {
+  render: () => {
+    const [selected, setSelected] = useState<number[]>([]);
+    return (
+      <Multiselect
+        label='Категории'
+        categoriesUrl='/db/category.json'
+        placeholder='Выберите категории'
+        selectedIds={selected}
+        onSelectionChange={setSelected}
+      />
+    );
+  },
+};
+
+export const Subcategories: Story = {
+  render: () => {
+    const [selected, setSelected] = useState<number[]>([]);
+    return (
+      <Multiselect
+        label='Подкатегории'
+        skillsUrl='/db/skills.json'
+        categoryId={1}
+        placeholder='Выберите подкатегории'
+        selectedIds={selected}
+        onSelectionChange={setSelected}
+      />
+    );
+  },
+};
+
+
+./shared/ui/multiselect/Multiselect.tsx
+
+import React, { useState, useRef, useEffect } from 'react';
+import { Checkbox, type CheckboxState } from '../checkbox';
+import { Icon } from '../icons';
+import styles from './Multiselect.module.scss';
+
+export interface MultiselectProps {
+  label?: string;
+  placeholder?: string;
+  selectedIds?: number[];
+  onSelectionChange?: (ids: number[]) => void;
+  categoriesUrl?: string; // { categories: { id, name }[] }
+
+  skillsUrl?: string; // { skills: { subcategoryId, subcategory, categoryId }[] }
+  categoryId?: number; // Фильтр для подкатегорий
+  className?: string;
+  disabled?: boolean;
+}
+
+const Multiselect: React.FC<MultiselectProps> = ({
+  label,
+  placeholder = 'Выберите значение',
+  selectedIds = [],
+  onSelectionChange,
+  categoriesUrl,
+  skillsUrl,
+  categoryId,
+  className = '',
+  disabled = false,
+}) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const [items, setItems] = useState<{ id: number; label: string }[]>([]);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const load = async () => {
+      let data: { id: number; label: string }[] = [];
+
+      if (categoriesUrl) {
+        const res = await fetch(categoriesUrl).then((r) => r.json());
+        data = (res.categories || []).map((cat: any) => ({
+          id: cat.id,
+          label: cat.name,
+        }));
+      } else if (skillsUrl) {
+        const res = await fetch(skillsUrl).then((r) => r.json());
+        const all = res.skills || [];
+        const filtered = categoryId ? all.filter((s: any) => s.categoryId === categoryId) : all;
+        // Уникальные подкатегории
+        const seen = new Set<number>();
+        data = filtered
+          .filter((s: any) => {
+            if (seen.has(s.subcategoryId)) return false;
+            seen.add(s.subcategoryId);
+            return true;
+          })
+          .map((s: any) => ({
+            id: s.subcategoryId,
+            label: s.subcategory,
+          }));
+      }
+
+      setItems(data);
+    };
+
+    load().catch(console.error);
+  }, [categoriesUrl, skillsUrl, categoryId]);
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+        setIsOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+  const toggleOpen = () => {
+    if (!disabled) setIsOpen(!isOpen);
+  };
+
+  const handleCheckboxChange = (id: number, newState: CheckboxState) => {
+    if (newState === 'checked') {
+      onSelectionChange?.([...selectedIds, id]);
+    } else {
+      onSelectionChange?.(selectedIds.filter((i) => i !== id));
+    }
+  };
+
+  const displayText = selectedIds.length > 0 ? `Выбрано: ${selectedIds.length}` : placeholder;
+  const hasValue = items.length > 0;
+
+  return (
+    <div className={`${styles.container} ${className}`} ref={containerRef}>
+      {label && <div className={styles.label}>{label}</div>}
+      <div
+        className={`${styles.control} ${hasValue ? styles.hasValue : ''} ${disabled ? styles.disabled : ''}`}
+        onClick={toggleOpen}
+      >
+        <span>{displayText}</span>
+        <Icon name={isOpen ? 'chevronUp' : 'chevronDown'} />
+      </div>
+
+      {isOpen && (
+        <div className={styles.menu}>
+          <div className={styles.menu__container}>
+            {items.map((item) => (
+              <div key={item.id} className={styles.item}>
+                <Checkbox
+                  state={selectedIds.includes(item.id) ? 'checked' : 'empty'}
+                  onChange={(newState) => handleCheckboxChange(item.id, newState)}
+                  label={item.label}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export { Multiselect };
+export default Multiselect;
+
+
+./shared/ui/nav-menu/index.ts
+
+export { default as NavMenu } from './NavMenu';
+
+
+./shared/ui/nav-menu/NavMenu.stories.tsx
+
+import type { Meta, StoryObj } from '@storybook/react';
+import NavMenu from './NavMenu';
+
+const meta: Meta<typeof NavMenu> = {
+  title: 'Components/NavMenu',
+  component: NavMenu,
+  tags: ['autodocs'],
+  decorators: [
+    (Story) => (
+      <div style={{ padding: '20px', maxWidth: '800px' }}>
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export default meta;
+
+type Story = StoryObj<typeof NavMenu>;
+
+export const Example: Story = {
+  args: {
+    categoriesUrl: '/db/category.json',
+    skillsUrl: '/db/skills.json',
+  },
+};
+
+
+./shared/ui/nav-menu/NavMenu.tsx
+
+import React, { useState, useEffect, useRef } from 'react';
+import { Icon, type IconName } from '../icons';
+import styles from './NavMenu.module.scss';
+
+interface Category {
+  id: number;
+  name: string;
+  color: string; // business, creation, ...
+  icon: IconName;
+}
+
+interface Skill {
+  subcategoryId: number;
+  subcategory: string;
+  categoryId: number;
+}
+
+export interface NavMenuProps {
+  categoriesUrl?: string; // '/db/category.json'
+  skillsUrl?: string; // '/db/skills.json'
+  className?: string;
+}
+
+const NavMenu: React.FC<NavMenuProps> = ({
+  categoriesUrl = '/db/category.json',
+  skillsUrl = '/db/skills.json',
+  className = '',
+}) => {
+  const [categories, setCategories] = useState<Category[]>([]);
+  const [skills, setSkills] = useState<Skill[]>([]);
+  const [isSkillsOpen, setIsSkillsOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    Promise.all([
+      fetch(categoriesUrl).then((r) => r.json()),
+      fetch(skillsUrl).then((r) => r.json()),
+    ])
+      .then(([catRes, skillRes]) => {
+        setCategories(catRes.categories || []);
+        setSkills(skillRes.skills || []);
+      })
+      .catch((err) => console.error('Failed to load nav data:', err));
+  }, [categoriesUrl, skillsUrl]);
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
+        setIsSkillsOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+  const toggleSkills = () => {
+    setIsSkillsOpen((prev) => !prev);
+  };
+
+  const grouped = categories.map((cat) => ({
+    ...cat,
+    skills: skills.filter((s) => s.categoryId === cat.id),
+  }));
+
+  return (
+    <nav className={`${styles.navMenu} ${className}`} ref={menuRef}>
+      <ul className={styles.list}>
+        {/* Простая ссылка */}
+        <li className={styles.item}>
+          <a href='/about' className={styles.link}>
+            О проекте
+          </a>
+        </li>
+
+        {/* Выпадающий пункт */}
+        <li className={styles.item}>
+          <button
+            type='button'
+            className={styles.dropdownTrigger}
+            onClick={toggleSkills}
+            aria-expanded={isSkillsOpen}
+          >
+            Все навыки
+            <Icon name={isSkillsOpen ? 'chevronUp' : 'chevronDown'} className={styles.chevron} />
+          </button>
+
+          {isSkillsOpen && (
+            <div className={styles.dropdownPanel}>
+              {grouped.map((group) => {
+                if (group.skills.length === 0) return null;
+
+                const bgColorVar = `var(--color-tag-${group.color})`;
+
+                return (
+                  <div key={group.id} className={styles.categoryGroup}>
+                    <div className={styles.categoryHeader}>
+                      <div
+                        className={styles.categoryIconConatiner}
+                        style={{ backgroundColor: bgColorVar }}
+                      >
+                        <Icon name={group.icon} className={styles.categoryIcon} />
+                      </div>
+                      <span className={styles.categoryTitle}>{group.name}</span>
+                    </div>
+                    <div className={styles.skillsGrid}>
+                      {group.skills.map((skill) => (
+                        <div
+                          key={`${skill.categoryId}-${skill.subcategoryId}`}
+                          className={styles.skillItem}
+                        >
+                          {skill.subcategory}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </li>
+      </ul>
+    </nav>
+  );
+};
+
+export default NavMenu;
+
+
+./shared/ui/notification/index.ts
+
+export { default as Notification } from './Notification';
+export type { NotificationProps } from './Notification';
+export { default as NotificationCenter } from './NotificationCenter';
+
+
+./shared/ui/notification/Notification.tsx
+
+import React, { useState } from 'react';
+import { Icon, type IconName } from '../icons';
+import styles from './Notification.module.scss';
+
+export interface NotificationProps {
+  id?: string;
+  icon?: IconName;
+  text: string;
+  onDismiss?: () => void;
+  onGoTo?: () => void;
+  className?: string;
+}
+
+const Notification: React.FC<NotificationProps> = ({
+  icon,
+  text,
+  onDismiss,
+  onGoTo,
+  className = '',
+}) => {
+  const [isHovered, setIsHovered] = useState(false);
+
+  return (
+    <div
+      className={`${styles.notification} ${className}`}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+    >
+      {icon && <Icon name={icon} className={styles.icon} />}
+      <span className={styles.text}>{text}</span>
+      {onGoTo && isHovered && (
+        <button type='button' className={styles.gotoButton} onClick={onGoTo}>
+          Перейти
+        </button>
+      )}
+      {onDismiss && (
+        <Icon
+          name='cross'
+          className={styles.closeButton}
+          onClick={onDismiss}
+          aria-label='Закрыть уведомление'
+        />
+      )}
+    </div>
+  );
+};
+
+export { Notification };
+export default Notification;
+
+
+./shared/ui/notification/NotificationCenter.stories.tsx
+
+import type { Meta, StoryObj } from '@storybook/react';
+import { Notification, NotificationCenter } from '.';
+import { Button } from '../button';
+import { useState } from 'react';
+
+const iconNames = [
+  'add',
+  'chevronDown',
+  'eye',
+  'logout',
+  'request',
+  'arrowSquareLeft',
+  'chevronRight',
+  'filterSquare',
+  'messageText',
+  'scrollOne',
+  'arrowSquareRight',
+  'chevronUp',
+  'galleryAdd',
+  'moon',
+  'scroll',
+  'book',
+  'clock',
+  'galleryEdit',
+  'moreSquare',
+  'search',
+  'briefcase',
+  'count',
+  'global',
+  'notification',
+  'share',
+  'calendar',
+  'cross',
+  'home',
+  'palette',
+  'sort',
+  'checkboxDone',
+  'done',
+  'idea',
+  'plusCircle',
+  'sun',
+  'checkboxEmpty',
+  'edit',
+  'lifestyle',
+  'radiobuttonActive',
+  'userCircle',
+  'checkboxRemove',
+  'eyeSlash',
+  'like',
+  'radiobuttonEmpty',
+  'user',
+] as const;
+
+type IconNameType = (typeof iconNames)[number];
+
+const notificationTexts = [
+  'Олег предлагает вам обмен',
+  'Новое сообщение от Алины',
+  'Ваш навык добавили в избранное',
+  'Поступила новая заявка на обмен',
+  'Напоминание: завтра встреча',
+  'Профиль успешно обновлён',
+  'Добро пожаловать обратно!',
+  'У вас новый подписчик',
+  'Срок действия навыка истекает через 3 дня',
+  'Ваш отзыв опубликован',
+];
+
+const generateRandomNotification = (id: string) => {
+  const randomIcon = iconNames[Math.floor(Math.random() * iconNames.length)] as IconNameType;
+  const randomText = notificationTexts[Math.floor(Math.random() * notificationTexts.length)];
+  return {
+    id,
+    icon: randomIcon,
+    text: randomText,
+    onGoTo: () => console.log(`Go to ${id}`),
+    onDismiss: () => console.log(`Dismiss ${id}`),
+  };
+};
+
+const meta: Meta<typeof NotificationCenter> = {
+  title: 'Components/NotificationCenter',
+  component: NotificationCenter,
+  tags: ['autodocs'],
+  parameters: {
+    layout: 'fullscreen',
+  },
+  argTypes: {},
+};
+
+export default meta;
+
+type NotificationStoryArgs = {
+  icon: IconNameType | undefined;
+  text: string;
+  hasGoTo: boolean;
+};
+
+type Story = StoryObj<typeof NotificationCenter>;
+
+export const NotificationExample: StoryObj<NotificationStoryArgs> = {
+  render: (args) => (
+    <div style={{ padding: '20px', maxWidth: '400px' }}>
+      <Notification
+        icon={args.icon}
+        text={args.text}
+        onDismiss={() => console.log('Dismissed')}
+        onGoTo={args.hasGoTo ? () => console.log('Go to clicked') : undefined}
+      />
+    </div>
+  ),
+  args: {
+    icon: 'idea',
+    text: 'Олег предлагает вам обмен',
+    hasGoTo: true,
+  },
+  argTypes: {
+    icon: {
+      control: 'select',
+      options: [undefined, ...iconNames],
+      description: 'Иконка слева',
+    },
+    text: {
+      control: 'text',
+      description: 'Текст уведомления',
+    },
+    hasGoTo: {
+      control: 'boolean',
+      description: 'Показывать кнопку "Перейти" при наведении',
+    },
+  },
+};
+
+export const NotificationCenterExample: StoryObj = {
+  render: () => {
+    const notifications = [
+      { id: '1', icon: 'idea', text: 'Новое предложение обмена' },
+      { id: '2', icon: 'messageText', text: 'Вам ответили на сообщение' },
+      { id: '3', icon: 'like', text: 'Ваш навык добавили в избранное' },
+    ].map((n) => ({
+      ...n,
+      icon: n.icon as IconNameType,
+      onGoTo: () => console.log(`Go to ${n.id}`),
+      onDismiss: () => console.log(`Dismiss ${n.id}`),
+    }));
+
+    return <NotificationCenter notifications={notifications} />;
+  },
+};
+
+export const InteractiveDemo: Story = {
+  render: () => {
+    const [notifications, setNotifications] = useState<
+      Parameters<typeof NotificationCenter>[0]['notifications']
+    >([]);
+
+    const addNotification = () => {
+      const newId = `notif-${Date.now()}`;
+      const newNotif = generateRandomNotification(newId);
+      setNotifications((prev) => [...prev, newNotif]);
+    };
+
+    return (
+      <div style={{ padding: '20px' }}>
+        <Button variant='primary' onClick={addNotification}>
+          Добавить случайное уведомление
+        </Button>
+        <NotificationCenter notifications={notifications} />
+      </div>
+    );
+  },
+};
+
+
+./shared/ui/notification/NotificationCenter.tsx
+
+import React, { useState, useEffect } from 'react';
+import { Notification, type NotificationProps } from './Notification';
+import styles from './NotificationCenter.module.scss';
+
+export interface NotificationCenterProps {
+  notifications: Omit<NotificationProps, 'onDismiss'>[];
+}
+
+const NotificationCenter: React.FC<NotificationCenterProps> = ({ notifications }) => {
+  // Для анимации: будем отображать только те, что ещё не удалены
+  const [visibleNotifications, setVisibleNotifications] = useState(notifications);
+
+  // Обновляем список при изменении входящих уведомлений
+  useEffect(() => {
+    setVisibleNotifications(notifications);
+  }, [notifications]);
+
+  const handleDismiss = (idToRemove: string) => {
+    setVisibleNotifications((prev) => prev.filter((n) => n.id !== idToRemove));
+  };
+
+  return (
+    <div className={styles.center}>
+      {visibleNotifications.map((notif) => (
+        <Notification
+          key={notif.id}
+          {...notif}
+          onDismiss={() => handleDismiss(notif.id!)}
+          className={styles.fadeIn}
+        />
+      ))}
+    </div>
+  );
+};
+
+export default NotificationCenter;
+
+
+./shared/ui/radio/RadioButton.stories.tsx
+
+import type { Meta, StoryObj } from '@storybook/react';
+import { RadioButton } from './RadioButton';
+import { useState } from 'react';
+
+const meta: Meta<typeof RadioButton> = {
+  title: 'Components/RadioButton',
+  component: RadioButton,
+  tags: ['autodocs'],
+  decorators: [
+    (Story) => (
+      <div style={{ padding: '20px', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export default meta;
+
+type Story = StoryObj<typeof RadioButton>;
+
+export const Example: Story = {
+  render: () => {
+    const [selected, setSelected] = useState('option1');
+
+    const options = [
+      { value: 'option1', label: 'Вариант 1' },
+      { value: 'option2', label: 'Вариант 2' },
+      { value: 'option3', label: 'Вариант 3' },
+    ];
+
+    return (
+      <>
+        {options.map((option) => (
+          <RadioButton
+            key={option.value}
+            value={option.value}
+            label={option.label}
+            checked={selected === option.value}
+            onChange={setSelected}
+          />
+        ))}
+      </>
+    );
+  },
+};
+
+
+./shared/ui/radio/RadioButton.tsx
+
+import React from 'react';
+import { Icon } from '../icons';
+import styles from './RadioButton.module.scss';
+
+export interface RadioButtonProps {
+  value: string;
+  label: string;
+  checked: boolean;
+  onChange: (value: string) => void;
+  disabled?: boolean;
+  className?: string;
+}
+
+const RadioButton: React.FC<RadioButtonProps> = ({
+  value,
+  label,
+  checked,
+  onChange,
+  disabled = false,
+  className = '',
+}) => {
+  const handleClick = () => {
+    if (!disabled) {
+      onChange(value);
+    }
+  };
+
+  const iconName = checked ? 'radiobuttonActive' : 'radiobuttonEmpty';
+  const iconColor = checked ? 'var(--color-text-link)' : 'var(--color-text)';
+
+  return (
+    <label
+      className={`${styles.radioButton} ${disabled ? styles.disabled : ''} ${className}`}
+      onClick={handleClick}
+    >
+      <span className={styles.inputWrapper}>
+        <Icon name={iconName} style={{ color: iconColor }} className={styles.icon} />
+      </span>
+      <span className={styles.label}>{label}</span>
+    </label>
+  );
+};
+
+export { RadioButton };
+export default RadioButton;
+
+
+./shared/ui/search/index.ts
+
+export { default as Search } from './Search';
+export type { SearchProps } from './Search';
+
+
+./shared/ui/search/Search.stories.tsx
+
+import type { Meta, StoryObj } from '@storybook/react';
+import { Search } from '.';
+import { useState } from 'react';
+
+const meta: Meta<typeof Search> = {
+  title: 'Components/Search',
+  component: Search,
+  tags: ['autodocs'],
+  argTypes: {
+    placeholder: {
+      control: 'text',
+      description: 'Текст-подсказка в поле поиска',
+    },
+    value: {
+      control: 'text',
+      description: 'Текущее значение (для демонстрации)',
+    },
+  },
+};
+
+export default meta;
+
+type Story = StoryObj<typeof Search>;
+
+export const Example: Story = {
+  render: (args) => {
+    const [value, setValue] = useState(args.value || '');
+
+    return (
+      <div style={{ padding: '20px', maxWidth: '400px' }}>
+        <Search value={value} onChange={setValue} placeholder={args.placeholder} />
+      </div>
+    );
+  },
+  args: {
+    placeholder: 'Искать навык',
+    value: '',
+  },
+};
+
+
+./shared/ui/search/Search.tsx
+
+import React, { useRef } from 'react';
+import { Icon } from '../icons';
+import styles from './Search.module.scss';
+
+export interface SearchProps {
+  value: string;
+  onChange: (value: string) => void;
+  placeholder?: string;
+  className?: string;
+}
+
+const Search: React.FC<SearchProps> = ({
+  value,
+  onChange,
+  placeholder = 'Искать навык',
+  className = '',
+}) => {
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  const handleClear = () => {
+    onChange('');
+    if (inputRef.current) {
+      inputRef.current.focus();
+    }
+  };
+
+  return (
+    <div className={`${styles.search} ${className}`}>
+      <Icon name='search' className={styles.searchIcon} />
+      <input
+        ref={inputRef}
+        type='text'
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder={placeholder}
+        className={styles.input}
+      />
+      {value && (
+        <button
+          type='button'
+          className={styles.clearButton}
+          onClick={handleClear}
+          aria-label='Очистить поиск'
+        >
+          <Icon name='cross' className={styles.clearIcon} />
+        </button>
+      )}
+    </div>
+  );
+};
+
+export default Search;
+
+
+./shared/ui/sidebar/index.ts
+
+export { default as Sidebar } from './Sidebar';
+export { default as SidebarItem } from './SidebarItem';
+
+
+./shared/ui/sidebar/Sidebar.stories.tsx
+
+import type { Meta, StoryObj } from '@storybook/react';
+import { Sidebar, SidebarItem } from '.';
+import { Icon } from '../icons';
+import { MemoryRouter } from 'react-router-dom';
+
+const meta: Meta<typeof Sidebar> = {
+  title: 'Components/Sidebar',
+  component: Sidebar,
+  tags: ['autodocs'],
+  decorators: [
+    (Story) => (
+      <MemoryRouter>
+        <div style={{ display: 'flex', height: '400px', width: '250px' }}>
+          <Story />
+        </div>
+      </MemoryRouter>
+    ),
+  ],
+};
+
+export default meta;
+
+type Story = StoryObj<typeof Sidebar>;
+
+export const Example: Story = {
+  render: () => (
+    <Sidebar>
+      <SidebarItem icon={<Icon name='request' />} label='Заявки' to='/' isActive={true} />
+      <SidebarItem icon={<Icon name='messageText' />} label='Мои обмены' to='/' />
+      <SidebarItem icon={<Icon name='like' />} label='Избранное' to='/' />
+      <SidebarItem icon={<Icon name='idea' />} label='Мои навыки' to='/' />
+      <SidebarItem icon={<Icon name='user' />} label='Личные данные' to='/profile' />
+    </Sidebar>
+  ),
+};
+
+export const SidebarItems: Story = {
+  render: () => <SidebarItem icon={<Icon name='home' />} label='Главная' to='/' />,
+};
+
+
+./shared/ui/sidebar/Sidebar.tsx
+
+import React from 'react';
+import styles from './Sidebar.module.scss';
+
+export interface SidebarProps {
+  children: React.ReactNode;
+  className?: string;
+}
+
+const Sidebar: React.FC<SidebarProps> = ({ children, className }) => {
+  return (
+    <aside className={`${styles.sidebar} ${className}`}>
+      <nav className={styles.nav}>{children}</nav>
+    </aside>
+  );
+};
+
+export default Sidebar;
+
+
+./shared/ui/sidebar/SidebarItem.tsx
+
+import React from 'react';
+import { Link } from 'react-router-dom';
+import styles from './SidebarItem.module.scss';
+
+export interface SidebarItemProps {
+  icon?: React.ReactNode;
+  label: string;
+  to?: string;
+  onClick?: () => void;
+  isActive?: boolean;
+  isDisabled?: boolean;
+}
+
+const SidebarItem: React.FC<SidebarItemProps> = ({
+  icon,
+  label,
+  to,
+  onClick,
+  isActive = false,
+  isDisabled = false,
+}) => {
+  const content = (
+    <div
+      className={`${styles.item} ${isActive ? styles.active : ''} ${isDisabled ? styles.disabled : ''}`}
+    >
+      {icon && <span className={styles.icon}>{icon}</span>}
+      <span className={styles.label}>{label}</span>
+    </div>
+  );
+
+  if (to) {
+    return (
+      <Link to={to} className={styles.link}>
+        {content}
+      </Link>
+    );
+  }
+
+  return (
+    <button className={styles.button} onClick={onClick} disabled={isDisabled} aria-label={label}>
+      {content}
+    </button>
+  );
+};
+
+export default SidebarItem;
+
+
+./shared/ui/skeleton/index.ts
+
+export { default as Skeleton } from './Skeleton';
+export type { SkeletonProps, SkeletonVariant } from './Skeleton';
+
+
+./shared/ui/skeleton/Skeleton.stories.tsx
+
+import type { Meta, StoryObj } from '@storybook/react';
+import Skeleton from './Skeleton';
+
+const meta: Meta<typeof Skeleton> = {
+  title: 'Components/Skeleton',
+  component: Skeleton,
+  tags: ['autodocs'],
+  argTypes: {
+    rows: {
+      control: 'number',
+      description: 'Количество рядов карточек',
+      defaultValue: 1,
+      min: 1,
+      max: 5,
+    },
+  },
+  decorators: [
+    (Story) => (
+      <div style={{ padding: '20px', background: 'var(--color-background)' }}>
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export default meta;
+
+type Story = StoryObj<typeof Skeleton>;
+
+export const CardsSingleRow: Story = {
+  args: {
+    rows: 1,
+    variant: 'cards',
+  },
+};
+
+export const CardsThreeRows: Story = {
+  args: {
+    rows: 3,
+    variant: 'cards',
+  },
+};
+
+./shared/ui/skeleton/Skeleton.tsx
+
+import React from 'react';
+import styles from './Skeleton.module.scss';
+
+export type SkeletonVariant = 'cards'; // сюда добавим 'text', 'profile' и т.д. позже
+
+export interface SkeletonProps {
+  rows?: number;
+  variant?: SkeletonVariant;
+  className?: string;
+}
+
+const Skeleton: React.FC<SkeletonProps> = ({ rows = 1, variant = 'cards', className = '' }) => {
+  if (variant === 'cards') {
+    return (
+      <div className={`${styles.skeletonContainer} ${className}`}>
+        {Array.from({ length: rows }).map((_, rowIndex) => (
+          <div key={rowIndex} className={styles.row}>
+            {Array.from({ length: 3 }).map((_, colIndex) => (
+              <div key={colIndex} className={styles.card}>
+                <div className={styles.header}>
+                  <div className={styles.avatar} />
+                  <div className={styles.headerData}>
+                    <div className={styles.name} />
+                    <div className={styles.cityAge} />
+                  </div>
+                </div>
+                <div className={styles.sectionLabel}>Может научить:</div>
+                <div className={styles.tags}>
+                  <div className={styles.tag} />
+                </div>
+                <div className={styles.sectionLabel}>Хочет научиться:</div>
+                <div className={styles.tags}>
+                  <div className={styles.tag} />
+                  <div className={styles.tag} />
+                </div>
+                <div className={styles.button} />
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    );
+  }
+
+  return null;
+};
+
+export { Skeleton };
+export default Skeleton;
+
+
+./shared/ui/steps-indicator/StepsIndicator.stories.tsx
+
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import StepsIndicator from './StepsIndicator';
+
+/**
+ * Метаданные компонента для Storybook
+ * Описывает параметры и поведение компонента в интерфейсе Storybook
+ */
+export default {
+  title: 'components/StepsIndicator',
+  component: StepsIndicator,
+  argTypes: {
+    totalSteps: {
+      control: { type: 'number', min: 1, max: 10, step: 1 },
+      description: 'Общее количество шагов в индикаторе',
+    },
+    current: {
+      control: { type: 'number', min: 1, step: 1 },
+      description: 'Номер текущего активного шага (от 1 до totalSteps)',
+    },
+    customClass: {
+      control: 'text',
+      description: 'Дополнительные CSS‑классы для кастомизации',
+    },
+    activeFill: {
+      control: { type: 'color' },
+      description: 'Цвет заполненных (активных) шагов',
+    },
+    inactiveFill: {
+      control: { type: 'color' },
+      description: 'Цвет незаполненных (неактивных) шагов',
+    },
+  },
+} as Meta<typeof StepsIndicator>;
+
+/**
+ * Тип для сценариев (stories)
+ * Позволяет TypeScript проверять соответствие аргументов компоненту
+ */
+type Story = StoryObj<typeof StepsIndicator>;
+
+
+/**
+ * Базовый шаблон для всех сценариев
+ * Принимает пропсы компонента и рендерит StepsIndicator
+ */
+const Template: Story['render'] = (args) => <StepsIndicator {...args} />;
+
+// Основной сценарий: стандартный индикатор
+export const Default: Story = {
+  render: Template,
+  args: {
+    totalSteps: 5,
+    current: 3,
+  },
+};
+
+// Сценарий: минимальное количество шагов
+export const MinimalSteps: Story = {
+  render: Template,
+  args: {
+    totalSteps: 2,
+    current: 1,
+  },
+};
+
+// Сценарий: все шаги пройдены
+export const AllStepsCompleted: Story = {
+  render: Template,
+  args: {
+    totalSteps: 4,
+    current: 4,
+  },
+};
+
+// Сценарий: первый шаг
+export const FirstStep: Story = {
+  render: Template,
+  args: {
+    totalSteps: 3,
+    current: 1,
+  },
+};
+
+// Сценарий: кастомные цвета
+export const CustomColors: Story = {
+  render: Template,
+  args: {
+    totalSteps: 4,
+    current: 2,
+    activeFill: '#ff6b6b',
+    inactiveFill: '#4ecdc4',
+  },
+};
+
+// Сценарий: с дополнительным классом
+export const WithCustomClass: Story = {
+  render: Template,
+  args: {
+    totalSteps: 3,
+    current: 2,
+    customClass: 'my-custom-class',
+  },
+};
+
+
+./shared/ui/steps-indicator/StepsIndicator.tsx
+
+import React from 'react';
+import styles from './StepsIndicator.module.css';
+
+/**
+ * Пропсы для индикатора шагов
+ * @prop {number} [totalSteps=3] - Общее число шагов в индикаторе
+ * @prop {number} current - Номер текущего шага (от 1 до totalSteps)
+ * @prop {string} [customClass] - Дополнительные классы для стилизации
+ * @prop {string} [activeFill] - Цвет заполненных шагов
+ * @prop {string} [inactiveFill] - Цвет незаполненных шагов
+ */
+interface StepsProps {
+  totalSteps?: number;
+  current: number;
+  customClass?: string;
+  activeFill?: string;
+  inactiveFill?: string;
+}
+
+/**
+ * Визуальный индикатор прогресса по шагам
+ * Отображает горизонтальную шкалу с заполненными/незаполненными шагами
+ * и текстовую подпись вида "Шаг X из Y"
+ */
+const StepsIndicator: React.FC<StepsProps> = ({
+  totalSteps = 3,
+  current,
+  customClass = '',
+  activeFill,
+  inactiveFill,
+}) => {
+  // Генерируем массив номеров шагов
+  const stepNumbers = Array.from(
+    { length: totalSteps },
+    (_, idx) => idx + 1
+  );
+
+  // Нормализуем текущий шаг: min=1, max=totalSteps
+  const normalizedStep = Math.max(1, Math.min(current, totalSteps));
+
+  // CSS-переменные для кастомных цветов
+  const styleProps: React.CSSProperties & { [key: string]: string } = {
+    '--progress-fill-active': activeFill || '',
+    '--progress-fill-inactive': inactiveFill || '',
+  };
+
+  return (
+    <div
+      className={`${styles.rootWrapper} ${customClass}`}
+      style={styleProps}
+    >
+      {/* Текстовая метка текущего прогресса */}
+      <div className={styles.stepLabel}>
+        Шаг {normalizedStep} из {totalSteps}
+      </div>
+
+      {/* Контейнер со шкалой шагов */}
+      <div
+        className={styles.progressContainer}
+        role="progressbar"
+        aria-label={`Текущий шаг ${normalizedStep} из ${totalSteps}`}
+        aria-valuenow={normalizedStep}
+        aria-valuemin={1}
+        aria-valuemax={totalSteps}
+      >
+        {stepNumbers.map((num) => (
+          <div
+            key={num}
+            className={`
+              ${styles.stepIndicator}
+              ${num <= normalizedStep ? styles.isActive : ''}
+            `}
+            aria-current={num === normalizedStep ? 'step' : undefined}
+          />
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default StepsIndicator;
+
+
+./shared/ui/tag/index.ts
+
+export { default as Tag } from './Tag';
+export type { TagProps, TagType } from './Tag';
+
+./shared/ui/tag/Tag.stories.tsx
+
+import type { Meta, StoryObj } from '@storybook/react';
+import Tag from './Tag';
+
+const meta: Meta<typeof Tag> = {
+  title: 'Components/Tag',
+  component: Tag,
+  tags: ['autodocs'],
+  argTypes: {
+    type: {
+      control: 'select',
+      options: ['business', 'creation', 'langs', 'education', 'home', 'health', 'plus'],
+    },
+    children: { control: 'text' },
+  },
+};
+
+export default meta;
+
+type Story = StoryObj<typeof Tag>;
+
+export const AllTags: Story = {
+  render: () => (
+    <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+      <Tag type='business'>Бизнес</Tag>
+      <Tag type='creation'>Искусство</Tag>
+      <Tag type='langs'>Английский</Tag>
+      <Tag type='education'>Математика</Tag>
+      <Tag type='home'>Ремонт</Tag>
+      <Tag type='health'>Йога</Tag>
+      <Tag type='plus'>Новое</Tag>
+    </div>
+  ),
+};
+
+
+./shared/ui/tag/Tag.tsx
+
+import React from 'react';
+import styles from './Tag.module.scss';
+
+export type TagType =
+  | 'business'
+  | 'creation'
+  | 'langs'
+  | 'education'
+  | 'home'
+  | 'health'
+  | 'plus';
+
+export interface TagProps {
+  type: TagType;
+  children: string;
+  className?: string;
+}
+
+const Tag: React.FC<TagProps> = ({ type, children, className = '' }) => {
+  return (
+    <span className={`${styles.tag} ${styles[`type-${type}`]} ${className}`} data-type={type}>
+      {children}
+    </span>
+  );
+};
+
+export { Tag };
+export default Tag;
+
+
+./shared/ui/text/index.ts
+
+export { default as Text } from './Text';
+export type { TextVariant } from './Text';
+
+
+./shared/ui/text/Text.stories.tsx
+
+import type { Meta, StoryObj } from '@storybook/react';
+import { Text, type TextVariant } from './Text';
+
+const meta: Meta<typeof Text> = {
+  title: 'Components/Text',
+  component: Text,
+  tags: ['autodocs'],
+  argTypes: {
+    variant: {
+      control: 'select',
+      options: ['h1', 'h2', 'h3', 'h4', 'body', 'caption'] satisfies TextVariant[],
+      description: 'Типографическая вариация текста',
+    },
+    children: {
+      control: 'text',
+      description: 'Содержимое текста',
+    },
+    as: {
+      control: false,
+    },
+  },
+};
+
+export default meta;
+
+type Story = StoryObj<typeof Text>;
+
+export const Example: Story = {
+  render: () => (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '24px', padding: '20px' }}>
+      <Text variant='h1'>Заголовок H1 — Jost, 32px, 500</Text>
+      <Text variant='h2'>Заголовок H2 — Jost, 24px, 500</Text>
+      <Text variant='h3'>Заголовок H3 — Jost, 20px, 500</Text>
+      <Text variant='h4'>Заголовок H4 — Roboto, 16px, 500</Text>
+      <Text variant='body'>Основной текст — Roboto, 16px, 400</Text>
+      <Text variant='caption'>Подпись — Roboto, 12px, 400</Text>
+    </div>
+  ),
+};
+
+
+./shared/ui/text/Text.tsx
+
+import React from 'react';
+import styles from './Text.module.scss';
+
+export type TextVariant = 'h1' | 'h2' | 'h3' | 'h4' | 'body' | 'caption';
+
+interface TextProps {
+  variant: TextVariant;
+  children: React.ReactNode;
+  className?: string;
+  as?: React.ElementType;
+}
+
+const Text: React.FC<TextProps> = ({ variant, children, className = '', as }) => {
+  const Component = as || getTag(variant);
+
+  return <Component className={`${styles[variant]} ${className}`.trim()}>{children}</Component>;
+};
+
+function getTag(variant: TextVariant): React.ElementType {
+  switch (variant) {
+    case 'h1':
+      return 'h1';
+    case 'h2':
+      return 'h2';
+    case 'h3':
+      return 'h3';
+    case 'h4':
+      return 'h4';
+    case 'body':
+      return 'p';
+    case 'caption':
+      return 'span';
+    default:
+      return 'span';
+  }
+}
+
+export { Text };
+export default Text;
+
+
+./shared/ui/textarea/index.ts
+
+export { default as TextArea } from './TextArea';
+export type { TextAreaProps } from './TextArea';
+
+
+./shared/ui/textarea/TextArea.stories.tsx
+
+import type { Meta, StoryObj } from '@storybook/react';
+import { useState } from 'react';
+import TextArea from './TextArea';
+
+const meta: Meta<typeof TextArea> = {
+  title: 'Components/TextArea',
+  component: TextArea,
+  tags: ['autodocs'],
+  argTypes: {
+    label: { control: 'text' },
+    placeholder: { control: 'text' },
+    disabled: { control: 'boolean' },
+    rows: { control: 'number' },
+  },
+  decorators: [
+    (Story) => (
+      <div style={{ padding: '20px', maxWidth: '400px' }}>
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export default meta;
+
+type Story = StoryObj<typeof TextArea>;
+
+export const Example: Story = {
+  render: (args) => {
+    const [value, setValue] = useState('');
+    return <TextArea {...args} value={value} onChange={setValue} />;
+  },
+  args: {
+    label: 'Описание',
+    placeholder: 'Введите подробное описание...',
+    rows: 3,
+  },
+};
+
+
+./shared/ui/textarea/TextArea.tsx
+
+import React from 'react';
+import styles from './TextArea.module.scss';
+
+export interface TextAreaProps {
+  label?: string;
+  value: string;
+  onChange: (value: string) => void;
+  placeholder?: string;
+  disabled?: boolean;
+  rows?: number;
+  className?: string;
+}
+
+const TextArea: React.FC<TextAreaProps> = ({
+  label,
+  value,
+  onChange,
+  placeholder,
+  disabled = false,
+  rows = 3,
+  className = '',
+}) => {
+  return (
+    <div className={`${styles.textArea} ${className}`}>
+      {label && <label className={styles.label}>{label}</label>}
+      <textarea
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder={placeholder}
+        disabled={disabled}
+        rows={rows}
+        className={styles.input}
+      />
+    </div>
+  );
+};
+
+export { TextArea };
+export default TextArea;
+
+
+./shared/ui/textinput/index.ts
+
+export { default as TextInput } from './TextInput';
+export type { TextInputProps } from './TextInput';
+
+./shared/ui/textinput/TextInput.stories.tsx
+
+import type { Meta, StoryObj } from '@storybook/react';
+import { useState } from 'react';
+import TextInput from './TextInput';
+
+const meta: Meta<typeof TextInput> = {
+  title: 'Components/TextInput',
+  component: TextInput,
+  tags: ['autodocs'],
+  argTypes: {
+    label: { control: 'text' },
+    placeholder: { control: 'text' },
+    type: {
+      control: 'radio',
+      options: ['text', 'password'],
+    },
+    hint: { control: 'text' },
+    error: { control: 'text' },
+    disabled: { control: 'boolean' },
+  },
+  decorators: [
+    (Story) => (
+      <div style={{ padding: '20px', maxWidth: '400px' }}>
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export default meta;
+
+type Story = StoryObj<typeof TextInput>;
+
+export const TextExample: Story = {
+  render: (args) => {
+    const [value, setValue] = useState('');
+    return <TextInput {...args} value={value} onChange={setValue} />;
+  },
+  args: {
+    label: 'Имя пользователя',
+    placeholder: 'Введите имя',
+    type: 'text',
+  },
+};
+
+export const PasswordExample: Story = {
+  render: (args) => {
+    const [value, setValue] = useState('');
+    return <TextInput {...args} value={value} onChange={setValue} />;
+  },
+  args: {
+    label: 'Пароль',
+    placeholder: 'Введите пароль',
+    type: 'password',
+    hint: 'Минимум 8 символов, латиница и цифры',
+  },
+};
+
+export const WithError: Story = {
+  render: (args) => {
+    const [value, setValue] = useState('abc');
+    return <TextInput {...args} value={value} onChange={setValue} />;
+  },
+  args: {
+    label: 'Пароль',
+    placeholder: 'Введите пароль',
+    type: 'password',
+    error: 'Пароль слишком короткий',
+  },
+};
+
+
+./shared/ui/textinput/TextInput.tsx
+
+import React, { useState } from 'react';
+import { Icon } from '../icons';
+import styles from './TextInput.module.scss';
+
+export interface TextInputProps {
+  label?: string;
+  value: string;
+  onChange: (value: string) => void;
+  placeholder?: string;
+  type?: 'text' | 'password';
+  hint?: string;
+  error?: string;
+  disabled?: boolean;
+  className?: string;
+}
+
+const TextInput: React.FC<TextInputProps> = ({
+  label,
+  value,
+  onChange,
+  placeholder,
+  type = 'text',
+  hint,
+  error,
+  disabled = false,
+  className = '',
+}) => {
+  const [isPasswordVisible, setIsPasswordVisible] = useState(false);
+  const isPassword = type === 'password';
+  const displayType = isPassword && isPasswordVisible ? 'text' : type;
+
+  const togglePasswordVisibility = () => {
+    if (!disabled) {
+      setIsPasswordVisible((prev) => !prev);
+    }
+  };
+
+  const hasError = !!error;
+  const helperText = hasError ? error : hint;
+
+  return (
+    <div className={`${styles.textInput} ${className}`}>
+      {label && <label className={styles.label}>{label}</label>}
+      <div
+        className={`${styles.inputWrapper} ${hasError ? styles.error : ''} ${disabled ? styles.disabled : ''}`}
+      >
+        <input
+          type={displayType}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          placeholder={placeholder}
+          disabled={disabled}
+          className={styles.input}
+        />
+        {isPassword && (
+          <button
+            type='button'
+            className={styles.toggleButton}
+            onClick={togglePasswordVisibility}
+            aria-label={isPasswordVisible ? 'Скрыть пароль' : 'Показать пароль'}
+            disabled={disabled}
+          >
+            <Icon name={isPasswordVisible ? 'eyeSlash' : 'eye'} />
+          </button>
+        )}
+      </div>
+      {helperText && (
+        <span className={`${styles.helperText} ${hasError ? styles.errorText : ''}`}>
+          {helperText}
+        </span>
+      )}
+    </div>
+  );
+};
+
+export { TextInput };
+export default TextInput;
+
+
+./shared/ui/upload/index.ts
+
+export { default as Upload } from './Upload';
+export type { UploadProps, UploadMode } from './Upload';
+
+
+./shared/ui/upload/Upload.stories.tsx
+
+import type { Meta, StoryObj } from '@storybook/react';
+import Upload from './Upload';
+
+const meta: Meta<typeof Upload> = {
+  title: 'Components/Upload',
+  component: Upload,
+  tags: ['autodocs'],
+  argTypes: {
+    mode: {
+      control: 'radio',
+      options: ['image', 'file'],
+    },
+    accept: { control: 'text' },
+    disabled: { control: 'boolean' },
+  },
+  decorators: [
+    (Story) => (
+      <div style={{ padding: '20px', maxWidth: '440px' }}>
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export default meta;
+
+type Story = StoryObj<typeof Upload>;
+
+export const ImageUpload: Story = {
+  args: {
+    mode: 'image',
+    accept: 'image/*',
+  },
+};
+
+export const FileUpload: Story = {
+  args: {
+    mode: 'file',
+    accept: '.pdf,.doc,.docx,.txt',
+  },
+};
+
+
+./shared/ui/upload/Upload.tsx
+
+import React, { useState, useCallback, useRef, type ChangeEvent } from 'react';
+import styles from './Upload.module.scss';
+import { Icon } from '../icons';
+
+export type UploadMode = 'image' | 'file';
+
+export interface UploadProps {
+  mode: UploadMode;
+  onChange?: (file: File | null) => void;
+  accept?: string; // например, "image/*" или ".pdf,.doc"
+  disabled?: boolean;
+  className?: string;
+}
+
+const Upload: React.FC<UploadProps> = ({
+  mode,
+  onChange,
+  accept,
+  disabled = false,
+  className = '',
+}) => {
+  const [file, setFile] = useState<File | null>(null);
+  const [isDragging, setIsDragging] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const handleFile = useCallback(
+    (selectedFile: File | null) => {
+      if (disabled) return;
+
+      setFile(selectedFile);
+      onChange?.(selectedFile);
+    },
+    [disabled, onChange]
+  );
+
+  const handleDrop = useCallback(
+    (e: React.DragEvent<HTMLDivElement>) => {
+      e.preventDefault();
+      setIsDragging(false);
+      if (disabled) return;
+
+      const droppedFile = e.dataTransfer.files?.[0];
+      if (droppedFile) {
+        handleFile(droppedFile);
+      }
+    },
+    [disabled, handleFile]
+  );
+
+  const handleDragOver = useCallback(
+    (e: React.DragEvent<HTMLDivElement>) => {
+      e.preventDefault();
+      if (!disabled) {
+        setIsDragging(true);
+      }
+    },
+    [disabled]
+  );
+
+  const handleDragLeave = useCallback(() => {
+    setIsDragging(false);
+  }, []);
+
+  const handleClick = () => {
+    if (!disabled && fileInputRef.current) {
+      fileInputRef.current.click();
+    }
+  };
+
+  const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const selectedFile = e.target.files?.[0] || null;
+    handleFile(selectedFile);
+  };
+
+  const handleRemove = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    handleFile(null);
+  };
+
+  const renderContent = () => {
+    if (file) {
+      if (mode === 'image') {
+        return (
+          <div className={styles.previewWrapper}>
+            <img
+              src={URL.createObjectURL(file)}
+              alt='Preview'
+              className={styles.imagePreview}
+              onLoad={() => URL.revokeObjectURL(URL.createObjectURL(file))}
+            />
+            <button
+              type='button'
+              className={styles.removeButton}
+              onClick={handleRemove}
+              aria-label='Удалить файл'
+            >
+              <Icon name='cross' />
+            </button>
+          </div>
+        );
+      } else {
+        return (
+          <div className={styles.fileInfo}>
+            <span className={styles.fileName}>{file.name}</span>
+            <button
+              type='button'
+              className={styles.removeButton}
+              onClick={handleRemove}
+              aria-label='Удалить файл'
+            >
+              <Icon name='cross' />
+            </button>
+          </div>
+        );
+      }
+    }
+
+    return (
+      <div className={styles.placeholder}>
+        <div className={styles.text}>
+          Перетащите или выберите изображения навыка          
+        </div>
+        <div className={styles.link}>
+          <Icon name='galleryAdd' />
+          Выбрать изображения
+        </div>
+      </div>
+    );
+  };
+
+  return (
+    <div className={`${styles.upload} ${className}`}>
+      <div
+        className={`${styles.dropArea} ${isDragging ? styles.dragging : ''} ${file ? styles.withFile : ''}`}
+        onDrop={handleDrop}
+        onDragOver={handleDragOver}
+        onDragLeave={handleDragLeave}
+        onClick={handleClick}
+      >
+        {renderContent()}
+      </div>
+
+      <input
+        type='file'
+        ref={fileInputRef}
+        onChange={handleFileChange}
+        accept={accept}
+        style={{ display: 'none' }}
+        disabled={disabled}
+      />
+    </div>
+  );
+};
+
+export { Upload };
+export default Upload;
+
+
+./widgets/ErrorPage/ErrorPage.stories.tsx
+
+import type { Meta, StoryObj } from '@storybook/react';
+import { MemoryRouter } from 'react-router-dom';
+import ErrorPage from './ErrorPage';
+
+const meta: Meta<typeof ErrorPage> = {
+  title: 'Widgets/ErrorPage',
+  component: ErrorPage,
+  decorators: [
+    (Story) => (
+      <MemoryRouter>
+        <div style={{ padding: '20px' }}>
+          <Story />
+        </div>
+      </MemoryRouter>
+    ),
+  ],
+  argTypes: {
+    errorType: {
+      control: 'radio',
+      options: [404, 500],
+      description: 'Тип ошибки',
+    },
+    onRetry: { action: 'retry clicked', description: 'Обработчик кнопки "Сообщить об ошибке"' },
+  },
+};
+
+export default meta;
+
+type Story = StoryObj<typeof ErrorPage>;
+
+export const Error404: Story = {
+  args: {
+    errorType: 404,
+  },
+};
+
+export const Error500: Story = {
+  args: {
+    errorType: 500,
+  },
+};
+
+./widgets/ErrorPage/ErrorPage.tsx
+
+import React from 'react';
+import { useNavigate } from 'react-router-dom';
+import error404Img from '../../shared/assets/error404.png';
+import error500Img from '../../shared/assets/error500.png';
+import styles from './ErrorPage.module.scss';
+import { Button } from '../../shared/ui/button';
+
+export type ErrorType = 404 | 500;
+
+export interface ErrorPageProps {
+  errorType: ErrorType;
+  onRetry?: () => void;
+}
+
+const ErrorPage: React.FC<ErrorPageProps> = ({ errorType, onRetry }) => {
+  const navigate = useNavigate();
+
+  const config = {
+    404: {
+      image: error404Img,
+      title: 'Страница не найдена',
+      message:
+        'К сожалению, эта страница недоступна. Вернитесь на главную страницу или попробуйте позже',
+    },
+    500: {
+      image: error500Img,
+      title: 'На сервере произошла ошибка',
+      message: 'Попробуйте позже или вернитесь на главную страницу',
+    },
+  }[errorType];
+
+  return (
+    <div className={styles.container}>
+      <img src={config.image} alt='' className={styles.image} />
+      <div className={styles.textContainer}>
+        <h1 className={styles.title}>{config.title}</h1>
+        <p className={styles.message}>{config.message}</p>
+      </div>
+      <div className={styles.actions}>
+        <Button variant='secondary' size='content' onClick={onRetry}>
+          Сообщить об ошибке
+        </Button>
+        <Button variant='primary' size='content' onClick={() => navigate('/')}>
+          На главную
+        </Button>
+      </div>
+    </div>
+  );
+};
+
+export default ErrorPage;
+
+
+./widgets/ErrorPage/index.ts
+
+
+
+./widgets/Footer/Footer.stories.tsx
+
+// Footer.stories.ts
+import type { Meta, StoryObj } from '@storybook/react';
+import { Footer } from './Footer';
+
+const meta: Meta<typeof Footer> = {
+  title: 'Widgets/Footer',
+  component: Footer,
+  parameters: {
+    layout: 'fullscreen',
+    viewport: {
+      defaultViewport: 'desktop',
+    },
+  },
+  tags: ['autodocs'],
+};
+
+export default meta;
+type Story = StoryObj<typeof Footer>;
+
+export const Default: Story = {};
+
+export const InPageContext: Story = {
+  render: () => (
+    <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
+      <Footer />
+    </div>
+  ),
+};
+
+
+./widgets/Footer/Footer.tsx
+
+import React from 'react';
+import { Logo } from '../../shared/ui/logo';
+import styles from './Footer.module.scss';
+
+export const Footer: React.FC = () => {
+  const item = [
+    [
+      { href: '#about', label: 'О проекте' },
+      { href: '#allskills', label: 'Все навыки' },
+    ],
+    [
+      { href: '#contacts', label: 'Контакты' },
+      { href: '#blog', label: 'Блог' },
+    ],
+    [
+      { href: '#privacy', label: 'Политика конфиденциальности' },
+      { href: '#agreement', label: 'Пользовательское соглашение' },
+    ],
+  ];
+
+  return (
+    <footer className={styles.footer}>
+      <div className={styles.container}>
+        <div className={styles.main}>
+          <div className={styles.logoSection}>
+            <Logo />
+          </div>
+          <span className={styles.copyright}>SkillSwap - 2026</span>
+        </div>
+
+        <nav className={styles.nav} aria-label='Дополнительная навигация'>
+          {item.map((column, columnIndex) => (
+            <div key={columnIndex} className={styles.linkGroup}>
+              <ul className={styles.linkList}>
+                {column.map((item, itemIndex) => (
+                  <li key={itemIndex}>
+                    <a href={item.href} className={styles.link}>
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </nav>
+      </div>
+    </footer>
+  );
+};
+
+export default Footer;
+
+
+./widgets/Footer/index.ts
+
+import Footer from './Footer';
+
+export { Footer };
+export default Footer;
+
+
+./widgets/Header/Header.stories.tsx
+
+import type { Meta, StoryObj } from '@storybook/react';
+import Header from './Header';
+import { MemoryRouter } from 'react-router-dom';
+import { useState } from 'react';
+
+
+const meta: Meta<typeof Header> = {
+  title: 'Widgets/Header',
+  component: Header,
+  decorators: [
+    (Story) => (
+      <MemoryRouter>
+        <div style={{ background: 'var(--color-background)' }}>
+          <Story />
+        </div>
+      </MemoryRouter>
+    ),
+  ],
+  argTypes: {
+    isAuth: {
+      control: 'boolean',
+      description: 'Пользователь авторизован',
+    },
+    showSearch: {
+      control: 'boolean',
+      description: 'Показывать поле поиска',
+    },
+    notificationsCount: {
+      control: 'number',
+      description: 'Количество уведомлений',
+    },
+    searchValue: { control: 'text' },
+  },
+};
+
+export default meta;
+
+type Story = StoryObj<typeof Header>;
+
+const HeaderWithSearchState = (props: any) => {
+  const [searchValue, setSearchValue] = useState(props.searchValue || '');
+  return <Header {...props} searchValue={searchValue} onSearchChange={setSearchValue} />;
+};
+
+export const Unauthenticated: Story = {
+  render: (args) => <HeaderWithSearchState {...args} />,
+  args: {
+    isAuth: false,
+    showSearch: true,
+    searchValue: '',
+  },
+};
+
+export const Authenticated: Story = {
+  render: (args) => <HeaderWithSearchState {...args} />,
+  args: {
+    isAuth: true,
+    showSearch: true,
+    searchValue: '',
+  },
+};
+
+export const AuthenticatedNoSearch: Story = {
+  args: {
+    isAuth: true,
+    showSearch: false,
+  },
+};
+
+export const UnauthenticatedNoSearch: Story = {
+  args: {
+    isAuth: false,
+    showSearch: false,
+  },
+};
+
+
+./widgets/Header/Header.tsx
+
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { Logo } from '../../shared/ui/logo';
+import { NavMenu } from '../../shared/ui/nav-menu';
+import { Search } from '../../shared/ui/search';
+import { Button } from '../../shared/ui/button';
+import { Icon } from '../../shared/ui/icons';
+import styles from './Header.module.scss';
+
+export interface HeaderProps {
+  isAuth?: boolean;
+  showSearch?: boolean;
+  onSearchChange?: (value: string) => void;
+  searchValue?: string;
+  notificationsCount?: number;
+  onLogout?: () => void;
+}
+
+const Header: React.FC<HeaderProps> = ({
+  isAuth = false,
+  showSearch = false,
+  onSearchChange,
+  searchValue = '',
+}) => {
+  return (
+    <header className={styles.header}>
+      <div className={styles.container}>
+        <div className={styles.logo}>
+          <Logo />
+        </div>
+
+        <div className={styles.nav}>
+          <NavMenu />
+        </div>
+
+        {showSearch && (
+          <div className={styles.search}>
+            <Search
+              value={searchValue}
+              onChange={onSearchChange || (() => {})}
+              placeholder='Искать навык'
+            />
+          </div>
+        )}
+
+        <div className={styles.actions}>
+          {!isAuth ? (
+            <>
+              <div className={styles.iconGroup}>
+                <Icon name='moon' className={styles.icon} />
+              </div>
+              <div className={styles.buttonGroup}>
+                <Link to='/login'>
+                  <Button variant='secondary'>Войти</Button>
+                </Link>
+                <Link to='/register'>
+                  <Button variant='primary'>Зарегистрироваться</Button>
+                </Link>
+              </div>
+            </>
+          ) : (
+            <>
+              <div className={styles.iconGroup}>
+                <Icon name='moon' className={styles.icon} />
+                <Icon name='notification' className={styles.icon} />
+                <Icon name='like' className={styles.icon} />
+              </div>
+              <Link to='/profile' className={styles.profileLink}>
+                <span className={styles.profileText}>Профиль</span>
+                <img
+                  src='/src/shared/assets/user-circle.png'
+                  alt='Аватар'
+                  className={styles.avatar}
+                />
+              </Link>
+            </>
+          )}
+        </div>
+      </div>
+    </header>
+  );
+};
+
+export { Header };
+export default Header;
+
+
+./widgets/Header/index.ts
+
+export { default as Header } from './Header';
+export type { HeaderProps } from './Header';
+
+
