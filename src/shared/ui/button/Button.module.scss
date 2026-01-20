@@ -18,6 +18,13 @@
   border-radius: 0.75rem;
 }
 
+.icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
 .primary {
   background-color: var(--color-accent);
   color: var(--color-text);
