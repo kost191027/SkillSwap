@@ -60,3 +60,42 @@ export const Searchable: Story = {
     );
   },
 };
+
+export const MultipleDropdowns: Story = {
+  render: () => {
+    const [value1, setValue1] = useState<string>('');
+    const [value2, setValue2] = useState<string>('');
+    const [value3, setValue3] = useState<string>('');
+
+    return (
+      <>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+          <Dropdown
+            label='Город1'
+            options={cities}
+            value={value1}
+            onChange={setValue1}
+            placeholder='Выберите город'
+            isSearchable
+          />
+          <Dropdown
+            label='Город2'
+            options={cities}
+            value={value2}
+            onChange={setValue2}
+            placeholder='Выберите город'
+            isSearchable
+          />
+          <Dropdown
+            label='Город3'
+            options={cities}
+            value={value3}
+            onChange={setValue3}
+            placeholder='Выберите город'
+            isSearchable
+          />
+        </div>
+      </>
+    );
+  },
+};
