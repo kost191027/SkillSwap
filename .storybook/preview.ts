@@ -2,6 +2,7 @@ import type { Preview } from '@storybook/react-vite';
 import '../src/shared/assets/styles/tokens/colors.css';
 import '../src/shared/assets/styles/tokens/typography.css';
 import '../src/shared/assets/styles/fonts.css';
+import '../src/app/styles/global.css';
 
 const preview: Preview = {
   parameters: {
