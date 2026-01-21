@@ -1,7 +1,6 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Button } from '../button';
 import { TextInput } from '../textinput/TextInput';
-import { Icon } from '../icons';
 import styles from './CardFirstStepRegistration.module.css';
 import googleIcon from '../../assets/Google.png';
 import appleIcon from '../../assets/Apple.png';
