@@ -1,0 +1,74 @@
+.personalDataContainer {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: 460px auto;
+    grid-template-rows: auto auto;
+    grid-template-areas: 
+      'info personalFoto'
+      'saveButton empty';
+    justify-content: space-between;
+    row-gap: 32px;
+    width: 1020px;
+    padding: 60px;
+}
+
+.info {
+    grid-area: info;
+    display: flex;
+    flex-direction: column;
+    gap:16px;
+}
+
+.date_wg {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px;
+}
+
+.info .dropdown {
+    width: 100%;
+    max-width: 100%;
+}
+
+.personalFoto {
+    position: relative;
+    grid-area: personalFoto;
+}
+
+.foto {
+    width: 244px;
+    height: 244px;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.fotoView {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    background-color: var(--color-background, green)
+}
+
+.icon {
+    position: absolute; // поверх картинки
+    top: 187px;        // смещение от низа
+    right: 0px;         // смещение от правого края
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    background-color: var(--color-button-hover);
+    border-radius: 50%;
+    color: var(--color-text);
+    z-index: 2;            // обязательно, чтобы поверх img
+}
+
+.saveButton {
+    grid-area: saveButton;
+}
+
+.saveButton .button {
+    background-color: #E4E8DF;
+}
