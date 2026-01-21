@@ -1,5 +1,5 @@
 import type { SVGProps } from 'react';
-const SvgChevronRight = (props: SVGProps<SVGSVGElement>) => (
+const SvgChevronRight= ({ isFilled, ...props }: SVGProps<SVGSVGElement> & { isFilled?: boolean }) =>  (
   <svg
     xmlns='http://www.w3.org/2000/svg'
     width='1em'

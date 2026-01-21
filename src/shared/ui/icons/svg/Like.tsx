@@ -1,16 +1,9 @@
 import type { SVGProps } from 'react';
-const SvgLike = (props: SVGProps<SVGSVGElement>) => (
-  <svg
-    xmlns='http://www.w3.org/2000/svg'
-    width='1em'
-    height='1em'
-    fill='none'
-    viewBox='0 0 24 24'
-    {...props}
-  >
+const SvgLike = ({ isFilled, ...props }: SVGProps<SVGSVGElement> & { isFilled?: boolean }) => (
+  <svg xmlns='http://www.w3.org/2000/svg' width='1em' height='1em' viewBox='0 0 24 24' {...props}>
     <path
-      fill='none'
-      stroke='currentColor'
+      fill={isFilled ? 'currentColor' : 'none'}
+      stroke={isFilled ? 'none' : 'currentColor'}
       strokeLinecap='round'
       strokeLinejoin='round'
       strokeWidth={1}

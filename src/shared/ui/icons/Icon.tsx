@@ -100,14 +100,16 @@ export type IconName = keyof typeof iconMap;
 export interface IconProps extends SVGProps<SVGSVGElement> {
   name: IconName;
   className?: string;
+  isFilled?: boolean;
 }
 
-const Icon: React.FC<IconProps> = ({ name, className, ...props }) => {
+const Icon: React.FC<IconProps> = ({ name, className, isFilled, ...props }) => {
   const IconComponent = iconMap[name];
 
   return (
     <IconComponent
       {...props}
+      isFilled={isFilled}
       className={className}
       style={{
         display: 'inline-block',
