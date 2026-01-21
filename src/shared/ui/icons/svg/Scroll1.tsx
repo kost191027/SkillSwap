@@ -1,5 +1,5 @@
 import type { SVGProps } from 'react';
-const SvgScroll1 = (props: SVGProps<SVGSVGElement>) => (
+const SvgScroll1= ({ isFilled, ...props }: SVGProps<SVGSVGElement> & { isFilled?: boolean }) =>  (
   <svg
     xmlns='http://www.w3.org/2000/svg'
     width='1em'

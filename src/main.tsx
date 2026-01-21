@@ -4,7 +4,6 @@ import AppRouter from './app/AppRouter';
 
 import './app/styles/global.css';
 
-
 import './shared/assets/styles/tokens/colors.css';
 import './shared/assets/styles/tokens/typography.css';
 import './shared/assets/styles/fonts.css';
