@@ -22,6 +22,13 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof SkillDescription>;
 
+// Базовый набор изображений
+const baseImages = [
+  'https://placehold.co/324x324/4A90E2/FFFFFF?text=1',
+  'https://placehold.co/324x324/50C878/FFFFFF?text=2',
+  'https://placehold.co/324x324/FF6F61/FFFFFF?text=3',
+];
+
 const defaultSkill = {
   id: 1,
   name: 'Игра на барабанах',
@@ -29,12 +36,7 @@ const defaultSkill = {
   category: 'Творчество и искусство',
   subcategory: 'Музыка и звук',
   userId: 123,
-  images: [
-    'https://images.unsplash.com/photo-1519892300165-cb5542fb47c7?w=800&auto=format&fit=crop',
-    'https://images.unsplash.com/photo-1545235617-9465d2a55698?w-800&auto=format&fit=crop',
-    'https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=800&auto=format&fit=crop',
-    'https://images.unsplash.com/photo-1516924962500-2b4b3b99ea02?w=800&auto=format&fit=crop',
-  ],
+  images: baseImages, // Теперь передаем изображения
 };
 
 export const Default: Story = {
@@ -66,16 +68,6 @@ export const RequestSent: Story = {
   name: 'Обмен предложен',
 };
 
-export const WithMoreOptions: Story = {
-  args: {
-    skill: defaultSkill,
-    isLiked: true,
-    isOwner: false,
-    requestSent: false,
-  },
-  name: 'С лайком и дополнительными опциями',
-};
-
 export const WithLongDescription: Story = {
   args: {
     skill: {
@@ -85,9 +77,9 @@ export const WithLongDescription: Story = {
       description:
         'Создаю теплые и стильные свитера ручной работы. Использую натуральные материалы: шерсть мериноса, альпаку, кашемир. Работаю в различных техниках: реглана, круговая вязка, жаккардовые узоры. Могу сделать свитер по вашим меркам с индивидуальным дизайном. Среднее время изготовления - 2-3 недели в зависимости от сложности. Также провожу мастер-классы для начинающих.',
       images: [
-        'https://images.unsplash.com/photo-1534960680480-ca9853707c10?w=800&auto=format&fit=crop',
-        'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&auto=format&fit=crop',
-        'https://images.unsplash.com/photo-1525351484163-7529414344d8?w=800&auto=format&fit=crop',
+        'https://placehold.co/324x324/4A90E2/FFFFFF?text=1',
+        'https://placehold.co/324x324/50C878/FFFFFF?text=2',
+        'https://placehold.co/324x324/FF6F61/FFFFFF?text=3',
       ],
     },
     isLiked: true,
@@ -105,16 +97,47 @@ export const MultipleImages: Story = {
       description:
         'Провожу кулинарные мастер-классы по итальянской кухне. Учу готовить пасту, ризотто и тирамису.',
       images: [
-        'https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=800&auto=format&fit=crop',
-        'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800&auto=format&fit=crop',
-        'https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=800&auto=format&fit=crop',
-        'https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=800&auto=format&fit=crop',
-        'https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=800&auto=format&fit=crop',
+        'https://placehold.co/324x324/4A90E2/FFFFFF?text=1',
+        'https://placehold.co/324x324/50C878/FFFFFF?text=2',
+        'https://placehold.co/324x324/FF6F61/FFFFFF?text=3',
+        'https://placehold.co/324x324/9B59B6/FFFFFF?text=4',
+        'https://placehold.co/324x324/F39C12/FFFFFF?text=5',
+        'https://placehold.co/324x324/34495E/FFFFFF?text=6',
       ],
     },
     isLiked: true,
     isOwner: false,
     requestSent: false,
   },
-  name: 'Много изображений (5+)',
+  name: 'Много изображений (6+)',
+};
+
+export const OneImage: Story = {
+  args: {
+    skill: {
+      ...defaultSkill,
+      name: 'Роспись по стеклу',
+      description: 'Создаю витражные картины на стекле.',
+      images: ['https://placehold.co/324x324/4A90E2/FFFFFF?text=1'],
+    },
+    isLiked: false,
+    isOwner: false,
+    requestSent: false,
+  },
+  name: 'Одно изображение',
+};
+
+export const NoImages: Story = {
+  args: {
+    skill: {
+      ...defaultSkill,
+      name: 'Консультации по йоге',
+      description: 'Провожу индивидуальные консультации по йоге.',
+      images: [],
+    },
+    isLiked: false,
+    isOwner: false,
+    requestSent: false,
+  },
+  name: 'Без изображений',
 };
