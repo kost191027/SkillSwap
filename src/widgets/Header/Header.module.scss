@@ -1,0 +1,80 @@
+.header {
+  background-color: var(--color-background);
+  padding: 2.625rem 2.25rem 1.625rem ;
+}
+
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2rem;
+
+  &.isWide {
+    justify-content: space-between;
+  }
+}
+
+.logo {
+  flex-shrink: 0;
+}
+
+.nav {
+  flex-shrink: 0;
+}
+
+.search {
+  flex-grow: 1;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  flex-shrink: 0;
+}
+
+.buttonGroup {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.iconGroup {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.iconLink {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.profileLink {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: var(--color-text);
+}
+
+.profileText {
+  font-family: var(--font-roboto), serif;
+  font-size: 1rem;
+  font-variation-settings:
+          'wght' 400,
+          'wdth' 100;
+}
+
+.avatar {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  object-fit: cover;
+}

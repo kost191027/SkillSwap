@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import Button from './Button';
+import Button, { type IconPosition } from './Button';
 import type { ButtonVariant, ButtonSize } from './Button';
 
 const meta: Meta<typeof Button> = {
@@ -21,6 +21,19 @@ const meta: Meta<typeof Button> = {
       control: 'boolean',
       description: 'Отключить кнопку',
     },
+    hasIcon: {
+      control: 'boolean',
+      description: 'Иконка',
+    },
+    iconName: {
+      control: 'text',
+      description: 'Наименование иконки',
+    },
+    iconPosition: {
+      control: 'select',
+      options: ['left', 'right'] satisfies IconPosition[],
+      description: 'Положение иконки',
+    },
   },
 };
 
@@ -32,5 +45,15 @@ export const Example: Story = {
   args: {
     variant: 'primary',
     children: 'Я кнопка',
+  },
+};
+
+export const WithIcon: Story = {
+  args: {
+    variant: 'tertiary',
+    children: 'Я кнопка',
+    hasIcon: true,
+    iconName: 'add',
+    iconPosition: 'right',
   },
 };
