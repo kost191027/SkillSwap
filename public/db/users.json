@@ -1,436 +1,1002 @@
-{
-  "users": [
-    {
-      "id": 1,
-      "avatarUrl": "https://i.pravatar.cc/150?img=1",
-      "name": "Александр Кодов",
-      "location": "Белгород",
-      "age": "34 года",
-      "gender": "Мужской",
-      "skillCanTeach": {
-        "id": 1,
-        "name": "Создание веб-приложений на Vue.js 3",
-        "description": "Разработка современных SPA-приложений с использованием Composition API и экосистемы Vue."
-      },
-      "images": ["vue-app.jpg", "composition-api.jpg"],
-      "subcategoriesWantToLearn": [
-        {
-          "id": 1,
-          "name": "Веб-разработка"
-        },
-        {
-          "id": 2,
-          "name": "Мобильная разработка"
-        }
-      ]
-    },
-    {
-      "id": 2,
-      "avatarUrl": "https://i.pravatar.cc/150?img=3",
-      "name": "Екатерина Вокругсветова",
-      "location": "Великий Новгород",
-      "age": "35 лет",
-      "gender": "Женский",
-      "skillCanTeach": {
-        "id": 9,
-        "name": "Искусство и архитектура Парижа",
-        "description": "Путеводитель по музеям, галереям и архитектурным памятникам французской столицы."
-      },
-      "images": ["paris-art.jpg", "french-architecture.jpg"],
-      "subcategoriesWantToLearn": [
-        {
-          "id": 10,
-          "name": "Азия"
-        },
-        {
-          "id": 11,
-          "name": "Северная Америка"
-        }
-      ]
-    },
-    {
-      "id": 3,
-      "avatarUrl": "https://i.pravatar.cc/150?img=5",
-      "name": "Михаил Железнов",
-      "location": "Магнитогорск",
-      "age": "32 года",
-      "gender": "Мужской",
-      "skillCanTeach": {
-        "id": 22,
-        "name": "Силовые тренировки с гирями",
-        "description": "Программы для развития функциональной силы и выносливости."
-      },
-      "images": ["kettlebell-workout.jpg", "strength-training.jpg"],
-      "subcategoriesWantToLearn": [
-        {
-          "id": 23,
-          "name": "Единоборства"
-        },
-        {
-          "id": 24,
-          "name": "Плавание и водные виды"
-        }
-      ]
-    },
-    {
-      "id": 4,
-      "avatarUrl": "https://i.pravatar.cc/150?img=8",
-      "name": "Анна Кулинарова",
-      "location": "Новороссийск",
-      "age": "33 года",
-      "gender": "Женский",
-      "skillCanTeach": {
-        "id": 16,
-        "name": "Французские пирожные и десерты",
-        "description": "Техники приготовления эклеров, макарон и других кондитерских изделий."
-      },
-      "images": ["french-pastry.jpg", "dessert-techniques.jpg"],
-      "subcategoriesWantToLearn": [
-        {
-          "id": 17,
-          "name": "Здоровое питание"
-        },
-        {
-          "id": 18,
-          "name": "Национальные кухни"
-        }
-      ]
-    },
-    {
-      "id": 5,
-      "avatarUrl": "https://i.pravatar.cc/150?img=9",
-      "name": "Дмитрий Капиталов",
-      "location": "Сургут",
-      "age": "38 лет",
-      "gender": "Мужской",
-      "skillCanTeach": {
-        "id": 30,
-        "name": "Управление семейным бюджетом",
-        "description": "Планирование расходов и оптимизация финансов для семьи."
-      },
-      "images": ["family-budget.jpg", "expense-planning.jpg"],
-      "subcategoriesWantToLearn": [
-        {
-          "id": 31,
-          "name": "Фондовый рынок"
-        },
-        {
-          "id": 32,
-          "name": "Криптовалюты"
-        }
-      ]
-    },
-    {
-      "id": 6,
-      "avatarUrl": "https://i.pravatar.cc/150?img=11",
-      "name": "София Душева",
-      "location": "Кисловодск",
-      "age": "35 лет",
-      "gender": "Женский",
-      "skillCanTeach": {
-        "id": 36,
-        "name": "Эмоциональный интеллект в лидерстве",
-        "description": "Развитие EQ для эффективного управления командой."
-      },
-      "images": ["emotional-leadership.jpg", "eq-development.jpg"],
-      "subcategoriesWantToLearn": [
-        {
-          "id": 37,
-          "name": "Семейная психология"
-        },
-        {
-          "id": 38,
-          "name": "Коммуникативные навыки"
-        }
-      ]
-    },
-    {
-      "id": 7,
-      "avatarUrl": "https://i.pravatar.cc/150?img=10",
-      "name": "Иван Девелоперов",
-      "location": "Нижний Тагил",
-      "age": "31 год",
-      "gender": "Мужской",
-      "skillCanTeach": {
-        "id": 2,
-        "name": "Flutter для кроссплатформенной разработки",
-        "description": "Создание приложений для iOS и Android из единой кодовой базы на Dart."
-      },
-      "images": ["flutter-app.jpg", "cross-platform.jpg"],
-      "subcategoriesWantToLearn": [
-        {
-          "id": 3,
-          "name": "Кибербезопасность"
-        },
-        {
-          "id": 4,
-          "name": "Анализ данных"
-        }
-      ]
-    },
-    {
-      "id": 8,
-      "avatarUrl": "https://i.pravatar.cc/150?img=12",
-      "name": "Ольга Искусствова",
-      "location": "Псков",
-      "age": "37 лет",
-      "gender": "Женский",
-      "skillCanTeach": {
-        "id": 15,
-        "name": "Деловой этикет в арабских странах",
-        "description": "Особенности ведения переговоров и построения отношений на Ближнем Востоке."
-      },
-      "images": ["arab-etiquette.jpg", "middle-east-business.jpg"],
-      "subcategoriesWantToLearn": [
-        {
-          "id": 9,
-          "name": "Европа"
-        },
-        {
-          "id": 10,
-          "name": "Азия"
-        }
-      ]
-    },
-    {
-      "id": 9,
-      "avatarUrl": "https://i.pravatar.cc/150?img=16",
-      "name": "Артем Водников",
-      "location": "Находка",
-      "age": "30 лет",
-      "gender": "Мужской",
-      "skillCanTeach": {
-        "id": 24,
-        "name": "Плавание в открытой воде",
-        "description": "Техники и безопасность для плавания в море, озерах и реках."
-      },
-      "images": ["open-water.jpg", "swimming-technique.jpg"],
-      "subcategoriesWantToLearn": [
-        {
-          "id": 25,
-          "name": "Йога и стретчинг"
-        },
-        {
-          "id": 26,
-          "name": "Туризм и походы"
-        }
-      ]
-    },
-    {
-      "id": 10,
-      "avatarUrl": "https://i.pravatar.cc/150?img=13",
-      "name": "Мария Сладкова",
-      "location": "Ангарск",
-      "age": "34 года",
-      "gender": "Женский",
-      "skillCanTeach": {
-        "id": 17,
-        "name": "Веганская кухня без компромиссов",
-        "description": "Создание полноценных блюд растительного происхождения с сохранением вкуса."
-      },
-      "images": ["vegan-cuisine.jpg", "plant-based.jpg"],
-      "subcategoriesWantToLearn": [
-        {
-          "id": 16,
-          "name": "Выпечка и десерты"
-        },
-        {
-          "id": 18,
-          "name": "Национальные кухни"
-        }
-      ]
-    },
-    {
-      "id": 11,
-      "avatarUrl": "https://i.pravatar.cc/150?img=20",
-      "name": "Сергей Биржев",
-      "location": "Калуга",
-      "age": "42 года",
-      "gender": "Мужской",
-      "skillCanTeach": {
-        "id": 31,
-        "name": "Инвестиции в ETF и индексные фонды",
-        "description": "Пассивное инвестирование через биржевые фонды."
-      },
-      "images": ["etf-investing.jpg", "index-funds.jpg"],
-      "subcategoriesWantToLearn": [
-        {
-          "id": 32,
-          "name": "Криптовалюты"
-        },
-        {
-          "id": 33,
-          "name": "Недвижимость"
-        }
-      ]
-    },
-    {
-      "id": 12,
-      "avatarUrl": "https://i.pravatar.cc/150?img=14",
-      "name": "Алина Терапевтова",
-      "location": "Чита",
-      "age": "38 лет",
-      "gender": "Женский",
-      "skillCanTeach": {
-        "id": 37,
-        "name": "Детская психология и воспитание",
-        "description": "Методы развития эмоционального интеллекта у детей."
-      },
-      "images": ["child-psychology.jpg", "parenting-methods.jpg"],
-      "subcategoriesWantToLearn": [
-        {
-          "id": 36,
-          "name": "Эмоциональный интеллект"
-        },
-        {
-          "id": 38,
-          "name": "Коммуникативные навыки"
-        }
-      ]
-    },
-    {
-      "id": 13,
-      "avatarUrl": "https://i.pravatar.cc/150?img=23",
-      "name": "Павел Опсов",
-      "location": "Вологда",
-      "age": "33 года",
-      "gender": "Мужской",
-      "skillCanTeach": {
-        "id": 6,
-        "name": "Kubernetes для оркестрации контейнеров",
-        "description": "Развертывание и управление контейнеризированными приложениями в кластере."
-      },
-      "images": ["kubernetes-cluster.jpg", "k8s-deployment.jpg"],
-      "subcategoriesWantToLearn": [
-        {
-          "id": 3,
-          "name": "Кибербезопасность"
-        },
-        {
-          "id": 4,
-          "name": "Анализ данных"
-        }
-      ]
-    },
-    {
-      "id": 14,
-      "avatarUrl": "https://i.pravatar.cc/150?img=15",
-      "name": "Виктория Сакурова",
-      "location": "Комсомольск-на-Амуре",
-      "age": "36 лет",
-      "gender": "Женский",
-      "skillCanTeach": {
-        "id": 10,
-        "name": "Традиции и культура Японии",
-        "description": "Изучение обычаев, этикета и культурных особенностей японского общества."
-      },
-      "images": ["japanese-culture.jpg", "tokyo-life.jpg"],
-      "subcategoriesWantToLearn": [
-        {
-          "id": 15,
-          "name": "Культурный этикет"
-        },
-        {
-          "id": 13,
-          "name": "Африка"
-        }
-      ]
-    },
-    {
-      "id": 15,
-      "avatarUrl": "https://i.pravatar.cc/150?img=24",
-      "name": "Кирилл Борцов",
-      "location": "Симферополь",
-      "age": "29 лет",
-      "gender": "Мужской",
-      "skillCanTeach": {
-        "id": 23,
-        "name": "Бразильское джиу-джитсу для начинающих",
-        "description": "Основы борьбы в партере и техники болевых приемов."
-      },
-      "images": ["bjj-basics.jpg", "grappling-techniques.jpg"],
-      "subcategoriesWantToLearn": [
-        {
-          "id": 28,
-          "name": "Экстремальные виды спорта"
-        },
-        {
-          "id": 22,
-          "name": "Фитнес и тренажеры"
-        }
-      ]
-    },
-    {
-      "id": 16,
-      "avatarUrl": "https://i.pravatar.cc/150?img=17",
-      "name": "Елена Виноградова",
-      "location": "Курган",
-      "age": "40 лет",
-      "gender": "Женский",
-      "skillCanTeach": {
-        "id": 19,
-        "name": "Сомелье: оценка и подбор вин",
-        "description": "Профессиональная дегустация и составление винным карт для ресторанов."
-      },
-      "images": ["wine-sommelier.jpg", "wine-tasting.jpg"],
-      "subcategoriesWantToLearn": [
-        {
-          "id": 16,
-          "name": "Выпечка и десерты"
-        },
-        {
-          "id": 18,
-          "name": "Национальные кухни"
-        }
-      ]
-    },
-    {
-      "id": 17,
-      "avatarUrl": "https://i.pravatar.cc/150?img=25",
-      "name": "Роман Блокчейнов",
-      "location": "Норильск",
-      "age": "32 года",
-      "gender": "Мужской",
-      "skillCanTeach": {
-        "id": 32,
-        "name": "Трейдинг криптовалют на биржах",
-        "description": "Технический анализ и стратегии торговли цифровыми активами."
-      },
-      "images": ["crypto-trading.jpg", "exchange-platforms.jpg"],
-      "subcategoriesWantToLearn": [
-        {
-          "id": 31,
-          "name": "Фондовый рынок"
-        },
-        {
-          "id": 33,
-          "name": "Недвижимость"
-        }
-      ]
-    },
-    {
-      "id": 18,
-      "avatarUrl": "https://i.pravatar.cc/150?img=18",
-      "name": "Дарья Мозгова",
-      "location": "Набережные Челны",
-      "age": "37 лет",
-      "gender": "Женский",
-      "skillCanTeach": {
-        "id": 42,
-        "name": "Нейропсихология и когнитивные процессы",
-        "description": "Изучение связи работы мозга с поведением и мышлением."
-      },
-      "images": ["neuropsychology.jpg", "cognitive-processes.jpg"],
-      "subcategoriesWantToLearn": [
-        {
-          "id": 36,
-          "name": "Эмоциональный интеллект"
-        },
-        {
-          "id": 38,
-          "name": "Коммуникативные навыки"
-        }
-      ]
-    }
-  ]
-}
+[
+  {
+    "id": 1,
+    "avatarUrl": "https://i.pravatar.cc/150?img=1",
+    "name": "Александр Иванов",
+    "location": "Москва",
+    "dateOfBirth": "1990-03-15",
+    "gender": "Мужской",
+    "email": "alexander.ivanov@example.com",
+    "password": "test1234",
+    "createdAt": "2023-01-10T08:30:00Z",
+    "liked": 42,
+    "skillCanTeach": 1,
+    "subcategoriesWantToLearn": [9, 25, 36],
+    "images": [
+      "https://example.com/scrum-board.jpg",
+      "https://example.com/team-retrospective.jpg",
+      "https://example.com/agile-planning.jpg"
+    ],
+    "about": "Руководитель IT-проектов с 8-летним опытом. Помогу внедрить процессы, которые не будут грузить команду."
+  },
+  {
+    "id": 2,
+    "avatarUrl": "https://i.pravatar.cc/150?img=2",
+    "name": "Мария Петрова",
+    "location": "Санкт-Петербург",
+    "dateOfBirth": "1988-11-23",
+    "gender": "Женский",
+    "email": "maria.petrova@example.com",
+    "password": "test1234",
+    "createdAt": "2023-02-15T14:20:00Z",
+    "liked": 37,
+    "skillCanTeach": 4,
+    "subcategoriesWantToLearn": [7, 30, 42],
+    "images": [
+      "https://example.com/english-lesson.jpg",
+      "https://example.com/tech-terminology.jpg",
+      "https://example.com/international-meeting.jpg"
+    ],
+    "about": "Преподаю английский 10 лет. Специализируюсь на технической лексике для IT-специалистов."
+  },
+  {
+    "id": 3,
+    "avatarUrl": "https://i.pravatar.cc/150?img=3",
+    "name": "Дмитрий Смирнов",
+    "location": "Новосибирск",
+    "dateOfBirth": "1992-07-08",
+    "gender": "Мужской",
+    "email": "dmitry.smirnov@example.com",
+    "password": "test1234",
+    "createdAt": "2023-03-22T11:45:00Z",
+    "liked": 29,
+    "skillCanTeach": 5,
+    "subcategoriesWantToLearn": [18, 37, 40],
+    "images": [
+      "https://example.com/ableton-session.jpg",
+      "https://example.com/music-production.jpg",
+      "https://example.com/electronic-mixing.jpg"
+    ],
+    "about": "Звукорежиссёр с опытом работы в electronic-музыке. Научу сведению треков в Ableton Live."
+  },
+  {
+    "id": 4,
+    "avatarUrl": "https://i.pravatar.cc/150?img=4",
+    "name": "Анна Козлова",
+    "location": "Екатеринбург",
+    "dateOfBirth": "1985-12-01",
+    "gender": "Женский",
+    "email": "anna.kozlova@example.com",
+    "password": "test1234",
+    "createdAt": "2023-04-05T09:15:00Z",
+    "liked": 56,
+    "skillCanTeach": 6,
+    "subcategoriesWantToLearn": [22, 35, 38],
+    "images": [
+      "https://example.com/meditation-session.jpg",
+      "https://example.com/mindfulness-practice.jpg",
+      "https://example.com/breathing-techniques.jpg"
+    ],
+    "about": "Практикующий психолог с акцентом на осознанность. Помогаю снизить тревожность через короткие ежедневные практики."
+  },
+  {
+    "id": 5,
+    "avatarUrl": "https://i.pravatar.cc/150?img=5",
+    "name": "Иван Новиков",
+    "location": "Казань",
+    "dateOfBirth": "1995-05-19",
+    "gender": "Мужской",
+    "email": "ivan.novikov@example.com",
+    "password": "test1234",
+    "createdAt": "2023-01-30T16:40:00Z",
+    "liked": 18,
+    "skillCanTeach": 7,
+    "subcategoriesWantToLearn": [23, 26, 41],
+    "images": [
+      "https://example.com/procreate-art.jpg",
+      "https://example.com/digital-character.jpg",
+      "https://example.com/concept-art.jpg"
+    ],
+    "about": "Цифровой художник с опытом работы в инди-играх. Научу создавать персонажей в Procreate без художественного образования."
+  },
+  {
+    "id": 6,
+    "avatarUrl": "https://i.pravatar.cc/150?img=6",
+    "name": "Екатерина Волкова",
+    "location": "Москва",
+    "dateOfBirth": "1987-09-14",
+    "gender": "Женский",
+    "email": "ekaterina.volkova@example.com",
+    "password": "test1234",
+    "createdAt": "2023-02-28T10:25:00Z",
+    "liked": 45,
+    "skillCanTeach": 8,
+    "subcategoriesWantToLearn": [31, 32, 42],
+    "images": [
+      "https://example.com/procrastination-tips.jpg",
+      "https://example.com/focus-techniques.jpg",
+      "https://example.com/productivity-hacks.jpg"
+    ],
+    "about": "Коуч по продуктивности. Помогаю бороться с прокрастинацией через микропривычки и управление энергией."
+  },
+  {
+    "id": 7,
+    "avatarUrl": "https://i.pravatar.cc/150?img=7",
+    "name": "Михаил Лебедев",
+    "location": "Ростов-на-Дону",
+    "dateOfBirth": "1991-02-27",
+    "gender": "Мужской",
+    "email": "mikhail.lebedev@example.com",
+    "password": "test1234",
+    "createdAt": "2023-03-15T13:50:00Z",
+    "liked": 31,
+    "skillCanTeach": 9,
+    "subcategoriesWantToLearn": [37, 40, 16],
+    "images": [
+      "https://example.com/mediterranean-dishes.jpg",
+      "https://example.com/home-cooking.jpg",
+      "https://example.com/healthy-recipes.jpg"
+    ],
+    "about": "Шеф-повар с опытом работы в европейских ресторанах. Учу готовить средиземноморские блюда из доступных продуктов."
+  },
+  {
+    "id": 8,
+    "avatarUrl": "https://i.pravatar.cc/150?img=8",
+    "name": "Ольга Соколова",
+    "location": "Санкт-Петербург",
+    "dateOfBirth": "1989-04-10",
+    "gender": "Женский",
+    "email": "olga.sokolova@example.com",
+    "password": "test1234",
+    "createdAt": "2023-04-20T15:30:00Z",
+    "liked": 52,
+    "skillCanTeach": 10,
+    "subcategoriesWantToLearn": [2, 4, 34],
+    "images": [
+      "https://example.com/personal-brand.jpg",
+      "https://example.com/social-media-profile.jpg",
+      "https://example.com/portfolio-design.jpg"
+    ],
+    "about": "SMM-специалист с 7-летним опытом. Помогу создать сильный личный бренд для фрилансеров без бюджета на рекламу."
+  },
+  {
+    "id": 9,
+    "avatarUrl": "https://i.pravatar.cc/150?img=9",
+    "name": "Сергей Михайлов",
+    "location": "Краснодар",
+    "dateOfBirth": "1993-08-05",
+    "gender": "Мужской",
+    "email": "sergey.mikhailov@example.com",
+    "password": "test1234",
+    "createdAt": "2023-01-18T12:10:00Z",
+    "liked": 24,
+    "skillCanTeach": 11,
+    "subcategoriesWantToLearn": [24, 27, 29],
+    "images": [
+      "https://example.com/smartphone-photography.jpg",
+      "https://example.com/food-photography.jpg",
+      "https://example.com/portrait-lighting.jpg"
+    ],
+    "about": "Фотограф-блогер с 200к подписчиков. Научу снимать качественные фото на смартфон для соцсетей и портфолио."
+  },
+  {
+    "id": 10,
+    "avatarUrl": "https://i.pravatar.cc/150?img=10",
+    "name": "Наталья Попова",
+    "location": "Москва",
+    "dateOfBirth": "1986-11-30",
+    "gender": "Женский",
+    "email": "natalia.popova@example.com",
+    "password": "test1234",
+    "createdAt": "2023-02-05T09:45:00Z",
+    "liked": 39,
+    "skillCanTeach": 12,
+    "subcategoriesWantToLearn": [17, 41, 18],
+    "images": [
+      "https://example.com/meal-planning.jpg",
+      "https://example.com/healthy-snacks.jpg",
+      "https://example.com/nutrition-balance.jpg"
+    ],
+    "about": "Нутрициолог с медицинским образованием. Помогу составить сбалансированный рацион для плотного рабочего графика."
+  },
+  {
+    "id": 11,
+    "avatarUrl": "https://i.pravatar.cc/150?img=11",
+    "name": "Артём Титов",
+    "location": "Новосибирск",
+    "dateOfBirth": "1994-01-22",
+    "gender": "Мужской",
+    "email": "artem.titov@example.com",
+    "password": "test1234",
+    "createdAt": "2023-03-08T14:20:00Z",
+    "liked": 27,
+    "skillCanTeach": 13,
+    "subcategoriesWantToLearn": [5, 1, 30],
+    "images": [
+      "https://example.com/resume-design.jpg",
+      "https://example.com/career-coaching.jpg",
+      "https://example.com/interview-preparation.jpg"
+    ],
+    "about": "HR-специалист в IT-сфере. Помогу переписать резюме так, чтобы его замечали топовые компании."
+  },
+  {
+    "id": 12,
+    "avatarUrl": "https://i.pravatar.cc/150?img=12",
+    "name": "Юлия Кузнецова",
+    "location": "Екатеринбург",
+    "dateOfBirth": "1984-06-17",
+    "gender": "Женский",
+    "email": "julia.kuznetsova@example.com",
+    "password": "test1234",
+    "createdAt": "2023-04-12T11:15:00Z",
+    "liked": 48,
+    "skillCanTeach": 14,
+    "subcategoriesWantToLearn": [9, 15, 25],
+    "images": [
+      "https://example.com/french-lesson.jpg",
+      "https://example.com/paris-travel-tips.jpg",
+      "https://example.com/language-practice.jpg"
+    ],
+    "about": "Преподаватель французского 12 лет. Специализируюсь на языке для путешествий и жизни в Париже."
+  },
+  {
+    "id": 13,
+    "avatarUrl": "https://i.pravatar.cc/150?img=13",
+    "name": "Владимир Соколов",
+    "location": "Москва",
+    "dateOfBirth": "1990-10-03",
+    "gender": "Мужской",
+    "email": "vladimir.sokolov@example.com",
+    "password": "test1234",
+    "createdAt": "2023-01-25T10:05:00Z",
+    "liked": 33,
+    "skillCanTeach": 15,
+    "subcategoriesWantToLearn": [36, 38, 42],
+    "images": [
+      "https://example.com/home-workout.jpg",
+      "https://example.com/functional-training.jpg",
+      "https://example.com/bodyweight-exercises.jpg"
+    ],
+    "about": "Фитнес-тренер с 9-летним стажем. Обучаю функциональному тренингу дома без оборудования."
+  },
+  {
+    "id": 14,
+    "avatarUrl": "https://i.pravatar.cc/150?img=14",
+    "name": "Елена Васильева",
+    "location": "Санкт-Петербург",
+    "dateOfBirth": "1987-03-28",
+    "gender": "Женский",
+    "email": "elena.vasileva@example.com",
+    "password": "test1234",
+    "createdAt": "2023-02-19T16:35:00Z",
+    "liked": 41,
+    "skillCanTeach": 16,
+    "subcategoriesWantToLearn": [20, 31, 33],
+    "images": [
+      "https://example.com/memory-techniques.jpg",
+      "https://example.com/study-systems.jpg",
+      "https://example.com/learning-hacks.jpg"
+    ],
+    "about": "Педагог-психолог. Учу методам запоминания информации для экзаменов и профессионального роста."
+  },
+  {
+    "id": 15,
+    "avatarUrl": "https://i.pravatar.cc/150?img=15",
+    "name": "Андрей Орлов",
+    "location": "Казань",
+    "dateOfBirth": "1992-12-11",
+    "gender": "Мужской",
+    "email": "andrey.orlov@example.com",
+    "password": "test1234",
+    "createdAt": "2023-03-27T09:50:00Z",
+    "liked": 22,
+    "skillCanTeach": 17,
+    "subcategoriesWantToLearn": [20, 21, 33],
+    "images": [
+      "https://example.com/small-apartment.jpg",
+      "https://example.com/storage-systems.jpg",
+      "https://example.com/organization-tips.jpg"
+    ],
+    "about": "Дизайнер интерьеров. Помогу организовать пространство в малогабаритной квартире с умными системами хранения."
+  },
+  {
+    "id": 16,
+    "avatarUrl": "https://i.pravatar.cc/150?img=16",
+    "name": "Татьяна Ильина",
+    "location": "Ростов-на-Дону",
+    "dateOfBirth": "1985-05-07",
+    "gender": "Женский",
+    "email": "tatiana.ilyina@example.com",
+    "password": "test1234",
+    "createdAt": "2023-04-03T12:40:00Z",
+    "liked": 55,
+    "skillCanTeach": 18,
+    "subcategoriesWantToLearn": [11, 43, 49],
+    "images": [
+      "https://example.com/video-editing.jpg",
+      "https://example.com/color-grading.jpg",
+      "https://example.com/youtube-workflow.jpg"
+    ],
+    "about": "Видеомонтажёр с опытом работы с блогерами. Обучаю быстрому монтажу для YouTube в DaVinci Resolve."
+  },
+  {
+    "id": 17,
+    "avatarUrl": "https://i.pravatar.cc/150?img=17",
+    "name": "Денис Степанов",
+    "location": "Краснодар",
+    "dateOfBirth": "1991-09-19",
+    "gender": "Мужской",
+    "email": "denis.stepanov@example.com",
+    "password": "test1234",
+    "createdAt": "2023-01-14T14:15:00Z",
+    "liked": 26,
+    "skillCanTeach": 19,
+    "subcategoriesWantToLearn": [6, 30, 42],
+    "images": [
+      "https://example.com/time-management.jpg",
+      "https://example.com/priority-system.jpg",
+      "https://example.com/work-life-balance.jpg"
+    ],
+    "about": "Коуч по продуктивности для предпринимателей. Помогаю выстраивать системы управления временем после 40 лет."
+  },
+  {
+    "id": 18,
+    "avatarUrl": "https://i.pravatar.cc/150?img=18",
+    "name": "Ирина Федорова",
+    "location": "Новосибирск",
+    "dateOfBirth": "1988-02-14",
+    "gender": "Женский",
+    "email": "irina.fedorova@example.com",
+    "password": "test1234",
+    "createdAt": "2023-02-11T11:30:00Z",
+    "liked": 38,
+    "skillCanTeach": 20,
+    "subcategoriesWantToLearn": [32, 34, 41],
+    "images": [
+      "https://example.com/tech-reading.jpg",
+      "https://example.com/speed-reading.jpg",
+      "https://example.com/learning-systems.jpg"
+    ],
+    "about": "Эксперт по обучению. Учу методам скорочтения технической литературы для IT-специалистов."
+  },
+  {
+    "id": 19,
+    "avatarUrl": "https://i.pravatar.cc/150?img=19",
+    "name": "Павел Морозов",
+    "location": "Екатеринбург",
+    "dateOfBirth": "1993-06-25",
+    "gender": "Мужской",
+    "email": "pavel.morozov@example.com",
+    "password": "test1234",
+    "createdAt": "2023-03-19T15:55:00Z",
+    "liked": 19,
+    "skillCanTeach": 21,
+    "subcategoriesWantToLearn": [12, 14, 40],
+    "images": [
+      "https://example.com/german-engineering.jpg",
+      "https://example.com/technical-translation.jpg",
+      "https://example.com/business-correspondence.jpg"
+    ],
+    "about": "Инженер-переводчик. Преподаю немецкий для работы в инженерных компаниях с акцентом на техническую документацию."
+  },
+  {
+    "id": 20,
+    "avatarUrl": "https://i.pravatar.cc/150?img=20",
+    "name": "Светлана Николаева",
+    "location": "Москва",
+    "dateOfBirth": "1986-08-09",
+    "gender": "Женский",
+    "email": "svetlana.nikolaeva@example.com",
+    "password": "test1234",
+    "createdAt": "2023-04-17T10:20:00Z",
+    "liked": 50,
+    "skillCanTeach": 22,
+    "subcategoriesWantToLearn": [26, 27, 35],
+    "images": [
+      "https://example.com/business-storytelling.jpg",
+      "https://example.com/email-copywriting.jpg",
+      "https://example.com/presentation-skills.jpg"
+    ],
+    "about": "Копирайтер с опытом в стартапах. Учу превращать сухие данные в захватывающие истории для бизнеса."
+  },
+  {
+    "id": 21,
+    "avatarUrl": "https://i.pravatar.cc/150?img=21",
+    "name": "Роман Зайцев",
+    "location": "Санкт-Петербург",
+    "dateOfBirth": "1994-03-01",
+    "gender": "Мужской",
+    "email": "roman.zaitsev@example.com",
+    "password": "test1234",
+    "createdAt": "2023-01-22T13:40:00Z",
+    "liked": 28,
+    "skillCanTeach": 23,
+    "subcategoriesWantToLearn": [36, 38, 39],
+    "images": [
+      "https://example.com/anxiety-management.jpg",
+      "https://example.com/stress-relief.jpg",
+      "https://example.com/workplace-wellness.jpg"
+    ],
+    "about": "Психолог-практик. Помогаю справляться с тревогой на рабочем месте через осознанность и дыхательные практики."
+  },
+  {
+    "id": 22,
+    "avatarUrl": "https://i.pravatar.cc/150?img=22",
+    "name": "Виктория Соловьёва",
+    "location": "Казань",
+    "dateOfBirth": "1989-11-12",
+    "gender": "Женский",
+    "email": "victoria.solovyova@example.com",
+    "password": "test1234",
+    "createdAt": "2023-02-25T09:10:00Z",
+    "liked": 44,
+    "skillCanTeach": 24,
+    "subcategoriesWantToLearn": [8, 17, 33],
+    "images": [
+      "https://example.com/investment-pitch.jpg",
+      "https://example.com/business-plan.jpg",
+      "https://example.com/fundraising-strategy.jpg"
+    ],
+    "about": "Бизнес-ангел. Обучаю поиску первых инвестиций для малого бизнеса без опыта в стартапах."
+  },
+  {
+    "id": 23,
+    "avatarUrl": "https://i.pravatar.cc/150?img=23",
+    "name": "Константин Воробьёв",
+    "location": "Ростов-на-Дону",
+    "dateOfBirth": "1990-07-17",
+    "gender": "Мужской",
+    "email": "konstantin.vorobyov@example.com",
+    "password": "test1234",
+    "createdAt": "2023-03-12T16:25:00Z",
+    "liked": 32,
+    "skillCanTeach": 25,
+    "subcategoriesWantToLearn": [22, 27, 34],
+    "images": [
+      "https://example.com/art-therapy.jpg",
+      "https://example.com/emotional-reflection.jpg",
+      "https://example.com/creative-expression.jpg"
+    ],
+    "about": "Арт-терапевт. Использую рисование для работы с эмоциями и личными целями без психологического образования."
+  },
+  {
+    "id": 24,
+    "avatarUrl": "https://i.pravatar.cc/150?img=24",
+    "name": "Анна Громова",
+    "location": "Краснодар",
+    "dateOfBirth": "1987-01-30",
+    "gender": "Женский",
+    "email": "anna.gromova@example.com",
+    "password": "test1234",
+    "createdAt": "2023-04-08T14:05:00Z",
+    "liked": 47,
+    "skillCanTeach": 26,
+    "subcategoriesWantToLearn": [37, 40, 41],
+    "images": [
+      "https://example.com/recovery-techniques.jpg",
+      "https://example.com/sleep-optimization.jpg",
+      "https://example.com/post-workout.jpg"
+    ],
+    "about": "Спортивный нутрициолог. Помогаю быстро восстанавливаться после интенсивных тренировок через сон и питание."
+  },
+  {
+    "id": 25,
+    "avatarUrl": "https://i.pravatar.cc/150?img=25",
+    "name": "Максим Юрьев",
+    "location": "Москва",
+    "dateOfBirth": "1992-04-23",
+    "gender": "Мужской",
+    "email": "maxim.yuryev@example.com",
+    "password": "test1234",
+    "createdAt": "2023-01-31T11:20:00Z",
+    "liked": 21,
+    "skillCanTeach": 27,
+    "subcategoriesWantToLearn": [2, 3, 30],
+    "images": [
+      "https://example.com/cold-calls.jpg",
+      "https://example.com/sales-scripts.jpg",
+      "https://example.com/b2b-negotiations.jpg"
+    ],
+    "about": "Топ-менеджер в B2B-продажах. Делаю ставку на хладнокровные звонки с конверсией выше 30%."
+  },
+  {
+    "id": 26,
+    "avatarUrl": "https://i.pravatar.cc/150?img=26",
+    "name": "Оксана Павлова",
+    "location": "Новосибирск",
+    "dateOfBirth": "1988-10-05",
+    "gender": "Женский",
+    "email": "oksana.pavlova@example.com",
+    "password": "test1234",
+    "createdAt": "2023-02-08T15:45:00Z",
+    "liked": 36,
+    "skillCanTeach": 28,
+    "subcategoriesWantToLearn": [18, 37, 47],
+    "images": [
+      "https://example.com/rare-plants.jpg",
+      "https://example.com/indoor-gardening.jpg",
+      "https://example.com/tropical-species.jpg"
+    ],
+    "about": "Ботаник-любитель. Учу выращивать редкие тропические растения в городской квартире с минимальным уходом."
+  },
+  {
+    "id": 27,
+    "avatarUrl": "https://i.pravatar.cc/150?img=27",
+    "name": "Илья Семёнов",
+    "location": "Екатеринбург",
+    "dateOfBirth": "1991-12-14",
+    "gender": "Мужской",
+    "email": "ilya.semenov@example.com",
+    "password": "test1234",
+    "createdAt": "2023-03-24T10:35:00Z",
+    "liked": 25,
+    "skillCanTeach": 29,
+    "subcategoriesWantToLearn": [31, 34, 42],
+    "images": [
+      "https://example.com/adult-education.jpg",
+      "https://example.com/teaching-methods.jpg",
+      "https://example.com/knowledge-transfer.jpg"
+    ],
+    "about": "Корпоративный тренер. Специализируюсь на обучении сложным темам для аудитории 35+ без потери внимания."
+  },
+  {
+    "id": 28,
+    "avatarUrl": "https://i.pravatar.cc/150?img=28",
+    "name": "Ксения Михайлова",
+    "location": "Санкт-Петербург",
+    "dateOfBirth": "1985-09-22",
+    "gender": "Женский",
+    "email": "ksenia.mikhailova@example.com",
+    "password": "test1234",
+    "createdAt": "2023-04-14T13:15:00Z",
+    "liked": 53,
+    "skillCanTeach": 30,
+    "subcategoriesWantToLearn": [25, 26, 28],
+    "images": [
+      "https://example.com/acting-improvisation.jpg",
+      "https://example.com/confidence-building.jpg",
+      "https://example.com/spontaneity-practice.jpg"
+    ],
+    "about": "Актриса театра и кино. Помогаю развить спонтанность и раскрепощённость через импровизацию."
+  },
+  {
+    "id": 29,
+    "avatarUrl": "https://i.pravatar.cc/150?img=29",
+    "name": "Алексей Белов",
+    "location": "Казань",
+    "dateOfBirth": "1993-02-08",
+    "gender": "Мужской",
+    "email": "alexey.belov@example.com",
+    "password": "test1234",
+    "createdAt": "2023-01-17T15:50:00Z",
+    "liked": 30,
+    "skillCanTeach": 31,
+    "subcategoriesWantToLearn": [13, 9, 38],
+    "images": [
+      "https://example.com/chinese-business.jpg",
+      "https://example.com/negotiation-tips.jpg",
+      "https://example.com/cultural-etiquette.jpg"
+    ],
+    "about": "Переводчик с китайского. Преподаю язык для бизнес-переговоров с акцентом на культурные особенности."
+  },
+  {
+    "id": 30,
+    "avatarUrl": "https://i.pravatar.cc/150?img=30",
+    "name": "Дарья Семёнова",
+    "location": "Ростов-на-Дону",
+    "dateOfBirth": "1989-05-16",
+    "gender": "Женский",
+    "email": "darya.semenova@example.com",
+    "password": "test1234",
+    "createdAt": "2023-02-21T12:00:00Z",
+    "liked": 43,
+    "skillCanTeach": 32,
+    "subcategoriesWantToLearn": [30, 35, 42],
+    "images": [
+      "https://example.com/mindfulness-work.jpg",
+      "https://example.com/focus-techniques.jpg",
+      "https://example.com/digital-detox.jpg"
+    ],
+    "about": "Практик осознанности. Учу сохранять фокус в условиях многозадачности через короткие практики."
+  },
+  {
+    "id": 31,
+    "avatarUrl": "https://i.pravatar.cc/150?img=31",
+    "name": "Виталий Захаров",
+    "location": "Краснодар",
+    "dateOfBirth": "1990-11-07",
+    "gender": "Мужской",
+    "email": "vitaly.zakharov@example.com",
+    "password": "test1234",
+    "createdAt": "2023-03-05T14:40:00Z",
+    "liked": 23,
+    "skillCanTeach": 33,
+    "subcategoriesWantToLearn": [16, 21, 39],
+    "images": [
+      "https://example.com/home-renovation.jpg",
+      "https://example.com/wall-preparation.jpg",
+      "https://example.com/floor-installation.jpg"
+    ],
+    "about": "Мастер по ремонту. Обучаю косметическому ремонту квартиры своими руками без вызова специалистов."
+  },
+  {
+    "id": 32,
+    "avatarUrl": "https://i.pravatar.cc/150?img=32",
+    "name": "Маргарита Егорова",
+    "location": "Москва",
+    "dateOfBirth": "1986-04-25",
+    "gender": "Женский",
+    "email": "margarita.egorova@example.com",
+    "password": "test1234",
+    "createdAt": "2023-04-01T09:55:00Z",
+    "liked": 49,
+    "skillCanTeach": 34,
+    "subcategoriesWantToLearn": [1, 4, 30],
+    "images": [
+      "https://example.com/career-coaching.jpg",
+      "https://example.com/mentorship.jpg",
+      "https://example.com/professional-goals.jpg"
+    ],
+    "about": "Карьерный коуч. Помогаю ставить цели и находить наставника в условиях нестабильного рынка труда."
+  },
+  {
+    "id": 33,
+    "avatarUrl": "https://i.pravatar.cc/150?img=33",
+    "name": "Станислав Козлов",
+    "location": "Новосибирск",
+    "dateOfBirth": "1992-08-13",
+    "gender": "Мужской",
+    "email": "stanislav.kozlov@example.com",
+    "password": "test1234",
+    "createdAt": "2023-01-28T16:15:00Z",
+    "liked": 20,
+    "skillCanTeach": 35,
+    "subcategoriesWantToLearn": [38, 39, 41],
+    "images": [
+      "https://example.com/digital-detox.jpg",
+      "https://example.com/screen-time.jpg",
+      "https://example.com/offline-activities.jpg"
+    ],
+    "about": "Эксперт по цифровому здоровью. Помогаю вернуть контроль над экранами и создать баланс между работой и личной жизнью."
+  },
+  {
+    "id": 34,
+    "avatarUrl": "https://i.pravatar.cc/150?img=34",
+    "name": "Вера Титова",
+    "location": "Екатеринбург",
+    "dateOfBirth": "1988-06-30",
+    "gender": "Женский",
+    "email": "vera.titova@example.com",
+    "password": "test1234",
+    "createdAt": "2023-02-14T10:50:00Z",
+    "liked": 35,
+    "skillCanTeach": 36,
+    "subcategoriesWantToLearn": [14, 15, 27],
+    "images": [
+      "https://example.com/anime-japanese.jpg",
+      "https://example.com/cultural-context.jpg",
+      "https://example.com/fan-communication.jpg"
+    ],
+    "about": "Филолог-японист. Преподаю разговорные фразы и сленг из аниме для начинающих фанатов."
+  },
+  {
+    "id": 35,
+    "avatarUrl": "https://i.pravatar.cc/150?img=35",
+    "name": "Глеб Орехов",
+    "location": "Санкт-Петербург",
+    "dateOfBirth": "1991-03-21",
+    "gender": "Мужской",
+    "email": "gleb.orekhov@example.com",
+    "password": "test1234",
+    "createdAt": "2023-03-18T13:25:00Z",
+    "liked": 27,
+    "skillCanTeach": 37,
+    "subcategoriesWantToLearn": [22, 28, 29],
+    "images": [
+      "https://example.com/interior-decor.jpg",
+      "https://example.com/diy-lamp.jpg",
+      "https://example.com/wall-art.jpg"
+    ],
+    "about": "Дизайнер интерьеров. Учу создавать уникальный декор для дома из подручных материалов без специальных инструментов."
+  },
+  {
+    "id": 36,
+    "avatarUrl": "https://i.pravatar.cc/150?img=36",
+    "name": "Полина Васильева",
+    "location": "Казань",
+    "dateOfBirth": "1987-12-09",
+    "gender": "Женский",
+    "email": "polina.vasilieva@example.com",
+    "password": "test1234",
+    "createdAt": "2023-04-22T11:40:00Z",
+    "liked": 46,
+    "skillCanTeach": 38,
+    "subcategoriesWantToLearn": [17, 33, 37],
+    "images": [
+      "https://example.com/budget-planning.jpg",
+      "https://example.com/excel-templates.jpg",
+      "https://example.com/financial-goals.jpg"
+    ],
+    "about": "Финансовый аналитик. Создаю шаблоны Excel для ведения семейного бюджета с учётом накоплений и долгосрочных целей."
+  },
+  {
+    "id": 37,
+    "avatarUrl": "https://i.pravatar.cc/150?img=37",
+    "name": "Борис Логинов",
+    "location": "Ростов-на-Дону",
+    "dateOfBirth": "1990-01-15",
+    "gender": "Мужской",
+    "email": "boris.loginov@example.com",
+    "password": "test1234",
+    "createdAt": "2023-01-05T14:30:00Z",
+    "liked": 17,
+    "skillCanTeach": 39,
+    "subcategoriesWantToLearn": [16, 20, 21],
+    "images": [
+      "https://example.com/closet-organization.jpg",
+      "https://example.com/small-space.jpg",
+      "https://example.com/storage-solutions.jpg"
+    ],
+    "about": "Организатор пространства. Помогаю оптимизировать системы хранения одежды в малогабаритных квартирах."
+  },
+  {
+    "id": 38,
+    "avatarUrl": "https://i.pravatar.cc/150?img=38",
+    "name": "Алина Синицына",
+    "location": "Краснодар",
+    "dateOfBirth": "1989-07-24",
+    "gender": "Женский",
+    "email": "alina.sinitsyna@example.com",
+    "password": "test1234",
+    "createdAt": "2023-02-02T15:20:00Z",
+    "liked": 34,
+    "skillCanTeach": 40,
+    "subcategoriesWantToLearn": [9, 14, 15],
+    "images": [
+      "https://example.com/ielts-preparation.jpg",
+      "https://example.com/exam-strategies.jpg",
+      "https://example.com/self-study-plan.jpg"
+    ],
+    "about": "Преподаватель английского. Делаю ставку на подготовку к IELTS за 3 месяца без репетиторов через стратегии набора баллов."
+  },
+  {
+    "id": 39,
+    "avatarUrl": "https://i.pravatar.cc/150?img=39",
+    "name": "Евгений Фомин",
+    "location": "Москва",
+    "dateOfBirth": "1993-10-18",
+    "gender": "Мужской",
+    "email": "evgeny.fomin@example.com",
+    "password": "test1234",
+    "createdAt": "2023-03-10T09:05:00Z",
+    "liked": 26,
+    "skillCanTeach": 41,
+    "subcategoriesWantToLearn": [27, 30, 32],
+    "images": [
+      "https://example.com/educational-games.jpg",
+      "https://example.com/quest-design.jpg",
+      "https://example.com/learning-motivation.jpg"
+    ],
+    "about": "Геймификация в обучении. Превращаю скучные темы в увлекательные квесты для детей и взрослых."
+  },
+  {
+    "id": 40,
+    "avatarUrl": "https://i.pravatar.cc/150?img=40",
+    "name": "Людмила Крылова",
+    "location": "Новосибирск",
+    "dateOfBirth": "1985-02-11",
+    "gender": "Женский",
+    "email": "lyudmila.krylova@example.com",
+    "password": "test1234",
+    "createdAt": "2023-04-07T16:50:00Z",
+    "liked": 51,
+    "skillCanTeach": 42,
+    "subcategoriesWantToLearn": [8, 24, 34],
+    "images": [
+      "https://example.com/online-business.jpg",
+      "https://example.com/website-creation.jpg",
+      "https://example.com/digital-transformation.jpg"
+    ],
+    "about": "Цифровой стратег. Помогаю малому бизнесу выйти в онлайн за 30 дней: от сайта до настройки доставки."
+  },
+  {
+    "id": 41,
+    "avatarUrl": "https://i.pravatar.cc/150?img=41",
+    "name": "Аркадий Мельников",
+    "location": "Екатеринбург",
+    "dateOfBirth": "1992-05-27",
+    "gender": "Мужской",
+    "email": "arkady.melnikov@example.com",
+    "password": "test1234",
+    "createdAt": "2023-01-12T12:35:00Z",
+    "liked": 29,
+    "skillCanTeach": 43,
+    "subcategoriesWantToLearn": [9, 10, 43],
+    "images": [
+      "https://example.com/tourism-spanish.jpg",
+      "https://example.com/cultural-phrases.jpg",
+      "https://example.com/hotel-communication.jpg"
+    ],
+    "about": "Гид с 10-летним стажем. Преподаю испанский для работы в туризме: от обслуживания гостей до организации экскурсий."
+  },
+  {
+    "id": 42,
+    "avatarUrl": "https://i.pravatar.cc/150?img=42",
+    "name": "Валерия Панова",
+    "location": "Санкт-Петербург",
+    "dateOfBirth": "1987-07-03",
+    "gender": "Женский",
+    "email": "valeria.panova@example.com",
+    "password": "test1234",
+    "createdAt": "2023-02-17T11:05:00Z",
+    "liked": 40,
+    "skillCanTeach": 44,
+    "subcategoriesWantToLearn": [5, 24, 49],
+    "images": [
+      "https://example.com/podcast-recording.jpg",
+      "https://example.com/audio-editing.jpg",
+      "https://example.com/sound-quality.jpg"
+    ],
+    "about": "Подкастер с 50к подписчиков. Обучаю обработке звука в Audacity для чистого аудио без профессионального оборудования."
+  },
+  {
+    "id": 43,
+    "avatarUrl": "https://i.pravatar.cc/150?img=43",
+    "name": "Тимур Сафонов",
+    "location": "Казань",
+    "dateOfBirth": "1991-04-14",
+    "gender": "Мужской",
+    "email": "timur.safonov@example.com",
+    "password": "test1234",
+    "createdAt": "2023-03-21T14:10:00Z",
+    "liked": 31,
+    "skillCanTeach": 45,
+    "subcategoriesWantToLearn": [36, 40, 41],
+    "images": [
+      "https://example.com/office-yoga.jpg",
+      "https://example.com/stretching-routine.jpg",
+      "https://example.com/mobility-exercises.jpg"
+    ],
+    "about": "Йога-терапевт. Создаю 15-минутные комплексы для снятия напряжения в шее и спине во время рабочего дня."
+  },
+  {
+    "id": 44,
+    "avatarUrl": "https://i.pravatar.cc/150?img=44",
+    "name": "Екатерина Денисова",
+    "location": "Ростов-на-Дону",
+    "dateOfBirth": "1986-08-29",
+    "gender": "Женский",
+    "email": "ekaterina.denisova@example.com",
+    "password": "test1234",
+    "createdAt": "2023-04-19T10:45:00Z",
+    "liked": 48,
+    "skillCanTeach": 46,
+    "subcategoriesWantToLearn": [7, 2, 24],
+    "images": [
+      "https://example.com/tilda-website.jpg",
+      "https://example.com/personal-branding.jpg",
+      "https://example.com/social-media-integration.jpg"
+    ],
+    "about": "Веб-дизайнер. Помогаю создать сайт-визитку на Tilda за 1 вечер без навыков программирования."
+  },
+  {
+    "id": 45,
+    "avatarUrl": "https://i.pravatar.cc/150?img=45",
+    "name": "Ярослав Королёв",
+    "location": "Краснодар",
+    "dateOfBirth": "1990-11-19",
+    "gender": "Мужской",
+    "email": "yaroslav.korolev@example.com",
+    "password": "test1234",
+    "createdAt": "2023-01-19T15:25:00Z",
+    "liked": 22,
+    "skillCanTeach": 47,
+    "subcategoriesWantToLearn": [18, 19, 21],
+    "images": [
+      "https://example.com/vertical-garden.jpg",
+      "https://example.com/hydroponics.jpg",
+      "https://example.com/balcony-plants.jpg"
+    ],
+    "about": "Ландшафтный дизайнер. Учу создавать вертикальные сады для балконов и маленьких кухонь с использованием гидропоники."
+  },
+  {
+    "id": 46,
+    "avatarUrl": "https://i.pravatar.cc/150?img=46",
+    "name": "Арина Мамонтова",
+    "location": "Москва",
+    "dateOfBirth": "1988-03-07",
+    "gender": "Женский",
+    "email": "arina.mamontova@example.com",
+    "password": "test1234",
+    "createdAt": "2023-02-23T13:55:00Z",
+    "liked": 54,
+    "skillCanTeach": 48,
+    "subcategoriesWantToLearn": [35, 36, 38],
+    "images": [
+      "https://example.com/self-criticism.jpg",
+      "https://example.com/confidence-building.jpg",
+      "https://example.com/professional-growth.jpg"
+    ],
+    "about": "Психолог-коуч. Помогаю снизить внутреннюю критику и развить уверенность в профессиональной деятельности."
+  },
+  {
+    "id": 47,
+    "avatarUrl": "https://i.pravatar.cc/150?img=47",
+    "name": "Марк Виноградов",
+    "location": "Новосибирск",
+    "dateOfBirth": "1993-09-02",
+    "gender": "Мужской",
+    "email": "mark.vinogradov@example.com",
+    "password": "test1234",
+    "createdAt": "2023-03-26T11:30:00Z",
+    "liked": 25,
+    "skillCanTeach": 49,
+    "subcategoriesWantToLearn": [23, 27, 49],
+    "images": [
+      "https://example.com/reels-shorts.jpg",
+      "https://example.com/viral-formats.jpg",
+      "https://example.com/video-editing.jpg"
+    ],
+    "about": "Видеоблогер с 1 млн подписчиков. Учу снимать виральные видео для Reels и Shorts с учётом алгоритмов 2024 года."
+  },
+  {
+    "id": 48,
+    "avatarUrl": "https://i.pravatar.cc/150?img=48",
+    "name": "Софья Ершова",
+    "location": "Екатеринбург",
+    "dateOfBirth": "1985-10-25",
+    "gender": "Женский",
+    "email": "sofya.ershova@example.com",
+    "password": "test1234",
+    "createdAt": "2023-04-11T09:20:00Z",
+    "liked": 37,
+    "skillCanTeach": 50,
+    "subcategoriesWantToLearn": [39, 42, 38],
+    "images": [
+      "https://example.com/family-detox.jpg",
+      "https://example.com/weekend-activities.jpg",
+      "https://example.com/screen-free.jpg"
+    ],
+    "about": "Семейный психолог. Разработала методики цифрового детокса для семей с детьми для возврата живого общения."
+  },
+  {
+    "id": 49,
+    "avatarUrl": "https://i.pravatar.cc/150?img=49",
+    "name": "Лев Соколов",
+    "location": "Санкт-Петербург",
+    "dateOfBirth": "1992-06-10",
+    "gender": "Мужской",
+    "email": "lev.sokolov@example.com",
+    "password": "test1234",
+    "createdAt": "2023-01-24T10:15:00Z",
+    "liked": 33,
+    "skillCanTeach": 3,
+    "subcategoriesWantToLearn": [3, 6, 30],
+    "images": [
+      "https://example.com/ads-campaigns.jpg",
+      "https://example.com/yandex-direct.jpg",
+      "https://example.com/budget-optimization.jpg"
+    ],
+    "about": "Digital-маркетолог. Специализируюсь на контекстной рекламе в Яндекс.Директ с CPA ниже рынка."
+  },
+  {
+    "id": 50,
+    "avatarUrl": "https://i.pravatar.cc/150?img=50",
+    "name": "Дарина Капустина",
+    "location": "Казань",
+    "dateOfBirth": "1989-01-18",
+    "gender": "Женский",
+    "email": "darina.kapustina@example.com",
+    "password": "test1234",
+    "createdAt": "2023-02-07T14:45:00Z",
+    "liked": 42,
+    "skillCanTeach": 2,
+    "subcategoriesWantToLearn": [1, 7, 2],
+    "images": [
+      "https://example.com/remote-team.jpg",
+      "https://example.com/team-engagement.jpg",
+      "https://example.com/virtual-meetings.jpg"
+    ],
+    "about": "HR-директор в IT-компании. Обучаю мотивации распределённых команд без ежедневных митингов."
+  }
+]
