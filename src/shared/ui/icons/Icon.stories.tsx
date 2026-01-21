@@ -73,8 +73,9 @@ type Story = StoryObj<typeof Icon>;
 
 export const SingleIcon: Story = {
   args: {
-    name: 'home',
+    name: 'like',
     style: { color: 'var(--color-text)' },
+    color: 'rgba(255, 0, 0, 1)',
   },
 };
 
