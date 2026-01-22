@@ -2,7 +2,6 @@ export interface Category {
     id: number;
     name: string;
     color?: string;
-    icon?: string;
 }
 
 export interface Subcategory {
@@ -18,30 +17,22 @@ export interface City {
 
 export interface Skill {
     id: number;
-    categoryId: number;
     subcategoryId: number;
-    userId: number;
     name: string;
     description: string;
-    category: string;
-    subcategory: string;
 }
 
 export interface User {
     id: number;
     avatarUrl: string;
     name: string;
-    location: string;
+    location: City;
+    dateOfBirth: string;
     age: string;
     gender: string;
-    skillCanTeach: {
-        id: number;
-        name: string;
-        description: string;
-    };
+    about: string;
+    liked: number;
+    skillCanTeach: Skill;
     images: string[];
-    subcategoriesWantToLearn: {
-        id: number;
-        name: string;
-    }[];
+    subcategoriesWantToLearn: Subcategory[];
 }
