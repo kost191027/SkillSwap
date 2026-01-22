@@ -4,7 +4,6 @@ import { Icon } from '../../shared/ui/icons';
 import { Tag } from '../../shared/ui/tag';
 import { Button } from '../../shared/ui/button';
 import { Text } from '../../shared/ui/text';
-import { use } from 'react';
 
 interface CardSkillProps {
   user: {
@@ -13,6 +12,7 @@ interface CardSkillProps {
     name: string;
     location: string;
     age: string;
+    description?: string;
     skillCanTeach: {
       id: number;
       name: string;
@@ -22,6 +22,7 @@ interface CardSkillProps {
       name: string;
     }>;
   };
+  variant?: 'compact' | 'detailed';
   isLiked?: boolean;
   likesCount?: number;
   onLikeClick?: () => void;
@@ -30,24 +31,34 @@ interface CardSkillProps {
 
 export const CardSkill: React.FC<CardSkillProps> = ({
   user,
+  variant = 'compact',
   isLiked = false,
   likesCount = 0,
   onLikeClick,
   onDetailClick,
 }) => {
+  const isCompact = variant === 'compact';
+
+  const cardClass = isCompact
+    ? `${styles.card} ${styles.cardCompact}`
+    : `${styles.card} ${styles.cardDetailed}`;
+
   return (
-    <div className={styles.card}>
+    <div className={cardClass}>
       <div className={styles.cardHeader}>
         <img src={user.avatarUrl} alt={user.name} className={styles.userAvatar} />
         <div className={styles.userInfo}>
-          <button
-            onClick={onLikeClick}
-            type='button'
-            className={`${styles.likeButton} ${isLiked ? styles.iconActive : ''}`}
-          >
-            <Icon name='like' />
-            {likesCount > 0 && <span className={styles.likeCount}>{likesCount}</span>}
-          </button>
+          {isCompact && onLikeClick && (
+            <button
+              onClick={onLikeClick}
+              type='button'
+              className={`${styles.likeButton} ${isLiked ? styles.iconActive : ''}`}
+            >
+              <Icon name='like' />
+              {likesCount > 0 && <span className={styles.likeCount}>{likesCount}</span>}
+            </button>
+          )}
+
           <Text variant='h2' children={user.name} className={styles.userText} />
           <Text
             variant='caption'
@@ -56,18 +67,24 @@ export const CardSkill: React.FC<CardSkillProps> = ({
           />
         </div>
       </div>
+
+      {!isCompact && user.description && (
+        <Text variant='body' children={user.description} className={styles.userDescription} />
+      )}
+
       <div className={styles.userSkillsInfo}>
         <div className={styles.userSkillsInfoSection}>
           <Text variant='h4' className={styles.userText}>
-            Может научить:
+            {isCompact ? 'Может научить:' : 'Может научить'}
           </Text>
           <div className={styles.userSkills}>
             <Tag type={'home'} children={user.skillCanTeach.name} />
           </div>
         </div>
+
         <div className={styles.userSkillsInfoSection}>
           <Text variant='h4' className={styles.userText}>
-            Хочет научиться:
+            {isCompact ? 'Хочет научиться:' : 'Хочет научиться'}
           </Text>
           <div className={styles.userSkills}>
             {user.subcategoriesWantToLearn.slice(0, 1).map((skill) => (
@@ -81,13 +98,15 @@ export const CardSkill: React.FC<CardSkillProps> = ({
       </div>
 
       <div className={styles.buttonContainer}>
-        <Button
-          onClick={onDetailClick}
-          variant={'primary'}
-          children='Подробнее'
-          size='full'
-          className={styles.detailedButton}
-        />
+        {isCompact && onDetailClick && (
+          <Button
+            onClick={onDetailClick}
+            variant={'primary'}
+            children='Подробнее'
+            size='full'
+            className={styles.detailedButton}
+          />
+        )}
       </div>
     </div>
   );
