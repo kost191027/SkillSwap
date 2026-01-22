@@ -5,6 +5,7 @@ import { Tag } from '../../shared/ui/tag';
 import { Button } from '../../shared/ui/button';
 import { Text } from '../../shared/ui/text';
 import { use } from 'react';
+
 interface CardSkillProps {
   user: {
     id: number;
@@ -42,14 +43,14 @@ export const CardSkill: React.FC<CardSkillProps> = ({
           <button
             onClick={onLikeClick}
             type='button'
-            className={`${styles.likeButton} ${isLiked ? styles.liked : ''}`}
+            className={`${styles.likeButton} ${isLiked ? styles.iconActive : ''}`}
           >
             <Icon name='like' />
             {likesCount > 0 && <span className={styles.likeCount}>{likesCount}</span>}
           </button>
           <Text variant='h2' children={user.name} className={styles.userText} />
           <Text
-            variant='body'
+            variant='caption'
             children={`${user.location}, ${user.age}`}
             className={styles.userText}
           />
@@ -57,7 +58,7 @@ export const CardSkill: React.FC<CardSkillProps> = ({
       </div>
       <div className={styles.userSkillsInfo}>
         <div className={styles.userSkillsInfoSection}>
-          <Text variant='h2' className={styles.userText}>
+          <Text variant='h4' className={styles.userText}>
             Может научить:
           </Text>
           <div className={styles.userSkills}>
@@ -65,11 +66,11 @@ export const CardSkill: React.FC<CardSkillProps> = ({
           </div>
         </div>
         <div className={styles.userSkillsInfoSection}>
-          <Text variant='h2' className={styles.userText}>
+          <Text variant='h4' className={styles.userText}>
             Хочет научиться:
           </Text>
           <div className={styles.userSkills}>
-            {user.subcategoriesWantToLearn.slice(0, 2).map((skill) => (
+            {user.subcategoriesWantToLearn.slice(0, 1).map((skill) => (
               <Tag key={skill.id} type='home' children={skill.name} />
             ))}
             {user.subcategoriesWantToLearn.length > 2 && (
@@ -79,7 +80,15 @@ export const CardSkill: React.FC<CardSkillProps> = ({
         </div>
       </div>
 
-      <Button variant={'primary'} onClick={onDetailClick} children='Подробнее' size='full' />
+      <div className={styles.buttonContainer}>
+        <Button
+          onClick={onDetailClick}
+          variant={'primary'}
+          children='Подробнее'
+          size='full'
+          className={styles.detailedButton}
+        />
+      </div>
     </div>
   );
 };
