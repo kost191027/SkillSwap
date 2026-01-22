@@ -3,7 +3,7 @@ import { CardSkill } from '../CardSkill/CardSkill';
 import styles from './UsersList.module.scss';
 import { Button } from '../../shared/ui/button/';
 
-type Mode = 'all' | 'likes' | 'created' | 'recommended';
+type Mode = 'all' | 'likes' | 'popular' | 'created' | 'recommended';
 
 interface User {
   id: number;
@@ -11,6 +11,7 @@ interface User {
   name: string;
   location: string;
   age: string;
+  greeting: string;
   skillCanTeach: {
     id: number;
     name: string;
@@ -39,9 +40,13 @@ export default function UsersList({
   const config = {
     all: {
       actionLabel: 'Сначала новые',
-      limit: undefined,
+      limit: 3,
     },
     likes: {
+      actionLabel: undefined,
+      limit: 4,
+    },
+    popular: {
       actionLabel: 'Смотреть все',
       limit: 3,
     },
@@ -51,7 +56,7 @@ export default function UsersList({
     },
     recommended: {
       actionLabel: undefined,
-      limit: 21,
+      limit: 3,
     },
   } as const;
 

@@ -17,6 +17,7 @@ const mockUsers = [
     name: 'Александр Иванов',
     location: 'Москва',
     age: '34 года',
+    greeting: 'Привет! Люблю ритм, кофе по утрам и людей, которые не боятся пробовать новое',
     skillCanTeach: {
       id: 1,
       name: 'Scrum в реальных проектах',
@@ -91,6 +92,15 @@ export const Popular: Story = {
   name: 'Популярное',
   args: {
     title: 'Популярное',
+    mode: 'popular',
+    users: mockUsers,
+  },
+};
+
+export const Likes: Story = {
+  name: 'Похожие предложения',
+  args: {
+    title: 'Похожие предложения',
     mode: 'likes',
     users: mockUsers,
   },

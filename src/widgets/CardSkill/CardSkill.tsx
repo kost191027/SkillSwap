@@ -12,6 +12,7 @@ interface CardSkillProps {
     name: string;
     location: string;
     age: string;
+    greeting: string;
     description?: string;
     skillCanTeach: {
       id: number;
@@ -68,8 +69,8 @@ export const CardSkill: React.FC<CardSkillProps> = ({
         </div>
       </div>
 
-      {!isCompact && user.description && (
-        <Text variant='body' children={user.description} className={styles.userDescription} />
+      {!isCompact && user.greeting && (
+        <Text variant='body' children={user.greeting} className={styles.userDescription} />
       )}
 
       <div className={styles.userSkillsInfo}>
