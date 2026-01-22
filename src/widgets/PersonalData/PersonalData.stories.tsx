@@ -1,10 +1,19 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import PersonalData, { type PersonalDataProps } from './PersonalData';
-import fotoImg from './foto.jpg';
 
 const noop = () => {};
+const citiesExample = [
+  { value: 'spb', label: 'Санкт-Петербург' },
+  { value: 'samara', label: 'Самара' },
+  { value: 'sar', label: 'Саратов' },
+  { value: 'msk', label: 'Москва' },
+  { value: 'ekb', label: 'Екатеринбург' },
+  { value: 'novosib', label: 'Новосибирск' },
+  { value: 'kazan', label: 'Казань' },
+  { value: 'nsk', label: 'Нижний Новгород' },
+]
 
-// Экспорт метаданных Storybook
+
 const meta: Meta<typeof PersonalData> = {
   title: 'Widgets/PersonalData',
   component: PersonalData,
@@ -13,7 +22,6 @@ const meta: Meta<typeof PersonalData> = {
 
 export default meta;
 
-// Используем StoryObj
 type Story = StoryObj<PersonalDataProps>;
 
 export const Default: Story = {
@@ -27,9 +35,10 @@ export const Default: Story = {
     genderValue: 'female',
     genderOnChange: noop,
     cityValue: 'msk',
+    cities: citiesExample,
     cityOnChange: noop,
     aboutValue: 'Ну что мне о себе рассказать',
     aboutOnChange: noop,
-    foto: fotoImg,
+    foto: 'https://i.pravatar.cc/150?img=1',
   },
 };

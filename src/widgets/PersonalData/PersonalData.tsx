@@ -18,10 +18,14 @@ export interface PersonalDataProps {
   genderValue: string;
   genderOnChange: (value: string) => void;
   cityValue: string;
+  cities: DropdownOption[];
   cityOnChange: (value: string) => void;
   aboutValue: string;
   aboutOnChange: (value: string) => void;
+  saveDisabled?: boolean;
+  saveOnClick: () => void;
   foto: string;
+  iconOnClick: () => void;
 }
 
 const PersonalData: React.FC<PersonalDataProps> = ({
@@ -34,29 +38,26 @@ const PersonalData: React.FC<PersonalDataProps> = ({
   genderValue,
   genderOnChange,
   cityValue,
+  cities,
   cityOnChange,
   aboutValue,
   aboutOnChange,
+  saveDisabled = true,
+  saveOnClick,
   foto,
+  iconOnClick,
 }) => {
   const gender: DropdownOption[] = [
     { value: 'male', label: 'мужской' },
     { value: 'female', label: 'женский' },
   ];
-  const cities: DropdownOption[] = [
-    { value: 'spb', label: 'Санкт-Петербург' },
-    { value: 'samara', label: 'Самара' },
-    { value: 'sar', label: 'Саратов' },
-    { value: 'msk', label: 'Москва' },
-    { value: 'ekb', label: 'Екатеринбург' },
-    { value: 'novosib', label: 'Новосибирск' },
-    { value: 'kazan', label: 'Казань' },
-    { value: 'nsk', label: 'Нижний Новгород' },
-  ];
   return (
     <div className={styles.personalDataContainer}>
       <section className={styles.info}>
-        <TextInput label='Почта' value={emailValue} onChange={emailOnChange} />
+        <div>
+          <TextInput label='Почта' value={emailValue} onChange={emailOnChange} />
+          <p className={styles.passChange}>Изменить пароль</p>
+        </div>
         <TextInput label='Имя' value={nameValue} onChange={nameOnChange} />
         <div className={styles.date_wg}>
           <Datepicker label='День рождения' value={dateValue} onChange={dateOnChange} />
@@ -81,12 +82,18 @@ const PersonalData: React.FC<PersonalDataProps> = ({
         <div className={styles.foto}>
           <img src={foto} alt='Фотография пользователя' className={styles.fotoView} />
         </div>
-        <div className={styles.icon}>
+        <Button variant='primary' className={styles.icon} onClick={iconOnClick}>
           <Icon name='galleryEdit' />
-        </div>
+        </Button>
       </section>
       <section className={styles.saveButton}>
-        <Button variant='primary' className={styles.button} size='full' children='Сохранить' />
+        <Button
+          variant='primary'
+          size='full'
+          onClick={saveOnClick}
+          children='Сохранить'
+          disabled={saveDisabled}
+        />
       </section>
     </div>
   );

@@ -19,10 +19,21 @@
     gap:16px;
 }
 
+.passChange {
+    color: var(--color-text-link);
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: 0.02em;
+    margin-top: 10px;
+}
+
 .date_wg {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 10px;
+    gap: 24px;
 }
 
 .info .dropdown {
@@ -51,9 +62,9 @@
 }
 
 .icon {
-    position: absolute; // поверх картинки
-    top: 187px;        // смещение от низа
-    right: 0px;         // смещение от правого края
+    position: absolute; 
+    top: 187px;       
+    right: 0px;         
     display: flex;
     align-items: center;
     justify-content: center;
@@ -61,14 +72,11 @@
     height: 56px;
     background-color: var(--color-button-hover);
     border-radius: 50%;
+    padding: 0;
     color: var(--color-text);
-    z-index: 2;            // обязательно, чтобы поверх img
+    z-index: 2;            
 }
 
 .saveButton {
     grid-area: saveButton;
-}
-
-.saveButton .button {
-    background-color: #E4E8DF;
 }
