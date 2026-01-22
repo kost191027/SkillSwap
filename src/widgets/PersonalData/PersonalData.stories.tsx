@@ -11,8 +11,7 @@ const citiesExample = [
   { value: 'novosib', label: 'Новосибирск' },
   { value: 'kazan', label: 'Казань' },
   { value: 'nsk', label: 'Нижний Новгород' },
-]
-
+];
 
 const meta: Meta<typeof PersonalData> = {
   title: 'Widgets/PersonalData',
