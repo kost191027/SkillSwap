@@ -34,14 +34,14 @@
   flex-direction: row;
   justify-content: center;
   align-items: center;
-  width: 180px;
+  width: 200px;
   height: 48px;
   border-radius: 12px;
 }
 
 .hideTextMobile {
-  width: 107px;
-  height: 24px;
+  width: 200px;
+  height: 48px;
   font-family: 'Roboto';
   font-style: normal;
   font-weight: 500;
@@ -50,19 +50,15 @@
   letter-spacing: 0.02em;
   color: #253017;
   white-space: nowrap;
-  
+  justify-content: end;
 }
 
 .cardsGrid {
-display: flex;
-flex-direction: row;
-align-items: flex-start;
-padding: 0px;
-gap: 24px;
-width: 1020px;
-height: 368px;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  padding: 0px;
+  gap: 24px;
+  width: 1020px;
+  height: 368px;
 }
-
-
-
-

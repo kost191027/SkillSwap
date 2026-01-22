@@ -22,7 +22,7 @@ type Story = StoryObj<typeof CardSkill>;
 const mockUser = {
   id: 1,
   avatarUrl: 'https://i.pravatar.cc/150?img=1',
-  name: 'Александр',
+  name: 'Александр Иванов',
   location: 'Белгород',
   age: '34 года',
   description: 'Привет! Люблю ритм, кофе по утрам и людей, которые не боятся пробовать новое',

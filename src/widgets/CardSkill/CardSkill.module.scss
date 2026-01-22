@@ -53,7 +53,7 @@
   width: 100%;
   height: 100px;
   position: relative;
-  
+
   .cardCompact & {
     padding-top: 8px;
   }
@@ -64,7 +64,6 @@
   align-items: center;
   letter-spacing: 0.02em;
   color: #253017;
-  white-space: nowrap;
 }
 
 .userDescription {
@@ -133,7 +132,7 @@
   align-items: center;
   width: 284px;
   height: 48px;
-  
+
   .cardDetailed & {
     display: none;
   }
@@ -149,7 +148,9 @@
   width: 100%;
   height: 100%;
 
-  &:active, &:focus, &:hover {
+  &:active,
+  &:focus,
+  &:hover {
     outline: none;
   }
 }

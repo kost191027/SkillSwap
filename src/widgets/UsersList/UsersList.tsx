@@ -25,13 +25,21 @@ interface Props {
   title: string;
   mode: Mode;
   users: User[];
+  onUserClick?: (userId: number) => void;
+  onLikeClick?: (userId: number) => void;
 }
 
-export default function UsersList({ title, mode, users }: Props): JSX.Element {
+export default function UsersList({
+  title,
+  mode,
+  users,
+  onUserClick,
+  onLikeClick,
+}: Props): JSX.Element {
   const config = {
     all: {
       actionLabel: 'Сначала новые',
-      limit: undefined, // показываем всё
+      limit: undefined,
     },
     likes: {
       actionLabel: 'Смотреть все',
@@ -58,6 +66,18 @@ export default function UsersList({ title, mode, users }: Props): JSX.Element {
 
   const isSortMode = mode === 'all';
   const showActionButton = mode === 'likes' || mode === 'created' || mode === 'all';
+
+  const handleCardClick = (userId: number) => {
+    if (onUserClick) {
+      onUserClick(userId);
+    }
+  };
+
+  const handleLikeClick = (userId: number) => {
+    if (onLikeClick) {
+      onLikeClick(userId);
+    }
+  };
 
   return (
     <section className={styles.section}>
@@ -87,7 +107,14 @@ export default function UsersList({ title, mode, users }: Props): JSX.Element {
 
       <div className={styles.cardsGrid}>
         {visibleUsers.map((user) => (
-          <CardSkill key={user.id} user={user} />
+          <CardSkill
+            key={user.id}
+            user={user}
+            variant='compact'
+            isLiked={false}
+            onDetailClick={() => handleCardClick(user.id)}
+            onLikeClick={() => handleLikeClick(user.id)}
+          />
         ))}
       </div>
     </section>
