@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState } from 'react';
 import { TextInput } from '../textinput/TextInput';
 import { Datepicker } from '../datepicker';
 import { Multiselect } from '../multiselect';
@@ -321,7 +321,7 @@ const CardTwoStepRegistration: React.FC<CardTwoStepRegistrationProps> = ({
         <div className={styles.buttonContainer}>        
           {/* Кнопка "Назад" — всегда отображается, но variant зависит от onBack */}
           <Button
-            variant={onBack ? 'primary' : 'secondary'}
+            variant={'secondary'}
             children="Назад"
             size="content"
             onClick={onBack}          // будет undefined, если onBack не передан
@@ -331,8 +331,8 @@ const CardTwoStepRegistration: React.FC<CardTwoStepRegistrationProps> = ({
 
           {/* Кнопка "Далее" — аналогично */}
           <Button
-            variant={onNext ? 'primary' : 'secondary'}
-            children="Далее"
+            variant={'primary'}
+            children="Продолжить"
             size="content"
             onClick={onNext}
             disabled={!onNext}
