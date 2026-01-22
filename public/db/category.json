@@ -1,252 +1,32 @@
-{
-  "categories": [
-    {
-      "id": 1,
-      "name": "Бизнес и карьера",
-      "color": "business",
-      "icon": "briefcase"
-    },
-    {
-      "id": 2,
-      "name": "Творчество и искусство",
-      "color": "creation",
-      "icon": "palette"
-    },
-    {
-      "id": 3,
-      "name": "Иностранные языки",
-      "color": "langs",
-      "icon": "global"
-    },
-    {
-      "id": 4,
-      "name": "Образование и развитие",
-      "color": "education",
-      "icon": "book"
-    },
-    {
-      "id": 5,
-      "name": "Дом и уют",
-      "color": "home",
-      "icon": "home"
-    },
-    {
-      "id": 6,
-      "name": "Здоровье и лайфстайл",
-      "color": "health",
-      "icon": "lifestyle"
-    }
-  ],
-  "subcategories": [
-    {
-      "id": 1,
-      "name": "Веб-разработка",
-      "categoryId": 1
-    },
-    {
-      "id": 2,
-      "name": "Мобильная разработка",
-      "categoryId": 1
-    },
-    {
-      "id": 3,
-      "name": "Кибербезопасность",
-      "categoryId": 1
-    },
-    {
-      "id": 4,
-      "name": "Анализ данных",
-      "categoryId": 1
-    },
-    {
-      "id": 5,
-      "name": "Искусственный интеллект",
-      "categoryId": 1
-    },
-    {
-      "id": 6,
-      "name": "DevOps",
-      "categoryId": 1
-    },
-    {
-      "id": 7,
-      "name": "UI/UX дизайн",
-      "categoryId": 1
-    },
-    {
-      "id": 8,
-      "name": "Тестирование ПО",
-      "categoryId": 1
-    },
-    {
-      "id": 9,
-      "name": "Европа",
-      "categoryId": 3
-    },
-    {
-      "id": 10,
-      "name": "Азия",
-      "categoryId": 3
-    },
-    {
-      "id": 11,
-      "name": "Северная Америка",
-      "categoryId": 3
-    },
-    {
-      "id": 12,
-      "name": "Южная Америка",
-      "categoryId": 3
-    },
-    {
-      "id": 13,
-      "name": "Африка",
-      "categoryId": 3
-    },
-    {
-      "id": 14,
-      "name": "Океания",
-      "categoryId": 3
-    },
-    {
-      "id": 15,
-      "name": "Культурный этикет",
-      "categoryId": 3
-    },
-    {
-      "id": 16,
-      "name": "Выпечка и десерты",
-      "categoryId": 6
-    },
-    {
-      "id": 17,
-      "name": "Здоровое питание",
-      "categoryId": 6
-    },
-    {
-      "id": 18,
-      "name": "Национальные кухни",
-      "categoryId": 6
-    },
-    {
-      "id": 19,
-      "name": "Виноделие и сомелье",
-      "categoryId": 6
-    },
-    {
-      "id": 20,
-      "name": "Кухонные техники",
-      "categoryId": 6
-    },
-    {
-      "id": 21,
-      "name": "Пищевая фотография",
-      "categoryId": 6
-    },
-    {
-      "id": 22,
-      "name": "Фитнес и тренажеры",
-      "categoryId": 2
-    },
-    {
-      "id": 23,
-      "name": "Единоборства",
-      "categoryId": 2
-    },
-    {
-      "id": 24,
-      "name": "Плавание и водные виды",
-      "categoryId": 2
-    },
-    {
-      "id": 25,
-      "name": "Йога и стретчинг",
-      "categoryId": 2
-    },
-    {
-      "id": 26,
-      "name": "Туризм и походы",
-      "categoryId": 2
-    },
-    {
-      "id": 27,
-      "name": "Танцы и хореография",
-      "categoryId": 2
-    },
-    {
-      "id": 28,
-      "name": "Экстремальные виды спорта",
-      "categoryId": 2
-    },
-    {
-      "id": 29,
-      "name": "Спортивное питание",
-      "categoryId": 2
-    },
-    {
-      "id": 30,
-      "name": "Личные финансы",
-      "categoryId": 4
-    },
-    {
-      "id": 31,
-      "name": "Фондовый рынок",
-      "categoryId": 4
-    },
-    {
-      "id": 32,
-      "name": "Криптовалюты",
-      "categoryId": 4
-    },
-    {
-      "id": 33,
-      "name": "Недвижимость",
-      "categoryId": 4
-    },
-    {
-      "id": 34,
-      "name": "Страхование",
-      "categoryId": 4
-    },
-    {
-      "id": 35,
-      "name": "Пенсионное планирование",
-      "categoryId": 4
-    },
-    {
-      "id": 36,
-      "name": "Эмоциональный интеллект",
-      "categoryId": 5
-    },
-    {
-      "id": 37,
-      "name": "Семейная психология",
-      "categoryId": 5
-    },
-    {
-      "id": 38,
-      "name": "Коммуникативные навыки",
-      "categoryId": 5
-    },
-    {
-      "id": 39,
-      "name": "Самопознание",
-      "categoryId": 5
-    },
-    {
-      "id": 40,
-      "name": "Конфликтология",
-      "categoryId": 5
-    },
-    {
-      "id": 41,
-      "name": "Публичные выступления",
-      "categoryId": 5
-    },
-    {
-      "id": 42,
-      "name": "Нейронаука",
-      "categoryId": 5
-    }
-  ]
-}
+[
+  {
+    "id": 1,
+    "name": "Бизнес и карьера",
+    "color": "#4361ee"
+  },
+  {
+    "id": 2,
+    "name": "Иностранные языки",
+    "color": "#7209b7"
+  },
+  {
+    "id": 3,
+    "name": "Дом и уют",
+    "color": "#f9c74f"
+  },
+  {
+    "id": 4,
+    "name": "Творчество и искусство",
+    "color": "#ff6b6b"
+  },
+  {
+    "id": 5,
+    "name": "Образование и развитие",
+    "color": "#4cc9f0"
+  },
+  {
+    "id": 6,
+    "name": "Здоровье и лайфстайл",
+    "color": "#4ade80"
+  }
+]

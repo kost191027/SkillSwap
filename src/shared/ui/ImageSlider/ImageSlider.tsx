@@ -24,8 +24,8 @@ const ImageSlider: React.FC<ImageSliderProps> = ({ images }) => {
 
   // Получаем до 3 изображений, начиная с currentIndex
   const visibleThumbs = useMemo(() => {
-    const start = currentIndex;
-    return images.slice(start, start + 3);
+    const start = currentIndex + 1;
+    return images.slice(start, start + 2);
   }, [currentIndex, images]);
 
   // Сколько изображений осталось после текущей группы из 3
@@ -57,10 +57,10 @@ const ImageSlider: React.FC<ImageSliderProps> = ({ images }) => {
         </button>
       </div>
 
-      {/* Миниатюры — всегда до 4 элементов */}
+      {/* Миниатюры — всегда до 3 элементов */}
       <div className={styles.thumbnails}>
         {visibleThumbs.map((img: string, offset: number) => {
-          const actualIndex = currentIndex + offset;
+          const actualIndex = currentIndex + 1 + offset;
           return (
             <div
               key={actualIndex}
@@ -72,12 +72,12 @@ const ImageSlider: React.FC<ImageSliderProps> = ({ images }) => {
           );
         })}
 
-        {/* Заполняем пустые места, если visibleThumbs < 3 */}
-        {Array.from({ length: 3 - visibleThumbs.length }).map((_, i) => (
+        {/* Заполняем пустые места, если visibleThumbs < 2 */}
+        {Array.from({ length: 2 - visibleThumbs.length }).map((_, i) => (
           <div key={`empty-${i}`} className={styles.thumbItem} style={{ visibility: 'hidden' }} />
         ))}
 
-        {/* 4-я миниатюра: всегда присутствует, если есть хоть одна скрытая */}
+        {/* 3-я миниатюра: всегда присутствует, если есть хоть одна скрытая */}
         {showMore ? (
           <div className={`${styles.thumbItem} ${styles.more}`} onClick={handleShowMoreClick}>
             <img src={images[currentIndex + 3]} alt={`Thumb ${currentIndex + 4}`} />
