@@ -48,3 +48,35 @@ export const Card: Story = {
     },
   },
 };
+
+
+export const Liked: Story = {
+  args: {
+    user: {
+      id: 1,
+      avatarUrl: 'https://i.pravatar.cc/150?img=1',
+      name: 'Александр',
+      location: 'Белгород',
+      age: '34 года',
+      skillCanTeach: {
+        id: 1,
+        name: 'Создание веб-приложений на Vue.js 3',
+      },
+      subcategoriesWantToLearn: [
+        {
+          id: 1,
+          name: 'Веб-разработка',
+        },
+        {
+          id: 2,
+          name: 'Мобильная разработка',
+        },
+        {
+          id: 3,
+          name: 'Мобильная разработка',
+        },
+      ],
+    },
+    isLiked: true,
+  },
+};

@@ -71,7 +71,7 @@ export default function UsersList({ title, mode, users }: Props): JSX.Element {
           {showActionButton && actionLabel && (
             <div className={styles.actionWrapper}>
               <Button
-                variant='secondary'
+                variant='tertiary'
                 onClick={handleActionClick}
                 hasIcon
                 iconName={isSortMode ? 'sort' : 'chevronRight'}
