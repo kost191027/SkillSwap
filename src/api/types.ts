@@ -2,7 +2,6 @@ export interface Category {
   id: number;
   name: string;
   color?: string;
-  icon?: string;
 }
 
 export interface Subcategory {
@@ -18,34 +17,26 @@ export interface City {
 
 export interface Skill {
   id: number;
-  categoryId: number;
   subcategoryId: number;
-  userId: number;
   name: string;
   description: string;
-  category: string;
-  subcategory: string;
 }
 
 export interface User {
   id: number;
   avatarUrl: string;
   name: string;
-  location: string;
+  location: City;
+  dateOfBirth: string;
   age: string;
   gender: string;
-  // Добавлен дополнотельный тип Приветствие-greeting. 
+  about: string;
+  // Добавлен дополнотельный тип Приветствие-greeting.
   // По макету это отличается от описания - description
   // TODO - обновить users.json либо вернуть как было, но тогда информация будет дублироваться в CardSkill.tsx и SkillDescription
   greeting: string;
-  skillCanTeach: {
-    id: number;
-    name: string;
-    description: string;
-  };
+  liked: number;
+  skillCanTeach: Skill;
   images: string[];
-  subcategoriesWantToLearn: {
-    id: number;
-    name: string;
-  }[];
+  subcategoriesWantToLearn: Subcategory[];
 }

@@ -24,25 +24,25 @@ const SkillPage: React.FC = () => {
       name: 'Игра на барабанах',
       description:
         'Привет! Я играю на барабанах уже больше 10 лет — от репетиций в гараже до выступлений на сцене с живыми группами. Научу основам техники (и как не отбить себе пальцы), играть любимые ритмы и разбирать песни, импровизировать и звучать уверенно даже без партитуры.',
-      category: 'Творчество и искусство',
-      subcategory: 'Музыка и звук',
-      categoryId: 3,
       subcategoryId: 25,
-      userId: 1,
     };
 
     const mockSkillOwner: User = {
       id: 1,
-      avatarUrl: 'https://i.pravatar.cc/150?img=5',
+      avatarUrl: 'https://i.pravatar.cc/150?img=1',
       name: 'Иван',
-      location: 'Санкт-Петербург',
+      location: { id: 1, name: 'Санкт-Петербург' },
+      dateOfBirth: '1990-01-01',
       age: '34 года',
       gender: 'male',
+      about: 'Опытный барабанщик с 10-летним стажем',
       greeting: 'Привет! Люблю ритм, кофе по утрам и людей, которые не боятся пробовать новое',
+      liked: 42,
       skillCanTeach: {
         id: 1,
-        name: 'Английский язык',
-        description: 'Преподаю английский для начинающих и продолжающих',
+        name: 'Игра на барабанах',
+        description: 'Научу основам техники и игре любимых ритмов',
+        subcategoryId: 25,
       },
       images: [
         'https://placehold.co/324x324/4A90E2/FFFFFF?text=1',
@@ -50,87 +50,143 @@ const SkillPage: React.FC = () => {
         'https://placehold.co/324x324/FF6F61/FFFFFF?text=3',
       ],
       subcategoriesWantToLearn: [
-        { id: 30, name: 'Тайм менеджмент' },
-        { id: 36, name: 'Медитация' },
+        {
+          id: 30,
+          name: 'Тайм менеджмент',
+          categoryId: 5,
+        },
+        {
+          id: 36,
+          name: 'Медитация',
+          categoryId: 6,
+        },
       ],
     };
 
     const mockSimilarUsers: User[] = [
       {
         id: 2,
-        avatarUrl: 'https://i.pravatar.cc/150?img=1',
+        avatarUrl: 'https://i.pravatar.cc/150?img=5',
         name: 'Илона',
-        location: 'Екатеринбург',
+        location: { id: 2, name: 'Екатеринбург' },
+        dateOfBirth: '1991-02-15',
         age: '33 года',
         gender: 'female',
+        about: 'Увлекаюсь музыкой и преподаванием',
+        greeting: '',
+        liked: 28,
         skillCanTeach: {
-          id: 1,
+          id: 2,
           name: 'Английский язык',
           description: 'Преподаю английский для начинающих и продолжающих',
+          subcategoryId: 15,
         },
         images: [],
         subcategoriesWantToLearn: [
-          { id: 30, name: 'Тайм менеджмент' },
-          { id: 36, name: 'Медитация' },
+          {
+            id: 30,
+            name: 'Тайм менеджмент',
+            categoryId: 5,
+          },
+          {
+            id: 36,
+            name: 'Медитация',
+            categoryId: 6,
+          },
         ],
-        greeting: '',
       },
       {
         id: 3,
         avatarUrl: 'https://i.pravatar.cc/150?img=2',
         name: 'Михаил',
-        location: 'Новосибирск',
+        location: { id: 3, name: 'Новосибирск' },
+        dateOfBirth: '1995-03-20',
         age: '29 лет',
         gender: 'male',
+        about: 'Разработчик и музыкант',
+        greeting: '',
+        liked: 35,
         skillCanTeach: {
-          id: 1,
-          name: 'Английский язык',
-          description: 'Преподаю английский для начинающих и продолжающих',
+          id: 3,
+          name: 'Гитара',
+          description: 'Обучаю игре на гитаре для начинающих',
+          subcategoryId: 26,
         },
         images: [],
         subcategoriesWantToLearn: [
-          { id: 30, name: 'Тайм менеджмент' },
-          { id: 36, name: 'Медитация' },
+          {
+            id: 30,
+            name: 'Тайм менеджмент',
+            categoryId: 5,
+          },
+          {
+            id: 36,
+            name: 'Медитация',
+            categoryId: 6,
+          },
         ],
-        greeting: '',
       },
       {
         id: 4,
         avatarUrl: 'https://i.pravatar.cc/150?img=3',
         name: 'Мария',
-        location: 'Краснодар',
+        location: { id: 4, name: 'Краснодар' },
+        dateOfBirth: '2003-04-10',
         age: '21 год',
         gender: 'female',
+        about: 'Студентка, увлекаюсь творчеством',
+        greeting: '',
+        liked: 19,
         skillCanTeach: {
-          id: 1,
-          name: 'Английский язык',
-          description: 'Преподаю английский для начинающих и продолжающих',
+          id: 4,
+          name: 'Рисование',
+          description: 'Преподаю основы рисования и живописи',
+          subcategoryId: 12,
         },
         images: [],
         subcategoriesWantToLearn: [
-          { id: 30, name: 'Тайм менеджмент' },
-          { id: 36, name: 'Медитация' },
+          {
+            id: 30,
+            name: 'Тайм менеджмент',
+            categoryId: 5,
+          },
+          {
+            id: 36,
+            name: 'Медитация',
+            categoryId: 6,
+          },
         ],
-        greeting: '',
       },
       {
         id: 5,
         avatarUrl: 'https://i.pravatar.cc/150?img=4',
         name: 'Виктория',
-        location: 'Кемерово',
+        location: { id: 5, name: 'Кемерово' },
+        dateOfBirth: '1994-05-25',
         age: '30 лет',
         gender: 'female',
+        about: 'Люблю обучаться и обучать других',
+        greeting: '',
+        liked: 47,
         skillCanTeach: {
-          id: 1,
-          name: 'Английский язык',
-          description: 'Преподаю английский для начинающих и продолжающих',
+          id: 5,
+          name: 'Фотография',
+          description: 'Обучаю основам фотографии и композиции',
+          subcategoryId: 13,
         },
         images: [],
         subcategoriesWantToLearn: [
-          { id: 30, name: 'Тайм менеджмент' },
-          { id: 36, name: 'Медитация' },
+          {
+            id: 30,
+            name: 'Тайм менеджмент',
+            categoryId: 5,
+          },
+          {
+            id: 36,
+            name: 'Медитация',
+            categoryId: 6,
+          },
         ],
-        greeting: '',
       },
     ];
 
@@ -185,7 +241,13 @@ const SkillPage: React.FC = () => {
         <div className={styles.skillSection}>
           {/* Карточка пользователя в detailed варианте */}
           <div className={styles.userCardContainer}>
-            <CardSkill user={skillOwner} variant='detailed' />
+            <CardSkill
+              user={{
+                ...skillOwner,
+                location: skillOwner.location.name, // Преобразуем City в string
+              }}
+              variant='detailed'
+            />
           </div>
 
           {/* Компонент с описанием навыка */}
@@ -193,8 +255,12 @@ const SkillPage: React.FC = () => {
             <SkillDescription
               skill={{
                 ...skill,
-                images: skillOwner.images || [],
+                // Добавляем недостающие поля для SkillType
+                category: 'Творчество и искусство',
+                subcategory: 'Музыка и звук',
                 userId: skillOwner.id,
+                // Если SkillType ожидает images, добавляем их
+                images: skillOwner.images,
               }}
               isLiked={false}
               onLike={handleLikeClick}
@@ -212,7 +278,10 @@ const SkillPage: React.FC = () => {
           <UsersList
             title='Похожие предложения'
             mode='likes'
-            users={similarUsers}
+            users={similarUsers.map((user) => ({
+              ...user,
+              location: typeof user.location === 'string' ? user.location : user.location.name, // Преобразуем City в string
+            }))}
             onUserClick={handleUserClick}
           />
         </div>

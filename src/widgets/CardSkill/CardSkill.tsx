@@ -4,13 +4,14 @@ import { Icon } from '../../shared/ui/icons';
 import { Tag } from '../../shared/ui/tag';
 import { Button } from '../../shared/ui/button';
 import { Text } from '../../shared/ui/text';
+import type { City } from '../../api/types';
 
 interface CardSkillProps {
   user: {
     id: number;
     avatarUrl: string;
     name: string;
-    location: string;
+    location: City | string;
     age: string;
     greeting: string;
     description?: string;

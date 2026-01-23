@@ -40,23 +40,28 @@ export default function UsersList({
   const config = {
     all: {
       actionLabel: 'Сначала новые',
-      limit: 3,
+      limit: 3, // 3 карточки
+      showButton: true, // с кнопкой
     },
     likes: {
       actionLabel: undefined,
-      limit: 4,
+      limit: 4, // 4 карточки
+      showButton: false, // с кнопкой
     },
     popular: {
       actionLabel: 'Смотреть все',
-      limit: 3,
+      limit: 3, // 3 карточки
+      showButton: true, // с кнопкой
     },
     created: {
       actionLabel: 'Смотреть все',
-      limit: 3,
+      limit: 3, // 3 карточки
+      showButton: true, // с кнопкой
     },
     recommended: {
       actionLabel: undefined,
-      limit: 3,
+      limit: 3, // 3 карточки
+      showButton: false, // БЕЗ кнопки
     },
   } as const;
 
