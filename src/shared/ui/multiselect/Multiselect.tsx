@@ -92,7 +92,7 @@ const Multiselect: React.FC<MultiselectProps> = ({
     <div className={`${styles.container} ${className}`} ref={containerRef}>
       {label && <div className={styles.label}>{label}</div>}
       <div
-        className={`${styles.control} ${hasValue ? styles.hasValue : ''} ${disabled ? styles.disabled : ''}`}
+        className={`${styles.control} ${hasValue ? styles.hasValue : ''} ${disabled ? styles.disabled : ''} ${isOpen ? styles.isOpen : ''}`}
         onClick={toggleOpen}
       >
         <span>{displayText}</span>
@@ -100,7 +100,7 @@ const Multiselect: React.FC<MultiselectProps> = ({
       </div>
 
       {isOpen && (
-        <div className={styles.menu}>
+        <div className={`${styles.menu} ${styles.isOpen}`}>
           <div className={styles.menu__container}>
             {items.map((item) => (
               <div key={item.id} className={styles.item}>
