@@ -4,7 +4,6 @@ import { Icon } from '../../shared/ui/icons';
 import { Tag } from '../../shared/ui/tag';
 import { Button } from '../../shared/ui/button';
 import { Text } from '../../shared/ui/text';
-import { use } from 'react';
 
 interface CardSkillProps {
   user: {
@@ -38,7 +37,13 @@ export const CardSkill: React.FC<CardSkillProps> = ({
   return (
     <div className={styles.card}>
       <div className={styles.cardHeader}>
-        <img src={user.avatarUrl} alt={user.name} className={styles.userAvatar} />
+        <img
+          src={user.avatarUrl}
+          alt={user.name}
+          className={styles.userAvatar}
+          loading='lazy'
+          decoding='async'
+        />
         <div className={styles.userInfo}>
           <button
             onClick={onLikeClick}

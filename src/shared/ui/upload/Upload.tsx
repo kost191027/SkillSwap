@@ -87,6 +87,8 @@ const Upload: React.FC<UploadProps> = ({
               alt='Preview'
               className={styles.imagePreview}
               onLoad={() => URL.revokeObjectURL(URL.createObjectURL(file))}
+              loading='lazy'
+              decoding='async'
             />
             <button
               type='button'
@@ -117,9 +119,7 @@ const Upload: React.FC<UploadProps> = ({
 
     return (
       <div className={styles.placeholder}>
-        <div className={styles.text}>
-          Перетащите или выберите изображения навыка          
-        </div>
+        <div className={styles.text}>Перетащите или выберите изображения навыка</div>
         <div className={styles.link}>
           <Icon name='galleryAdd' />
           Выбрать изображения

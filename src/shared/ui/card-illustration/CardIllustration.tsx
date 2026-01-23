@@ -85,6 +85,7 @@ export const CardIllustration: React.FC<CardIllustrationProps> = ({
           height={image.height}
           className={styles.image}
           loading='lazy' // Отложенная загрузка изображения
+          decoding='async'
         />
       </div>
 
