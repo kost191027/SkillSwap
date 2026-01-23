@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React from 'react';
+import { NavLink, Outlet } from 'react-router-dom';
 import { Icon, type IconName } from '../../shared/ui/icons';
 import styles from './Profile.module.scss';
 import clsx from 'clsx';
@@ -7,19 +8,24 @@ interface MenuItem {
     id: string;
     label: string;
     icon: IconName;
+    path: string;
 }
 
 const menuItems: MenuItem[] = [
-    { id: 'requests', label: 'Заявки', icon: 'request' },
-    { id: 'exchanges', label: 'Мои обмены', icon: 'messageText' },
-    { id: 'favorites', label: 'Избранное', icon: 'like' },
-    { id: 'skills', label: 'Мои навыки', icon: 'idea' },
-    { id: 'personal', label: 'Личные данные', icon: 'user' },
+    { id: 'requests', label: 'Заявки', icon: 'request', path: 'requests' },
+    { id: 'exchanges', label: 'Мои обмены', icon: 'messageText', path: 'exchanges' },
+    { id: 'favorites', label: 'Избранное', icon: 'like', path: 'favorites' },
+    { id: 'skills', label: 'Мои навыки', icon: 'idea', path: 'skills' },
+    { id: 'personal', label: 'Личные данные', icon: 'user', path: 'personal' },
 ];
 
-const Profile: React.FC = () => {
-    const [activeTab, setActiveTab] = useState('personal');
+import type { User } from '../../api/types';
 
+interface ProfileProps {
+    userData: User | null;
+}
+
+const Profile: React.FC<ProfileProps> = ({ userData }) => {
     return (
         <div className={styles.profileLayout}>
             <aside className={styles.sidebar}>
@@ -27,26 +33,24 @@ const Profile: React.FC = () => {
                     <ul className={styles.navList}>
                         {menuItems.map((item) => (
                             <li key={item.id} className={styles.navItem}>
-                                <button
-                                    type="button"
-                                    className={clsx(styles.navButton, {
-                                        [styles.active]: activeTab === item.id,
-                                    })}
-                                    onClick={() => setActiveTab(item.id)}
+                                <NavLink
+                                    to={item.path}
+                                    className={({ isActive }) =>
+                                        clsx(styles.navButton, {
+                                            [styles.active]: isActive,
+                                        })
+                                    }
                                 >
                                     <Icon name={item.icon} className={styles.icon} />
                                     <span className={styles.label}>{item.label}</span>
-                                </button>
+                                </NavLink>
                             </li>
                         ))}
                     </ul>
                 </nav>
             </aside>
             <main className={styles.content}>
-                <div className={styles.placeholder}>
-                    <h2>{menuItems.find((item) => item.id === activeTab)?.label}</h2>
-                    <p>Контент для данного раздела в данный момент находится в разработке.</p>
-                </div>
+                <Outlet context={userData} />
             </main>
         </div>
     );
