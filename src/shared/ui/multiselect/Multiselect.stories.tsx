@@ -39,7 +39,7 @@ export const Subcategories: Story = {
     return (
       <Multiselect
         label='Подкатегории'
-        skillsUrl='/db/skills.json'
+        subcategoriesUrl='/db/subcategories.json'
         categoryId={1}
         placeholder='Выберите подкатегории'
         selectedIds={selected}
