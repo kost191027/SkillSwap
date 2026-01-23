@@ -94,14 +94,14 @@ export const CardThreeStepRegistration: React.FC<CardThreeStepRegistrationProps>
 
     // Конвертируем файл в base64 и обновляем данные формы
     fileToBase64(file)
-      .then(base64 => {
+      .then((base64) => {
         onChange({
           ...data,
           image: imageUrl, // сохраняем URL для превью
           imagesBase64: base64, // сохраняем base64 для бэкенда/Redux
         });
       })
-      .catch(err => {
+      .catch((err) => {
         console.error('Ошибка при конвертации файла в base64:', err);
         // Если конвертация не удалась — сохраняем только URL для превью
         onChange({
@@ -117,20 +117,20 @@ export const CardThreeStepRegistration: React.FC<CardThreeStepRegistrationProps>
       {/* Поле для ввода названия навыка */}
       <div className={styles.inputGroup}>
         <TextInput
-          placeholder="Введите название вашего навыка"
+          placeholder='Введите название вашего навыка'
           value={data.skillName || ''}
-          onChange={val => onChange({ skillName: val })}
-          type="text"
-          label="Название навыка"
+          onChange={(val) => onChange({ skillName: val })}
+          type='text'
+          label='Название навыка'
         />
       </div>
 
       {/* Выборка категории навыка */}
       <div className={styles.inputGroup}>
         <Multiselect
-          label="Категория навыка"
-          placeholder="Выберите категорию навыка"
-          categoriesUrl="/db/categories.json"
+          label='Категория навыка'
+          placeholder='Выберите категорию навыка'
+          categoriesUrl='/db/category.json'
           selectedIds={selectedCategories}
           onSelectionChange={handleCategoryChange}
         />
@@ -139,9 +139,9 @@ export const CardThreeStepRegistration: React.FC<CardThreeStepRegistrationProps>
       {/* Выборка подкатегории навыка (доступна только при выбранной одной категории) */}
       <div className={styles.inputGroup}>
         <Multiselect
-          label="Подкатегория навыка"
-          placeholder="Выберите подкатегорию навыка"
-          skillsUrl="/db/skills.json"
+          label='Подкатегория навыка'
+          placeholder='Выберите подкатегорию навыка'
+          subcategoriesUrl='/db/subcategories.json'
           selectedIds={selectedSubcategories}
           onSelectionChange={handleSubcategoryChange}
           disabled={selectedCategories.length !== 1} // блокируем, если не выбрана ровно одна категория
@@ -149,15 +149,13 @@ export const CardThreeStepRegistration: React.FC<CardThreeStepRegistrationProps>
       </div>
 
       {/* Отображение ошибки валидации, если есть */}
-      {errors?.canTeach && (
-        <span className={styles.errorMessage}>{errors.canTeach}</span>
-      )}
+      {errors?.canTeach && <span className={styles.errorMessage}>{errors.canTeach}</span>}
 
       {/* Поле для описания навыка */}
       <div className={styles.inputGroup}>
         <TextArea
-          label="Описание"
-          placeholder="Коротко опишите, чему можете научить"
+          label='Описание'
+          placeholder='Коротко опишите, чему можете научить'
           value={data.description || ''}
           onChange={(val: string) => onChange({ description: val })}
         />
@@ -165,10 +163,7 @@ export const CardThreeStepRegistration: React.FC<CardThreeStepRegistrationProps>
 
       {/* Загрузка изображения навыка */}
       <div className={styles.inputGroup}>
-        <Upload
-          mode="image"
-          onChange={handleUploadChange}
-        />
+        <Upload mode='image' onChange={handleUploadChange} />
       </div>
 
       {/* Контейнер с кнопками навигации (Назад/Далее) */}
@@ -176,9 +171,9 @@ export const CardThreeStepRegistration: React.FC<CardThreeStepRegistrationProps>
         <div className={styles.buttonContainer}>
           {/* Кнопка "Назад" */}
           <Button
-            variant={'secondary'} 
-            children="Назад"
-            size="content"
+            variant={'secondary'}
+            children='Назад'
+            size='content'
             onClick={onBack} // клик вызывает onBack
             disabled={!onBack} // отключается, если onBack не передан
             className={styles.backButton}
@@ -187,8 +182,8 @@ export const CardThreeStepRegistration: React.FC<CardThreeStepRegistrationProps>
           {/* Кнопка "Далее" */}
           <Button
             variant={'primary'}
-            children="Продолжить"
-            size="content"
+            children='Продолжить'
+            size='content'
             onClick={onNext}
             disabled={!onNext}
             className={styles.nextButton}
