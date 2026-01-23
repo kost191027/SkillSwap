@@ -75,7 +75,7 @@ export default function UsersList({
   };
 
   const isSortMode = mode === 'all';
-  const showActionButton = mode === 'likes' || mode === 'created' || mode === 'all';
+  const showActionButton = mode === 'likes' || mode === 'created' || mode === 'all' || mode === 'popular';
 
   const handleCardClick = (userId: number) => {
     if (onUserClick) {
