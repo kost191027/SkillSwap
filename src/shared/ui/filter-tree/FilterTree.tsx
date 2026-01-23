@@ -8,7 +8,7 @@ import type { FilterTreeNode } from './types';
 export interface FilterTreeProps {
   // Иерархический режим
   categoryUrl?: string;
-  skillsUrl?: string;
+  subcategoriesUrl?: string;
   // Плоский режим
   url?: string;
 
@@ -23,7 +23,7 @@ export interface FilterTreeProps {
 
 const FilterTree: React.FC<FilterTreeProps> = ({
   categoryUrl,
-  skillsUrl,
+  subcategoriesUrl,
   url,
   maxVisible = 5,
   onSelectionChange,
@@ -39,7 +39,7 @@ const FilterTree: React.FC<FilterTreeProps> = ({
   const [indeterminateMap, setIndeterminateMap] = useState<Record<string, boolean>>({});
 
   const isFlatMode = !!url;
-  const isTreeMode = !!categoryUrl && !!skillsUrl;
+  const isTreeMode = !!categoryUrl && !!subcategoriesUrl;
 
   // Загрузка данных
   useEffect(() => {
@@ -47,10 +47,10 @@ const FilterTree: React.FC<FilterTreeProps> = ({
       fetch(url!)
         .then((res) => res.json())
         .then((data) => {
-          const list = data.cities || data.skills || data.categories || [];
+          const list = data.cities || data.subcategories || data.categories || [];
           if (!Array.isArray(list)) {
             console.error(
-              'Invalid flat data format: expected array under "cities", "skills", or "categories"'
+              'Invalid flat data format: expected array under "cities", "subcategories", or "categories"'
             );
             return;
           }
@@ -60,18 +60,18 @@ const FilterTree: React.FC<FilterTreeProps> = ({
     } else if (isTreeMode) {
       Promise.all([
         fetch(categoryUrl!).then((res) => res.json()),
-        fetch(skillsUrl!).then((res) => res.json()),
+        fetch(subcategoriesUrl!).then((res) => res.json()),
       ])
-        .then(([categoryData, skillsData]) => {
-          if (!categoryData?.categories || !skillsData?.skills) {
-            throw new Error('Invalid response format: missing categories or skills');
+        .then(([categoryData, subcategoriesData]) => {
+          if (!categoryData || !subcategoriesData) {
+            throw new Error('Invalid response format: missing categories or subcategories');
           }
-          const tree = buildFilterTree(categoryData.categories, skillsData.skills);
+          const tree = buildFilterTree(categoryData, subcategoriesData);
           setTreeData(tree);
         })
         .catch((err) => console.error('Failed to load filter data:', err));
     }
-  }, [url, categoryUrl, skillsUrl, isFlatMode, isTreeMode]);
+  }, [url, categoryUrl, subcategoriesUrl, isFlatMode, isTreeMode]);
 
   useEffect(() => {
     if (resetKey === undefined) return;

@@ -22,7 +22,7 @@ type Story = StoryObj<typeof FilterTree>;
 export const TreeView: Story = {
   args: {
     categoryUrl: '/db/category.json',
-    skillsUrl: '/db/skills.json',
+    subcategoriesUrl: '/db/subcategories.json',
     maxVisible: 3,
     showAllText: 'Все категории',
     collapseText: 'Скрыть',
