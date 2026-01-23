@@ -10,9 +10,15 @@ const get = async <T>(endpoint: string): Promise<T> => {
     return response.json();
 };
 
-export const getCategories = async (): Promise<{ categories: Category[]; subcategories: Subcategory[] }> => {
-    return get<{ categories: Category[]; subcategories: Subcategory[] }>('/category.json');
+export const getCategories = async (): Promise< Category[]> => {
+    const data = await get<{ categories: Subcategory[] }>('/category.json');
+    return data.categories;
 };
+
+export const getSubcategories = async (): Promise<Subcategory[]> => {
+    const data = await get<{ subcategories: Subcategory[] }>('/subcategories.json');
+    return data.subcategories;
+}
 
 export const getCities = async (): Promise<City[]> => {
     const data = await get<{ cities: City[] }>('/city.json');
