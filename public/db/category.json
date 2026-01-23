@@ -2,31 +2,37 @@
   {
     "id": 1,
     "name": "Бизнес и карьера",
-    "color": "#4361ee"
+    "color": "#EEE7F7",
+    "icon": "briefcase"
   },
   {
     "id": 2,
     "name": "Иностранные языки",
-    "color": "#7209b7"
+    "color": "#EBE5C5",
+    "icon": "global"
   },
   {
     "id": 3,
     "name": "Дом и уют",
-    "color": "#f9c74f"
+    "color": "#F7EBE5",
+    "icon": "home"
   },
   {
     "id": 4,
     "name": "Творчество и искусство",
-    "color": "#ff6b6b"
+    "color": "#F7E7F2",
+    "icon": "palette"
   },
   {
     "id": 5,
     "name": "Образование и развитие",
-    "color": "#4cc9f0"
+    "color": "#E7F2F6",
+    "icon": "book"
   },
   {
     "id": 6,
     "name": "Здоровье и лайфстайл",
-    "color": "#4ade80"
+    "color": "#E9F7E7",
+    "icon": "lifestyle"
   }
 ]
