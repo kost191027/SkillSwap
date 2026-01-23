@@ -60,7 +60,7 @@ export const CardSkill: React.FC<CardSkillProps> = ({
             </button>
           )}
 
-          <Text variant='h2' children={user.name} className={styles.userText} />
+          <Text variant='h3' children={user.name} className={styles.userText} />
           <Text
             variant='caption'
             children={`${user.location}, ${user.age}`}
