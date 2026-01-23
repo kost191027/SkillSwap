@@ -4,10 +4,10 @@ import { MemoryRouter, Routes, Route, useOutletContext } from 'react-router-dom'
 import Profile from './Profile';
 import { PersonalData } from '../PersonalData';
 import type { User } from '../../api/types';
-import { UserRequests } from '../../pages/profile/ui/Requests/UserRequests';
-import { UserExchanges } from '../../pages/profile/ui/Exchanges/UserExchanges';
-import { UserFavorites } from '../../pages/profile/ui/Favorites/UserFavorites';
-import { UserSkills } from '../../pages/profile/ui/Skills/UserSkills';
+import { UserRequests } from '../UserRequests';
+import { UserExchanges } from '../UserExchanges';
+import { UserFavorites } from '../UserFavorites';
+import { UserSkills } from '../UserSkills';
 
 // Данные для демонстрации в Storybook
 const mockUserData: User = {

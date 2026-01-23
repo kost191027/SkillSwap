@@ -1,9 +1,7 @@
-import React from 'react';
-
-export const UserSkills = () => {
+export const UserExchanges = () => {
     return (
         <div>
-            <h2>Мои навыки</h2>
+            <h2>Мои обмены</h2>
             <p>Контент для данного раздела в данный момент находится в разработке.</p>
         </div>
     );

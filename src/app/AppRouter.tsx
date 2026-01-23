@@ -10,10 +10,10 @@ import PageNotFound from '../pages/PageNotFound';
 import SkillPage from '../pages/SkillPage';
 import ErrorPage from '../pages/ErrorPage';
 import { PersonalData } from '../widgets/PersonalData';
-import { UserRequests } from '../pages/profile/ui/Requests/UserRequests';
-import { UserExchanges } from '../pages/profile/ui/Exchanges/UserExchanges';
-import { UserFavorites } from '../pages/profile/ui/Favorites/UserFavorites';
-import { UserSkills } from '../pages/profile/ui/Skills/UserSkills';
+import { UserRequests } from '../widgets/UserRequests';
+import { UserExchanges } from '../widgets/UserExchanges';
+import { UserFavorites } from '../widgets/UserFavorites';
+import { UserSkills } from '../widgets/UserSkills';
 
 import { getCities } from '../api';
 
