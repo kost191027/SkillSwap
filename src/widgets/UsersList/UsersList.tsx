@@ -3,7 +3,7 @@ import { CardSkill } from '../CardSkill/CardSkill';
 import styles from './UsersList.module.scss';
 import { Button } from '../../shared/ui/button/';
 
-type Mode = 'all' | 'likes' | 'created' | 'recommended';
+type Mode = 'all' | 'likes' | 'popular' | 'created' | 'recommended';
 
 interface User {
   id: number;
@@ -11,6 +11,7 @@ interface User {
   name: string;
   location: string;
   age: string;
+  greeting: string;
   skillCanTeach: {
     id: number;
     name: string;
@@ -25,25 +26,42 @@ interface Props {
   title: string;
   mode: Mode;
   users: User[];
+  onUserClick?: (userId: number) => void;
+  onLikeClick?: (userId: number) => void;
 }
 
-export default function UsersList({ title, mode, users }: Props): JSX.Element {
+export default function UsersList({
+  title,
+  mode,
+  users,
+  onUserClick,
+  onLikeClick,
+}: Props): JSX.Element {
   const config = {
     all: {
       actionLabel: 'Сначала новые',
-      limit: undefined, // показываем всё
+      limit: 3, // 3 карточки
+      showButton: true, // с кнопкой
     },
     likes: {
+      actionLabel: undefined,
+      limit: 4, // 4 карточки
+      showButton: false, // с кнопкой
+    },
+    popular: {
       actionLabel: 'Смотреть все',
-      limit: 3,
+      limit: 3, // 3 карточки
+      showButton: true, // с кнопкой
     },
     created: {
       actionLabel: 'Смотреть все',
-      limit: 3,
+      limit: 3, // 3 карточки
+      showButton: true, // с кнопкой
     },
     recommended: {
       actionLabel: undefined,
-      limit: 21,
+      limit: 3, // 3 карточки
+      showButton: false, // БЕЗ кнопки
     },
   } as const;
 
@@ -57,7 +75,19 @@ export default function UsersList({ title, mode, users }: Props): JSX.Element {
   };
 
   const isSortMode = mode === 'all';
-  const showActionButton = mode === 'likes' || mode === 'created' || mode === 'all';
+  const showActionButton = mode === 'likes' || mode === 'created' || mode === 'all' || mode === 'popular';
+
+  const handleCardClick = (userId: number) => {
+    if (onUserClick) {
+      onUserClick(userId);
+    }
+  };
+
+  const handleLikeClick = (userId: number) => {
+    if (onLikeClick) {
+      onLikeClick(userId);
+    }
+  };
 
   return (
     <section className={styles.section}>
@@ -87,7 +117,14 @@ export default function UsersList({ title, mode, users }: Props): JSX.Element {
 
       <div className={styles.cardsGrid}>
         {visibleUsers.map((user) => (
-          <CardSkill key={user.id} user={user} />
+          <CardSkill
+            key={user.id}
+            user={user}
+            variant='compact'
+            isLiked={false}
+            onDetailClick={() => handleCardClick(user.id)}
+            onLikeClick={() => handleLikeClick(user.id)}
+          />
         ))}
       </div>
     </section>

@@ -8,7 +8,7 @@ const meta: Meta<typeof CardSkill> = {
   decorators: [
     (Story) => (
       <MemoryRouter>
-        <div style={{ padding: '20px' }}>
+        <div style={{ padding: '40px' }}>
           <Story />
         </div>
       </MemoryRouter>
@@ -19,64 +19,59 @@ const meta: Meta<typeof CardSkill> = {
 export default meta;
 type Story = StoryObj<typeof CardSkill>;
 
-export const Card: Story = {
-  args: {
-    user: {
+const mockUser = {
+  id: 1,
+  avatarUrl: 'https://i.pravatar.cc/150?img=1',
+  name: 'Александр Иванов',
+  location: 'Белгород',
+  age: '34 года',
+  greeting: 'Привет! Люблю ритм, кофе по утрам и людей, которые не боятся пробовать новое',
+  skillCanTeach: {
+    id: 1,
+    name: 'Создание веб-приложений на Vue.js 3',
+  },
+  subcategoriesWantToLearn: [
+    {
       id: 1,
-      avatarUrl: 'https://i.pravatar.cc/150?img=1',
-      name: 'Александр',
-      location: 'Белгород',
-      age: '34 года',
-      skillCanTeach: {
-        id: 1,
-        name: 'Создание веб-приложений на Vue.js 3',
-      },
-      subcategoriesWantToLearn: [
-        {
-          id: 1,
-          name: 'Веб-разработка',
-        },
-        {
-          id: 2,
-          name: 'Мобильная разработка',
-        },
-        {
-          id: 3,
-          name: 'Мобильная разработка',
-        },
-      ],
+      name: 'Веб-разработка',
     },
+    {
+      id: 2,
+      name: 'Мобильная разработка',
+    },
+    {
+      id: 3,
+      name: 'Дизайн',
+    },
+  ],
+};
+
+export const CompactCard: Story = {
+  name: 'Compact (с лайком и кнопкой)',
+  args: {
+    user: mockUser,
+    variant: 'compact',
+    isLiked: false,
+    onLikeClick: () => console.log('Лайк кликнут'),
+    onDetailClick: () => console.log('Подробнее кликнуто'),
   },
 };
 
-
-export const Liked: Story = {
+export const CompactCardisLiked: Story = {
+  name: 'Compact (с лайком и кнопкой)',
   args: {
-    user: {
-      id: 1,
-      avatarUrl: 'https://i.pravatar.cc/150?img=1',
-      name: 'Александр',
-      location: 'Белгород',
-      age: '34 года',
-      skillCanTeach: {
-        id: 1,
-        name: 'Создание веб-приложений на Vue.js 3',
-      },
-      subcategoriesWantToLearn: [
-        {
-          id: 1,
-          name: 'Веб-разработка',
-        },
-        {
-          id: 2,
-          name: 'Мобильная разработка',
-        },
-        {
-          id: 3,
-          name: 'Мобильная разработка',
-        },
-      ],
-    },
+    user: mockUser,
+    variant: 'compact',
     isLiked: true,
+    onLikeClick: () => console.log('Лайк кликнут'),
+    onDetailClick: () => console.log('Подробнее кликнуто'),
+  },
+};
+
+export const DetailedCard: Story = {
+  name: 'Detailed (без лайка и кнопки)',
+  args: {
+    user: mockUser,
+    variant: 'detailed',
   },
 };
