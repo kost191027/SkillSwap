@@ -211,7 +211,13 @@ const CardTwoStepRegistration: React.FC<CardTwoStepRegistrationProps> = ({
     <div className={styles.registrationForm}>
       {/* Блок с аватаром пользователя */}
       <div className={styles.avatarWrapper}>
-        <img src={avatarSrc} alt={data.name || 'Пользователь'} className={styles.avatarImage} />
+        <img
+          src={avatarSrc}
+          alt={data.name || 'Пользователь'}
+          className={styles.avatarImage}
+          loading='lazy'
+          decoding='async'
+        />
       </div>
 
       {/* Поле ввода имени пользователя */}
