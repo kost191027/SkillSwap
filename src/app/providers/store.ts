@@ -4,10 +4,11 @@ import {
   useDispatch as dispatchHook,
   useSelector as selectorHook,
 } from 'react-redux';
+import { categoryReducer } from '../../entities/category/model';
 
 const store = configureStore({
   reducer: {
-    // user: userReducer,
+    category: categoryReducer,
   },
 });
 

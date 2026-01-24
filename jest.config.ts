@@ -7,7 +7,7 @@ const config: Config.InitialOptions = {
     '^.+\\.tsx?$': [
       'ts-jest',
       {
-        /* опции */
+        tsconfig: 'tsconfig.test.json',
       },
     ],
   },
