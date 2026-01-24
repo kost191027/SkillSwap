@@ -132,6 +132,13 @@ export const MultipleDropdownsFromJSON: Story = {
             onChange={setValue3}
             placeholder='Выберите умение'
           />
+          <Dropdown
+            label='Умения без фильтра'
+            optionsFromJSON='skill'
+            value={value3}
+            onChange={setValue3}
+            placeholder='Выберите умение'
+          />
         </div>
       </>
     );

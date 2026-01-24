@@ -41,7 +41,9 @@ const Dropdown: React.FC<DropdownProps> = ({
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   const internalOptions = useMemo<DropdownOption[]>(() => {
-    if (!optionsFromJSON) return options;
+    if (!optionsFromJSON) {
+      return options;
+    }
 
     let sourceData: any[] = [];
     let filtered: any[] = [];
@@ -54,18 +56,21 @@ const Dropdown: React.FC<DropdownProps> = ({
 
       case 'subcategory':
         sourceData = subcategoryData;
-        filtered =
-          optionsFromJSONFilterId !== undefined
-            ? sourceData.filter((item) => item.categoryId === optionsFromJSONFilterId)
-            : sourceData;
+        if (optionsFromJSONFilterId !== undefined) {
+          filtered = sourceData.filter((item) => item.categoryId === optionsFromJSONFilterId);
+        } else {
+          filtered = [];
+        }
         break;
 
       case 'skill':
         sourceData = skillData;
-        filtered =
-          optionsFromJSONFilterId !== undefined
-            ? sourceData.filter((item) => item.subcategoryId === optionsFromJSONFilterId)
-            : sourceData;
+        // Если фильтр не задан — НЕ показываем ничего
+        if (optionsFromJSONFilterId !== undefined) {
+          filtered = sourceData.filter((item) => item.subcategoryId === optionsFromJSONFilterId);
+        } else {
+          filtered = [];
+        }
         break;
 
       default:
