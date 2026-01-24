@@ -99,3 +99,41 @@ export const MultipleDropdowns: Story = {
     );
   },
 };
+
+export const MultipleDropdownsFromJSON: Story = {
+  render: () => {
+    const [value1, setValue1] = useState<string>('');
+    const [value2, setValue2] = useState<string>('');
+    const [value3, setValue3] = useState<string>('');
+
+    return (
+      <>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+          <Dropdown
+            label='Категория'
+            optionsFromJSON='category'
+            value={value1}
+            onChange={setValue1}
+            placeholder='Выберите категорию'
+          />
+          <Dropdown
+            label='Подкатегория 1 Категории'
+            optionsFromJSON='subcategory'
+            optionsFromJSONFilterId={1}
+            value={value2}
+            onChange={setValue2}
+            placeholder='Выберите подкатегорию'
+          />
+          <Dropdown
+            label='Умения первой подкатегории'
+            optionsFromJSON='skill'
+            optionsFromJSONFilterId={1}
+            value={value3}
+            onChange={setValue3}
+            placeholder='Выберите умение'
+          />
+        </div>
+      </>
+    );
+  },
+};
