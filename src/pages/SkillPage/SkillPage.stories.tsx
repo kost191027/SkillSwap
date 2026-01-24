@@ -1,4 +1,3 @@
-// src/pages/SkillPage.stories.tsx (альтернативная версия без MSW)
 import type { Meta, StoryObj } from '@storybook/react';
 import { MemoryRouter } from 'react-router-dom';
 import SkillPage from './SkillPage';
