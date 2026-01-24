@@ -59,7 +59,8 @@
   }
 }
 
-.placeholder {
+.placeholder,
+.loading {
   color: var(--color-caption);
   -webkit-user-select: none;
   -moz-user-select: none;
