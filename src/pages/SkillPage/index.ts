@@ -1,1 +1,3 @@
-export { default as SkillPage } from './SkillPage';
+// index.ts
+export { default as SkillPage } from '../SkillPage';
+export { SkillPageUI } from './SkillPageUI';
