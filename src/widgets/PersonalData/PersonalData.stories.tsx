@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import PersonalData, { type PersonalDataProps } from './PersonalData';
 
-const noop = () => {};
+const noop = () => { };
 const citiesExample = [
   { value: 'spb', label: 'Санкт-Петербург' },
   { value: 'samara', label: 'Самара' },
@@ -38,6 +38,8 @@ export const Default: Story = {
     cityOnChange: noop,
     aboutValue: 'Ну что мне о себе рассказать',
     aboutOnChange: noop,
+    saveOnClick: () => alert('Данные сохранены!'),
     foto: 'https://i.pravatar.cc/150?img=1',
+    saveDisabled: false,
   },
 };
