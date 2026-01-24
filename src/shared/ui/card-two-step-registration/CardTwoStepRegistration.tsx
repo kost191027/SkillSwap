@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState } from 'react';
 import { TextInput } from '../textinput/TextInput';
 import { Datepicker } from '../datepicker';
 import { Multiselect } from '../multiselect';
@@ -46,7 +46,7 @@ export interface CardTwoStepRegistrationProps {
 const mockGenders = [
   { value: 'male', label: 'Мужской' },
   { value: 'female', label: 'Женский' },
-  { value: 'not_specified', label: 'Не указан' }
+  { value: 'not_specified', label: 'Не указан' },
 ];
 
 // Заглушка: список городов для Dropdown
@@ -77,15 +77,15 @@ const CardTwoStepRegistration: React.FC<CardTwoStepRegistrationProps> = ({
   // Состояние: выбранные категории навыков (хранятся как строки — id категорий)
   // Инициализируется из переданных данных (data.wantToLearn)
   const [selectedCategories, setSelectedCategories] = useState<string[]>(() => {
-    return Array.from(new Set(
-      (data.wantToLearn || []).map(skill => skill.categoryId.toString())
-    ));
+    return Array.from(
+      new Set((data.wantToLearn || []).map((skill) => skill.categoryId.toString()))
+    );
   });
 
   const [selectedSubcategories, setSelectedSubcategories] = useState<string[]>(() => {
-    return Array.from(new Set(
-      (data.wantToLearn || []).map(skill => skill.subcategoryId.toString())
-    ));
+    return Array.from(
+      new Set((data.wantToLearn || []).map((skill) => skill.subcategoryId.toString()))
+    );
   });
 
   /**
@@ -115,9 +115,7 @@ const CardTwoStepRegistration: React.FC<CardTwoStepRegistrationProps> = ({
    * Текущее значение даты рождения для Datepicker
    * Преобразует строку из data.birthDate в объект Date
    */
-  const birthDateValue = data.birthDate
-    ? new Date(data.birthDate + 'T00:00:00')
-    : null;
+  const birthDateValue = data.birthDate ? new Date(data.birthDate + 'T00:00:00') : null;
 
   /**
    * Обработчик изменения пола
@@ -146,11 +144,11 @@ const CardTwoStepRegistration: React.FC<CardTwoStepRegistrationProps> = ({
    */
   const handleCategoryChange = (selectedCatValues: string[]) => {
     setSelectedCategories(selectedCatValues);
-    
-    const filteredSkills = (data.wantToLearn || []).filter(skill =>
+
+    const filteredSkills = (data.wantToLearn || []).filter((skill) =>
       selectedCatValues.includes(skill.categoryId.toString())
     );
-    
+
     onChange({ ...data, wantToLearn: filteredSkills });
   };
 
@@ -160,7 +158,7 @@ const CardTwoStepRegistration: React.FC<CardTwoStepRegistrationProps> = ({
    * 2. Фильтрует навыки из data.wantToLearn по выбранным ключам
    * 3. При наличии categoryId дополнительно проверяет соответствие категории
    * 4. Передаёт отфильтрованный список навыков в onChange для обновления состояния формы
-   * 
+   *
    * @param selectedSubcatValues - массив строковых идентификаторов вида "categoryId:subcategoryId",
    *   представляющих выбранные пользователем подкатегории навыков
    * @param categoryId - опциональный идентификатор категории для дополнительной фильтрации
@@ -179,22 +177,21 @@ const CardTwoStepRegistration: React.FC<CardTwoStepRegistrationProps> = ({
     // Фильтруем навыки из data.wantToLearn:
     // - проверяем соответствие ключа "categoryId:subcategoryId"
     // - если categoryId задан, дополнительно проверяем совпадение categoryId
-    const selections: SkillSelection[] = (data.wantToLearn || [])
-      .filter((skill) => {
-        const key = `${skill.categoryId}:${skill.subcategoryId}`;
-          
-        // Проверяем, что ключ есть в выбранных
-        if (!selectedKeysSet.has(key)) {
-          return false;
-        }
+    const selections: SkillSelection[] = (data.wantToLearn || []).filter((skill) => {
+      const key = `${skill.categoryId}:${skill.subcategoryId}`;
 
-        // Если categoryId задан, проверяем совпадение
-        if (categoryId !== undefined && skill.categoryId !== categoryId) {
-          return false;
-        }
+      // Проверяем, что ключ есть в выбранных
+      if (!selectedKeysSet.has(key)) {
+        return false;
+      }
 
-        return true;
-      });
+      // Если categoryId задан, проверяем совпадение
+      if (categoryId !== undefined && skill.categoryId !== categoryId) {
+        return false;
+      }
+
+      return true;
+    });
 
     onChange({ ...data, wantToLearn: selections });
   };
@@ -218,17 +215,19 @@ const CardTwoStepRegistration: React.FC<CardTwoStepRegistrationProps> = ({
           src={avatarSrc}
           alt={data.name || 'Пользователь'}
           className={styles.avatarImage}
+          loading='lazy'
+          decoding='async'
         />
       </div>
 
       {/* Поле ввода имени пользователя */}
       <div className={styles.inputGroup}>
         <TextInput
-          type="text"
-          label="Имя"
-          placeholder="Введите ваше имя"
+          type='text'
+          label='Имя'
+          placeholder='Введите ваше имя'
           value={data.name || ''}
-          onChange={handleNameChange}          
+          onChange={handleNameChange}
         />
       </div>
 
@@ -238,19 +237,19 @@ const CardTwoStepRegistration: React.FC<CardTwoStepRegistrationProps> = ({
         <div className={styles.inputGroup}>
           <Datepicker
             onChange={handleBirthDateChange}
-            placeholder="дд.мм.гггг"
-            label="Дата рождения"
+            placeholder='дд.мм.гггг'
+            label='Дата рождения'
             value={birthDateValue}
           />
         </div>
         {/* Поле выбора пола */}
         <div className={styles.inputGroup}>
           <Dropdown
-            label="Пол"
+            label='Пол'
             options={mockGenders}
             value={data.gender || ''}
             onChange={handleGenderChange}
-            placeholder="Не указан"
+            placeholder='Не указан'
           />
         </div>
       </div>
@@ -258,8 +257,8 @@ const CardTwoStepRegistration: React.FC<CardTwoStepRegistrationProps> = ({
       {/* Поле выбора города проживания */}
       <div className={styles.inputGroup}>
         <Dropdown
-          label="Город"
-          placeholder="Не указан"
+          label='Город'
+          placeholder='Не указан'
           value={data.city || ''}
           onChange={handleCityChange}
           options={mockCities}
@@ -270,36 +269,31 @@ const CardTwoStepRegistration: React.FC<CardTwoStepRegistrationProps> = ({
       <div className={styles.skillsSection}>
         {/* Выбор категорий навыков */}
         <Multiselect
-          label="Категория навыка"
-          placeholder="Выберите категорию"
+          label='Категория навыка'
+          placeholder='Выберите категорию'
           selectedIds={selectedCategories.map(Number)}
-          onSelectionChange={(ids) =>
-            handleCategoryChange(ids.map(String))
-          }
-          categoriesUrl="/db/categories.json"
+          onSelectionChange={(ids) => handleCategoryChange(ids.map(String))}
+          categoriesUrl='/db/category.json'
         />
 
         {/* Выбор подкатегорий навыков (зависит от выбранных категорий) */}
         <Multiselect
-          label="Подкатегория навыка"
+          label='Подкатегория навыка'
           placeholder={
-            selectedCategories.length > 0
-              ? "Выберите подкатегорию"
-              : "Сначала выберите категорию"
+            selectedCategories.length > 0 ? 'Выберите подкатегорию' : 'Сначала выберите категорию'
           }
           selectedIds={selectedSubcategories.map(Number)}
           onSelectionChange={(ids) => {
             // Получаем актуальный categoryId из первой Multiselect
-            const currentCategoryId = selectedCategories.length > 0
-              ? parseInt(selectedCategories[0])
-              : undefined;
+            const currentCategoryId =
+              selectedCategories.length > 0 ? parseInt(selectedCategories[0]) : undefined;
 
             handleSubcategoryChange(
               ids.map(String), // преобразуем в строки
-              currentCategoryId   // передаём categoryId
+              currentCategoryId // передаём categoryId
             );
           }}
-          skillsUrl="/db/skills.json"
+          subcategoriesUrl='/db/subcategories.json'
           categoryId={
             selectedCategories.length > 0
               ? parseInt(selectedCategories[0]) // передаём числовой ID
@@ -310,34 +304,30 @@ const CardTwoStepRegistration: React.FC<CardTwoStepRegistrationProps> = ({
       </div>
 
       {/* Вывод сообщения об ошибке для поля "хочу научиться" */}
-      {errors?.wantToLearn && (
-        <span className={styles.errorMessage}>
-          {errors.wantToLearn}
-        </span>
-      )}
+      {errors?.wantToLearn && <span className={styles.errorMessage}>{errors.wantToLearn}</span>}
 
       {/* Контейнер с кнопками навигации */}
       {(onBack || onNext) && (
-        <div className={styles.buttonContainer}>        
+        <div className={styles.buttonContainer}>
           {/* Кнопка "Назад" — всегда отображается, но variant зависит от onBack */}
           <Button
-            variant={onBack ? 'primary' : 'secondary'}
-            children="Назад"
-            size="content"
-            onClick={onBack}          // будет undefined, если onBack не передан
-            disabled={!onBack}         // блокирует кнопку, если обработчика нет
+            variant={'secondary'}
+            children='Назад'
+            size='content'
+            onClick={onBack} // будет undefined, если onBack не передан
+            disabled={!onBack} // блокирует кнопку, если обработчика нет
             className={styles.backButton}
           />
 
           {/* Кнопка "Далее" — аналогично */}
           <Button
-            variant={onNext ? 'primary' : 'secondary'}
-            children="Далее"
-            size="content"
+            variant={'primary'}
+            children='Продолжить'
+            size='content'
             onClick={onNext}
             disabled={!onNext}
             className={styles.nextButton}
-          />        
+          />
         </div>
       )}
     </div>

@@ -48,6 +48,8 @@ const ImageSlider: React.FC<ImageSliderProps> = ({ images }) => {
           src={images[currentIndex]}
           alt={`Slide ${currentIndex + 1}`}
           className={styles.mainImage}
+          loading='lazy'
+          decoding='async'
         />
         <button className={`${styles.navBtn} ${styles.prev}`} onClick={handlePrev}>
           &lt;
@@ -67,7 +69,7 @@ const ImageSlider: React.FC<ImageSliderProps> = ({ images }) => {
               className={`${styles.thumbItem} ${actualIndex === currentIndex ? styles.active : ''}`}
               onClick={() => handleThumbnailClick(actualIndex)}
             >
-              <img src={img} alt={`Thumb ${actualIndex + 1}`} />
+              <img src={img} alt={`Thumb ${actualIndex + 1}`} loading='lazy' decoding='async' />
             </div>
           );
         })}
@@ -80,7 +82,12 @@ const ImageSlider: React.FC<ImageSliderProps> = ({ images }) => {
         {/* 3-я миниатюра: всегда присутствует, если есть хоть одна скрытая */}
         {showMore ? (
           <div className={`${styles.thumbItem} ${styles.more}`} onClick={handleShowMoreClick}>
-            <img src={images[currentIndex + 3]} alt={`Thumb ${currentIndex + 4}`} />
+            <img
+              src={images[currentIndex + 3]}
+              alt={`Thumb ${currentIndex + 4}`}
+              loading='lazy'
+              decoding='async'
+            />
             <span className={styles.moreText}>+{remainingCount}</span>
           </div>
         ) : images.length > currentIndex + 3 ? (
@@ -91,7 +98,12 @@ const ImageSlider: React.FC<ImageSliderProps> = ({ images }) => {
             }`}
             onClick={() => handleThumbnailClick(currentIndex + 3)}
           >
-            <img src={images[currentIndex + 3]} alt={`Thumb ${currentIndex + 4}`} />
+            <img
+              src={images[currentIndex + 3]}
+              alt={`Thumb ${currentIndex + 4}`}
+              loading='lazy'
+              decoding='async'
+            />
           </div>
         ) : (
           <div className={styles.thumbItem} style={{ visibility: 'hidden' }} />

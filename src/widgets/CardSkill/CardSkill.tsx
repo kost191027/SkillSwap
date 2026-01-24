@@ -48,7 +48,13 @@ export const CardSkill: React.FC<CardSkillProps> = ({
   return (
     <div className={cardClass}>
       <div className={styles.cardHeader}>
-        <img src={user.avatarUrl} alt={user.name} className={styles.userAvatar} />
+        <img
+          src={user.avatarUrl}
+          alt={user.name}
+          className={styles.userAvatar}
+          loading='lazy'
+          decoding='async'
+        />
         <div className={styles.userInfo}>
           {isCompact && onLikeClick && (
             <button

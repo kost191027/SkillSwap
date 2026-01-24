@@ -21,6 +21,6 @@ type Story = StoryObj<typeof NavMenu>;
 export const Example: Story = {
   args: {
     categoriesUrl: '/db/category.json',
-    skillsUrl: '/db/skills.json',
+    subcategoriesUrl: '/db/subcategories.json',
   },
 };

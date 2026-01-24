@@ -1,6 +1,10 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useMemo, useEffect } from 'react';
 import { Icon } from '../icons';
 import styles from './Dropdown.module.scss';
+
+import categoryData from '../../../../public/db/category.json';
+import subcategoryData from '../../../../public/db/subcategories.json';
+import skillData from '../../../../public/db/skills.json';
 
 export interface DropdownOption {
   value: string;
@@ -9,7 +13,9 @@ export interface DropdownOption {
 
 export interface DropdownProps {
   label?: string;
-  options: DropdownOption[];
+  options?: DropdownOption[];
+  optionsFromJSON?: 'category' | 'subcategory' | 'skill';
+  optionsFromJSONFilterId?: number;
   value?: string;
   onChange?: (value: string) => void;
   placeholder?: string;
@@ -20,7 +26,9 @@ export interface DropdownProps {
 
 const Dropdown: React.FC<DropdownProps> = ({
   label,
-  options,
+  options = [],
+  optionsFromJSON,
+  optionsFromJSONFilterId,
   value,
   onChange,
   placeholder = 'Выберите значение',
@@ -32,11 +40,48 @@ const Dropdown: React.FC<DropdownProps> = ({
   const [inputValue, setInputValue] = useState('');
   const dropdownRef = useRef<HTMLDivElement>(null);
 
-  const selectedOption = options.find((opt) => opt.value === value);
+  const internalOptions = useMemo<DropdownOption[]>(() => {
+    if (!optionsFromJSON) return options;
 
+    let sourceData: any[] = [];
+    let filtered: any[] = [];
+
+    switch (optionsFromJSON) {
+      case 'category':
+        sourceData = categoryData;
+        filtered = sourceData;
+        break;
+
+      case 'subcategory':
+        sourceData = subcategoryData;
+        filtered =
+          optionsFromJSONFilterId !== undefined
+            ? sourceData.filter((item) => item.categoryId === optionsFromJSONFilterId)
+            : sourceData;
+        break;
+
+      case 'skill':
+        sourceData = skillData;
+        filtered =
+          optionsFromJSONFilterId !== undefined
+            ? sourceData.filter((item) => item.subcategoryId === optionsFromJSONFilterId)
+            : sourceData;
+        break;
+
+      default:
+        filtered = [];
+    }
+
+    return filtered.map((item) => ({
+      value: String(item.id),
+      label: item.name,
+    }));
+  }, [optionsFromJSON, optionsFromJSONFilterId, options]);
+
+  const selectedOption = internalOptions.find((opt) => opt.value === value);
   const filteredOptions = isSearchable
-    ? options.filter((opt) => opt.label.toLowerCase().includes(inputValue.toLowerCase()))
-    : options;
+    ? internalOptions.filter((opt) => opt.label.toLowerCase().includes(inputValue.toLowerCase()))
+    : internalOptions;
 
   useEffect(() => {
     if (selectedOption && isSearchable) {
@@ -102,7 +147,11 @@ const Dropdown: React.FC<DropdownProps> = ({
             readOnly={!isSearchable}
           />
         ) : (
-          <div className={styles.display}>{selectedOption?.label || placeholder}</div>
+          <div className={styles.display}>
+            <span className={!selectedOption ? styles.placeholder : undefined}>
+              {selectedOption?.label || placeholder}
+            </span>
+          </div>
         )}
         <div className={styles.icons}>
           {isSearchable && inputValue && (
@@ -121,7 +170,6 @@ const Dropdown: React.FC<DropdownProps> = ({
           <Icon name={isOpen ? 'chevronUp' : 'chevronDown'} className={styles.arrowIcon} />
         </div>
       </div>
-
       {isOpen && (
         <div className={`${styles.menu} ${styles.isOpen}`}>
           <div className={styles.options}>

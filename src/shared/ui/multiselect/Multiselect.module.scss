@@ -39,6 +39,10 @@
   &.hasValue {
     color: var(--color-text);
   }
+
+  &.isOpen {
+    z-index: 4;
+  }
 }
 
 .menu {
@@ -51,10 +55,14 @@
   border: 1px solid var(--color-caption);
   border-radius: 0.75rem;
   max-height: 15rem;
+
+  &.isOpen {
+    z-index: 3;
+  }
 }
 
 .menu__container {
-  max-height: 15rem;
+  max-height: 11.4rem;
   overflow-y: auto;
   display: flex;
   flex-direction: column;

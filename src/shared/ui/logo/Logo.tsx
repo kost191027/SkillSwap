@@ -6,7 +6,13 @@ const Logo: React.FC = () => {
   return (
     <div className={styles.logo}>
       <div className={styles.logopic}>
-        <img src={starIcon} alt='Логотип' className={styles.logoicon} />
+        <img
+          src={starIcon}
+          alt='Логотип'
+          className={styles.logoicon}
+          loading='lazy'
+          decoding='async'
+        />
       </div>
       <p className={styles.logotext}>SkillSwap</p>
     </div>

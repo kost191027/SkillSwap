@@ -8,9 +8,9 @@ export interface MultiselectProps {
   placeholder?: string;
   selectedIds?: number[];
   onSelectionChange?: (ids: number[]) => void;
-  categoriesUrl?: string; // { categories: { id, name }[] }
+  categoriesUrl?: string; // /db/category.json
 
-  skillsUrl?: string; // { skills: { subcategoryId, subcategory, categoryId }[] }
+  subcategoriesUrl?: string; // /db/subcategories.json
   categoryId?: number; // Фильтр для подкатегорий
   className?: string;
   disabled?: boolean;
@@ -22,7 +22,7 @@ const Multiselect: React.FC<MultiselectProps> = ({
   selectedIds = [],
   onSelectionChange,
   categoriesUrl,
-  skillsUrl,
+  subcategoriesUrl,
   categoryId,
   className = '',
   disabled = false,
@@ -37,33 +37,31 @@ const Multiselect: React.FC<MultiselectProps> = ({
 
       if (categoriesUrl) {
         const res = await fetch(categoriesUrl).then((r) => r.json());
-        data = (res.categories || []).map((cat: any) => ({
-          id: cat.id,
-          label: cat.name,
-        }));
-      } else if (skillsUrl) {
-        const res = await fetch(skillsUrl).then((r) => r.json());
-        const all = res.skills || [];
+        data = Array.isArray(res)
+          ? res.map((cat: any) => ({
+              id: cat.id,
+              label: cat.name,
+            }))
+          : [];
+      } else if (subcategoriesUrl) {
+        const res = await fetch(subcategoriesUrl).then((r) => r.json());
+        const all = Array.isArray(res) ? res : [];
         const filtered = categoryId ? all.filter((s: any) => s.categoryId === categoryId) : all;
-        // Уникальные подкатегории
-        const seen = new Set<number>();
-        data = filtered
-          .filter((s: any) => {
-            if (seen.has(s.subcategoryId)) return false;
-            seen.add(s.subcategoryId);
-            return true;
-          })
-          .map((s: any) => ({
-            id: s.subcategoryId,
-            label: s.subcategory,
-          }));
+
+        data = Array.isArray(res)
+          ? filtered.map((subcat: any) => ({
+              id: subcat.id,
+              cat_id: subcat.categoryId,
+              label: subcat.name,
+            }))
+          : [];
       }
 
       setItems(data);
     };
 
     load().catch(console.error);
-  }, [categoriesUrl, skillsUrl, categoryId]);
+  }, [categoriesUrl, subcategoriesUrl, categoryId]);
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -94,7 +92,7 @@ const Multiselect: React.FC<MultiselectProps> = ({
     <div className={`${styles.container} ${className}`} ref={containerRef}>
       {label && <div className={styles.label}>{label}</div>}
       <div
-        className={`${styles.control} ${hasValue ? styles.hasValue : ''} ${disabled ? styles.disabled : ''}`}
+        className={`${styles.control} ${hasValue ? styles.hasValue : ''} ${disabled ? styles.disabled : ''} ${isOpen ? styles.isOpen : ''}`}
         onClick={toggleOpen}
       >
         <span>{displayText}</span>
@@ -102,7 +100,7 @@ const Multiselect: React.FC<MultiselectProps> = ({
       </div>
 
       {isOpen && (
-        <div className={styles.menu}>
+        <div className={`${styles.menu} ${styles.isOpen}`}>
           <div className={styles.menu__container}>
             {items.map((item) => (
               <div key={item.id} className={styles.item}>
