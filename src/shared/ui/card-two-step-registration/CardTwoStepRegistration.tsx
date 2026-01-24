@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { TextInput } from '../textinput/TextInput';
 import { Datepicker } from '../datepicker';
-import { Multiselect } from '../multiselect';
 import { Button } from '../button';
 import { Dropdown } from '../dropdown/Dropdown';
 import styles from './CardTwoStepRegistration.module.css';
@@ -76,17 +75,12 @@ const CardTwoStepRegistration: React.FC<CardTwoStepRegistrationProps> = ({
 }) => {
   // Состояние: выбранные категории навыков (хранятся как строки — id категорий)
   // Инициализируется из переданных данных (data.wantToLearn)
-  const [selectedCategories, setSelectedCategories] = useState<string[]>(() => {
-    return Array.from(
-      new Set((data.wantToLearn || []).map((skill) => skill.categoryId.toString()))
-    );
-  });
-
-  const [selectedSubcategories, setSelectedSubcategories] = useState<string[]>(() => {
-    return Array.from(
-      new Set((data.wantToLearn || []).map((skill) => skill.subcategoryId.toString()))
-    );
-  });
+  const [selectedCategory, setSelectedCategory] = useState<string | undefined>(
+    data.wantToLearn?.[0]?.categoryId?.toString()
+  );
+  const [selectedSubcategory, setSelectedSubcategory] = useState<string | undefined>(
+    data.wantToLearn?.[0]?.subcategoryId?.toString()
+  );
 
   /**
    * Обработчик изменения имени
@@ -142,14 +136,13 @@ const CardTwoStepRegistration: React.FC<CardTwoStepRegistrationProps> = ({
    * 3. Передаёт обновлённый список wantToLearn через onChange
    * @param selectedCatValues - массив выбранных id категорий (в виде строк)
    */
-  const handleCategoryChange = (selectedCatValues: string[]) => {
-    setSelectedCategories(selectedCatValues);
-
-    const filteredSkills = (data.wantToLearn || []).filter((skill) =>
-      selectedCatValues.includes(skill.categoryId.toString())
-    );
-
-    onChange({ ...data, wantToLearn: filteredSkills });
+  const handleCategoryChange = (value: string) => {
+    setSelectedCategory(value);
+    setSelectedSubcategory(undefined);
+    onChange({
+      ...data,
+      wantToLearn: value ? [{ categoryId: Number(value), subcategoryId: 0, name: '' }] : [],
+    });
   };
 
   /**
@@ -159,41 +152,19 @@ const CardTwoStepRegistration: React.FC<CardTwoStepRegistrationProps> = ({
    * 3. При наличии categoryId дополнительно проверяет соответствие категории
    * 4. Передаёт отфильтрованный список навыков в onChange для обновления состояния формы
    *
-   * @param selectedSubcatValues - массив строковых идентификаторов вида "categoryId:subcategoryId",
    *   представляющих выбранные пользователем подкатегории навыков
-   * @param categoryId - опциональный идентификатор категории для дополнительной фильтрации
    *   (если указан, учитываются только навыки из этой категории)
+   * @param value
    */
 
-  const handleSubcategoryChange = (
-    selectedSubcatValues: string[],
-    categoryId: number | undefined
-  ) => {
-    setSelectedSubcategories(selectedSubcatValues);
-
-    // Преобразуем выбранные ключи в формат "categoryId:subcategoryId"
-    const selectedKeysSet = new Set(selectedSubcatValues);
-
-    // Фильтруем навыки из data.wantToLearn:
-    // - проверяем соответствие ключа "categoryId:subcategoryId"
-    // - если categoryId задан, дополнительно проверяем совпадение categoryId
-    const selections: SkillSelection[] = (data.wantToLearn || []).filter((skill) => {
-      const key = `${skill.categoryId}:${skill.subcategoryId}`;
-
-      // Проверяем, что ключ есть в выбранных
-      if (!selectedKeysSet.has(key)) {
-        return false;
-      }
-
-      // Если categoryId задан, проверяем совпадение
-      if (categoryId !== undefined && skill.categoryId !== categoryId) {
-        return false;
-      }
-
-      return true;
+  const handleSubcategoryChange = (value: string) => {
+    setSelectedSubcategory(value);
+    onChange({
+      ...data,
+      wantToLearn: selectedCategory
+        ? [{ categoryId: Number(selectedCategory), subcategoryId: Number(value), name: '' }]
+        : [],
     });
-
-    onChange({ ...data, wantToLearn: selections });
   };
 
   /**
@@ -268,38 +239,23 @@ const CardTwoStepRegistration: React.FC<CardTwoStepRegistrationProps> = ({
       {/* Секция выбора навыков (категории и подкатегории) */}
       <div className={styles.skillsSection}>
         {/* Выбор категорий навыков */}
-        <Multiselect
+        <Dropdown
           label='Категория навыка'
           placeholder='Выберите категорию'
-          selectedIds={selectedCategories.map(Number)}
-          onSelectionChange={(ids) => handleCategoryChange(ids.map(String))}
-          categoriesUrl='/db/category.json'
+          optionsFromJSON='category'
+          value={selectedCategory || ''}
+          onChange={handleCategoryChange}
         />
 
         {/* Выбор подкатегорий навыков (зависит от выбранных категорий) */}
-        <Multiselect
+        <Dropdown
           label='Подкатегория навыка'
-          placeholder={
-            selectedCategories.length > 0 ? 'Выберите подкатегорию' : 'Сначала выберите категорию'
-          }
-          selectedIds={selectedSubcategories.map(Number)}
-          onSelectionChange={(ids) => {
-            // Получаем актуальный categoryId из первой Multiselect
-            const currentCategoryId =
-              selectedCategories.length > 0 ? parseInt(selectedCategories[0]) : undefined;
-
-            handleSubcategoryChange(
-              ids.map(String), // преобразуем в строки
-              currentCategoryId // передаём categoryId
-            );
-          }}
-          subcategoriesUrl='/db/subcategories.json'
-          categoryId={
-            selectedCategories.length > 0
-              ? parseInt(selectedCategories[0]) // передаём числовой ID
-              : undefined
-          }
-          disabled={selectedCategories.length === 0}
+          placeholder={selectedCategory ? 'Выберите подкатегорию' : 'Сначала выберите категорию'}
+          optionsFromJSON='subcategory'
+          optionsFromJSONFilterId={selectedCategory ? Number(selectedCategory) : undefined}
+          value={selectedSubcategory || ''}
+          onChange={handleSubcategoryChange}
+          disabled={!selectedCategory}
         />
       </div>
 
