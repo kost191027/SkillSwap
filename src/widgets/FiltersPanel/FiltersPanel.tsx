@@ -104,7 +104,7 @@ function FiltersPanel() {
           <FilterTree
             resetKey={resetCounter}
             categoryUrl='/db/category.json'
-            skillsUrl='/db/skills.json'
+            subcategoriesUrl='/db/subcategories.json'
             maxVisible={6}
             showAllText='Все категории'
             collapseText='Скрыть'
