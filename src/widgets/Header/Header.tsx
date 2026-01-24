@@ -6,6 +6,8 @@ import { Search } from '../../shared/ui/search';
 import { Button } from '../../shared/ui/button';
 import { Icon } from '../../shared/ui/icons';
 import styles from './Header.module.scss';
+import Avatar from '../../shared/ui/avatar/Avatar';
+import avatarPlaceholder from '/src/shared/assets/user-circle.png';
 
 export interface HeaderProps {
   isAuth?: boolean;
@@ -30,6 +32,12 @@ const Header: React.FC<HeaderProps> = ({
   searchValue = '',
   onCompactActionClick,
 }) => {
+  //заглушка для аватара юзера
+  const user = {
+    avatarUrl: 'https://i.pravatar.cc/150?img=28',
+    name: 'Анастасия Макиевская',
+  };
+  const avatarSrc = isAuth ? user.avatarUrl : avatarPlaceholder; //используем заглушку, если не авторизован
   return (
     <header className={styles.header}>
       <div className={`${styles.container} ${!pushToLeft ? styles.isWide : ''}`}>
@@ -81,9 +89,10 @@ const Header: React.FC<HeaderProps> = ({
               </div>
               <Link to='/profile' className={styles.profileLink}>
                 <span className={styles.profileText}>Профиль</span>
-                <img
-                  src='/src/shared/assets/user-circle.png'
-                  alt='Аватар'
+                <Avatar
+                  src={avatarSrc}
+                  fallbackSrc={avatarPlaceholder}
+                  alt={`Аватар ${user.name}`}
                   className={styles.avatar}
                 />
               </Link>

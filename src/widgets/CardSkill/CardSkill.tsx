@@ -5,6 +5,8 @@ import { Tag } from '../../shared/ui/tag';
 import { Button } from '../../shared/ui/button';
 import { Text } from '../../shared/ui/text';
 import type { City } from '../../api/types';
+import Avatar from '../../shared/ui/avatar/Avatar';
+import avatarPlaceholder from '/src/shared/assets/user-circle.png';
 
 interface CardSkillProps {
   user: {
@@ -48,12 +50,13 @@ export const CardSkill: React.FC<CardSkillProps> = ({
   return (
     <div className={cardClass}>
       <div className={styles.cardHeader}>
-        <img
+        <Avatar
           src={user.avatarUrl}
+          fallbackSrc={avatarPlaceholder}
           alt={user.name}
           className={styles.userAvatar}
-          loading='lazy'
-          decoding='async'
+          loading="lazy"
+          decoding="async"
         />
         <div className={styles.userInfo}>
           {isCompact && onLikeClick && (

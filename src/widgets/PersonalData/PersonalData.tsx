@@ -7,6 +7,8 @@ import { Dropdown, type DropdownOption } from '../../shared/ui/dropdown';
 import { Button } from '../../shared/ui/button';
 import { Icon } from '../../shared/ui/icons';
 import styles from './PersonalData.module.scss';
+import Avatar from '../../shared/ui/avatar/Avatar';
+import avatarPlaceholder from '/src/shared/assets/user-circle.png';
 
 export interface PersonalDataProps {
   emailValue: string;
@@ -79,8 +81,13 @@ const PersonalData: React.FC<PersonalDataProps> = ({
         <TextArea label='О себе' value={aboutValue} onChange={aboutOnChange} />
       </section>
       <section className={styles.personalFoto}>
-        <div className={styles.foto}>
-          <img src={foto} alt='Фотография пользователя' className={styles.fotoView} />
+        <div className={styles.foto}>          
+          <Avatar
+            src={foto}
+            fallbackSrc={avatarPlaceholder}
+            alt={`Фотография пользователя ${nameValue}`}
+            className={styles.fotoView}
+          />
         </div>
         <Button variant='primary' className={styles.icon} onClick={iconOnClick}>
           <Icon name='galleryEdit' />

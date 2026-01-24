@@ -12,7 +12,7 @@ const mockData = {
     { name: 'Frontend-разработка', categoryId: 1, subcategoryId: 101 },
     { name: 'Backend-разработка', categoryId: 1, subcategoryId: 102 },
   ],
-  avatarBase64: '',
+  avatarBase64: 'https://i.pravatar.cc/150?img=28',
 };
 
 const mockErrors = {

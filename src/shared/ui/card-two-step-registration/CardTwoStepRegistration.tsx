@@ -4,6 +4,7 @@ import { Datepicker } from '../datepicker';
 import { Button } from '../button';
 import { Dropdown } from '../dropdown/Dropdown';
 import styles from './CardTwoStepRegistration.module.css';
+import Avatar from '../avatar/Avatar';
 import avatarSrc from '../../assets/Icon+Add.png';
 
 /**
@@ -182,12 +183,12 @@ const CardTwoStepRegistration: React.FC<CardTwoStepRegistrationProps> = ({
     <div className={styles.registrationForm}>
       {/* Блок с аватаром пользователя */}
       <div className={styles.avatarWrapper}>
-        <img
-          src={avatarSrc}
+        <Avatar
+          src={data.avatarBase64 ?? avatarSrc}
           alt={data.name || 'Пользователь'}
           className={styles.avatarImage}
-          loading='lazy'
-          decoding='async'
+          loading="lazy"
+          decoding="async"
         />
       </div>
 
