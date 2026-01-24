@@ -120,3 +120,5 @@ const Multiselect: React.FC<MultiselectProps> = ({
 
 export { Multiselect };
 export default Multiselect;
+export class MultiselectOption {
+}
