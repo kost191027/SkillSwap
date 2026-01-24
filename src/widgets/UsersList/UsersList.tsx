@@ -1,7 +1,8 @@
-import type { JSX } from 'react';
+import { useState, type JSX } from 'react';
 import { CardSkill } from '../CardSkill/CardSkill';
 import styles from './UsersList.module.scss';
 import { Button } from '../../shared/ui/button/';
+import { Icon } from '../../shared/ui/icons';
 
 type Mode = 'all' | 'likes' | 'popular' | 'created' | 'recommended';
 
@@ -67,7 +68,47 @@ export default function UsersList({
 
   const { actionLabel, limit } = config[mode];
 
-  const visibleUsers = limit ? users.slice(0, limit) : users;
+  // Состояние для текущей позиции карусели
+  const [currentPosition, setCurrentPosition] = useState(0);
+
+  // Определяем, нужна ли карусель (только для режима 'likes' с 4 карточками)
+  const isCarouselMode = mode === 'likes';
+
+  // Вычисляем видимые карточки для карусели
+  const getVisibleUsers = () => {
+    if (!isCarouselMode || users.length <= limit) {
+      return users.slice(0, limit);
+    }
+
+    // Для карусели показываем только 'limit' карточек начиная с currentPosition
+    const visible = [];
+    for (let i = 0; i < limit; i++) {
+      const index = (currentPosition + i) % users.length;
+      visible.push(users[index]);
+    }
+    return visible;
+  };
+
+  const visibleUsers = getVisibleUsers();
+
+  // Функции навигации
+  const handleNext = () => {
+    if (isCarouselMode && users.length > limit) {
+      setCurrentPosition((prev: number) => (prev + 1) % users.length);
+    }
+  };
+
+  const handlePrev = () => {
+    if (isCarouselMode && users.length > limit) {
+      setCurrentPosition((prev: number) => (prev - 1 + users.length) % users.length);
+    }
+  };
+
+  // Проверяем, нужно ли показывать кнопки навигации
+  const shouldShowNavigation = isCarouselMode && users.length > limit;
+  const isFirstCardActive = currentPosition === 0;
+  const isLastCardActive =
+    (currentPosition + limit) % users.length === 0 || currentPosition + limit >= users.length;
 
   const handleActionClick = () => {
     console.log(`Action click: ${mode}`);
@@ -75,7 +116,8 @@ export default function UsersList({
   };
 
   const isSortMode = mode === 'all';
-  const showActionButton = mode === 'likes' || mode === 'created' || mode === 'all' || mode === 'popular';
+  const showActionButton =
+    mode === 'likes' || mode === 'created' || mode === 'all' || mode === 'popular';
 
   const handleCardClick = (userId: number) => {
     if (onUserClick) {
@@ -116,15 +158,36 @@ export default function UsersList({
       </header>
 
       <div className={styles.cardsGrid}>
-        {visibleUsers.map((user) => (
-          <CardSkill
-            key={user.id}
-            user={user}
-            variant='compact'
-            isLiked={false}
-            onDetailClick={() => handleCardClick(user.id)}
-            onLikeClick={() => handleLikeClick(user.id)}
-          />
+        {visibleUsers.map((user, index) => (
+          <div key={user.id} className={styles.cardWrapper} style={{ position: 'relative' }}>
+            <CardSkill
+              user={user}
+              variant='compact'
+              isLiked={false}
+              onDetailClick={() => handleCardClick(user.id)}
+              onLikeClick={() => handleLikeClick(user.id)}
+            />
+
+            {shouldShowNavigation && index === 0 && !isFirstCardActive && (
+              <button
+                className={`${styles.navButton} ${styles.navButtonLeft}`}
+                onClick={handlePrev}
+                aria-label='Предыдущие карточки'
+              >
+                <Icon name='chevronRight' style={{ transform: 'rotate(180deg)' }} />
+              </button>
+            )}
+
+            {shouldShowNavigation && index === limit - 1 && !isLastCardActive && (
+              <button
+                className={`${styles.navButton} ${styles.navButtonRight}`}
+                onClick={handleNext}
+                aria-label='Следующие карточки'
+              >
+                <Icon name='chevronRight' />
+              </button>
+            )}
+          </div>
         ))}
       </div>
     </section>

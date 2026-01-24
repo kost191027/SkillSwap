@@ -63,7 +63,7 @@ export const CardSkill: React.FC<CardSkillProps> = ({
               className={`${styles.likeButton} ${isLiked ? styles.iconActive : ''}`}
             >
               <Icon name='like' />
-              {likesCount > 0 && <span className={styles.likeCount}>{likesCount}</span>}
+              <span className={styles.likeCount}>{likesCount}</span>
             </button>
           )}
 

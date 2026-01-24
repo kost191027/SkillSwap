@@ -166,48 +166,30 @@ export const AllVariations: Story = {
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '60px' }}>
       <div>
-        <h3 style={{ marginBottom: '20px' }}>Подходящие предложения (3 карточки + кнопка сортировки)</h3>
-        <UsersList
-          title='Подходящие предложения'
-          mode='all'
-          users={mockUsers}
-        />
+        <h3 style={{ marginBottom: '20px' }}>
+          Подходящие предложения (3 карточки + кнопка сортировки)
+        </h3>
+        <UsersList title='Подходящие предложения' mode='all' users={mockUsers} />
       </div>
-      
+
       <div>
         <h3 style={{ marginBottom: '20px' }}>Популярное (3 карточки + кнопка)</h3>
-        <UsersList
-          title='Популярное'
-          mode='popular'
-          users={mockUsers}
-        />
+        <UsersList title='Популярное' mode='popular' users={mockUsers} />
       </div>
-      
+
       <div>
         <h3 style={{ marginBottom: '20px' }}>Похожие предложения (4 карточки + БЕЗ кнопки)</h3>
-        <UsersList
-          title='Похожие предложения'
-          mode='likes'
-          users={mockUsers}
-        />
+        <UsersList title='Похожие предложения' mode='likes' users={mockUsers} />
       </div>
-      
+
       <div>
         <h3 style={{ marginBottom: '20px' }}>Новое (3 карточки + кнопка)</h3>
-        <UsersList
-          title='Новое'
-          mode='created'
-          users={mockUsers}
-        />
+        <UsersList title='Новое' mode='created' users={mockUsers} />
       </div>
-      
+
       <div>
         <h3 style={{ marginBottom: '20px' }}>Рекомендуем (3 карточки БЕЗ кнопки)</h3>
-        <UsersList
-          title='Рекомендуем'
-          mode='recommended'
-          users={mockUsers}
-        />
+        <UsersList title='Рекомендуем' mode='recommended' users={mockUsers} />
       </div>
     </div>
   ),

@@ -10,7 +10,7 @@
   display: flex;
   flex-direction: row;
   justify-content: space-between;
-  align-items: flex-end;;
+  align-items: flex-end;
   width: 100%;
   height: 48px;
   white-space: nowrap;
@@ -63,4 +63,40 @@
   gap: 24px;
   width: 100%;
   height: auto;
+  position: relative;
+}
+
+.cardWrapper {
+  position: relative;
+  flex: 1;
+}
+
+.navButton {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  background: #e4e8df;
+  border: 1px solid #e0e0e0;
+  border-radius: 100px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: white;
+  }
+}
+
+.navButtonLeft {
+  left: -16px;
+}
+
+.navButtonRight {
+  right: -16px;
 }

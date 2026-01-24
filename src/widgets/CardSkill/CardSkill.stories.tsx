@@ -47,29 +47,31 @@ const mockUser = {
 };
 
 export const CompactCard: Story = {
-  name: 'Compact (с лайком и кнопкой)',
+  name: 'Compact (Без лайка и кнопкой)',
   args: {
     user: mockUser,
     variant: 'compact',
     isLiked: false,
+    likesCount: 42,
     onLikeClick: () => console.log('Лайк кликнут'),
     onDetailClick: () => console.log('Подробнее кликнуто'),
   },
 };
 
 export const CompactCardisLiked: Story = {
-  name: 'Compact (с лайком и кнопкой)',
+  name: 'Compact (С лайком и кнопкой)',
   args: {
     user: mockUser,
     variant: 'compact',
     isLiked: true,
+    likesCount: 42,
     onLikeClick: () => console.log('Лайк кликнут'),
     onDetailClick: () => console.log('Подробнее кликнуто'),
   },
 };
 
 export const DetailedCard: Story = {
-  name: 'Detailed (без лайка и кнопки)',
+  name: 'Detailed (Без лайка и кнопки)',
   args: {
     user: mockUser,
     variant: 'detailed',

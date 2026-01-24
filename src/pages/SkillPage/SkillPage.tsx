@@ -1,4 +1,3 @@
-// src/pages/SkillPage.tsx
 import React, { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { Header } from '../../widgets/Header';
@@ -188,6 +187,100 @@ const SkillPage: React.FC = () => {
           },
         ],
       },
+      // ДОБАВИМ ЕЩЕ ПОЛЬЗОВАТЕЛЕЙ ДЛЯ КАРУСЕЛИ
+      {
+        id: 6,
+        avatarUrl: 'https://i.pravatar.cc/150?img=6',
+        name: 'Алексей',
+        location: { id: 6, name: 'Москва' },
+        dateOfBirth: '1988-06-15',
+        age: '36 лет',
+        gender: 'male',
+        about: 'Профессиональный музыкант',
+        greeting: '',
+        liked: 52,
+        skillCanTeach: {
+          id: 6,
+          name: 'Саксофон',
+          description: 'Обучаю игре на саксофоне с нуля',
+          subcategoryId: 27,
+        },
+        images: [],
+        subcategoriesWantToLearn: [
+          {
+            id: 30,
+            name: 'Тайм менеджмент',
+            categoryId: 5,
+          },
+          {
+            id: 36,
+            name: 'Медитация',
+            categoryId: 6,
+          },
+        ],
+      },
+      {
+        id: 7,
+        avatarUrl: 'https://i.pravatar.cc/150?img=7',
+        name: 'Елена',
+        location: { id: 7, name: 'Сочи' },
+        dateOfBirth: '1992-07-20',
+        age: '32 года',
+        gender: 'female',
+        about: 'Вокалистка и педагог',
+        greeting: '',
+        liked: 41,
+        skillCanTeach: {
+          id: 7,
+          name: 'Вокал',
+          description: 'Преподаю академический и эстрадный вокал',
+          subcategoryId: 28,
+        },
+        images: [],
+        subcategoriesWantToLearn: [
+          {
+            id: 30,
+            name: 'Тайм менеджмент',
+            categoryId: 5,
+          },
+          {
+            id: 36,
+            name: 'Медитация',
+            categoryId: 6,
+          },
+        ],
+      },
+      {
+        id: 8,
+        avatarUrl: 'https://i.pravatar.cc/150?img=8',
+        name: 'Денис',
+        location: { id: 8, name: 'Владивосток' },
+        dateOfBirth: '1996-08-05',
+        age: '28 лет',
+        gender: 'male',
+        about: 'Самоучка, люблю делиться знаниями',
+        greeting: '',
+        liked: 33,
+        skillCanTeach: {
+          id: 8,
+          name: 'Бас-гитара',
+          description: 'Обучаю игре на бас-гитаре',
+          subcategoryId: 29,
+        },
+        images: [],
+        subcategoriesWantToLearn: [
+          {
+            id: 30,
+            name: 'Тайм менеджмент',
+            categoryId: 5,
+          },
+          {
+            id: 36,
+            name: 'Медитация',
+            categoryId: 6,
+          },
+        ],
+      },
     ];
 
     setTimeout(() => {
@@ -279,8 +372,20 @@ const SkillPage: React.FC = () => {
             title='Похожие предложения'
             mode='likes'
             users={similarUsers.map((user) => ({
-              ...user,
-              location: typeof user.location === 'string' ? user.location : user.location.name, // Преобразуем City в string
+              id: user.id,
+              avatarUrl: user.avatarUrl,
+              name: user.name,
+              location: typeof user.location === 'string' ? user.location : user.location.name,
+              age: user.age,
+              greeting: user.greeting || user.about,
+              skillCanTeach: {
+                id: user.skillCanTeach.id,
+                name: user.skillCanTeach.name,
+              },
+              subcategoriesWantToLearn: user.subcategoriesWantToLearn.map((subcat) => ({
+                id: subcat.id,
+                name: subcat.name,
+              })),
             }))}
             onUserClick={handleUserClick}
           />

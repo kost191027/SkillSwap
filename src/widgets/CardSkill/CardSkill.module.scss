@@ -93,6 +93,17 @@
   background: none;
 }
 
+.likeCount {
+  font-size: 14px;
+  line-height: 1;
+  color: #253017;
+  margin-left: 2px;
+  
+  .iconActive & {
+    color: var(--color-accent);
+  }
+}
+
 .iconActive {
   color: var(--color-accent);
 }

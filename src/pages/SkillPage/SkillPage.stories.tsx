@@ -1,4 +1,3 @@
-// src/pages/SkillPage.stories.tsx (альтернативная версия без MSW)
 import type { Meta, StoryObj } from '@storybook/react';
 import { MemoryRouter } from 'react-router-dom';
 import SkillPage from './SkillPage';
@@ -16,6 +15,9 @@ const meta: Meta<typeof SkillPage> = {
           style={{
             backgroundColor: '#f5f5f5',
             minHeight: '100vh',
+            display: 'flex',
+            justifyContent: 'center',
+            width: '100%',
           }}
         >
           <Story />
