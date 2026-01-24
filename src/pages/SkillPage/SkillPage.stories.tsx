@@ -16,6 +16,9 @@ const meta: Meta<typeof SkillPage> = {
           style={{
             backgroundColor: '#f5f5f5',
             minHeight: '100vh',
+            display: 'flex',
+            justifyContent: 'center',
+            width: '100%',
           }}
         >
           <Story />

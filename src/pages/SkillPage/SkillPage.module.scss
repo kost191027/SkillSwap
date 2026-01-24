@@ -5,20 +5,21 @@
   min-height: 100vh;
   background-color: #f9faf7;
   position: relative;
-  width: 1440px;
+  max-width: 1440px;
   height: 1372px;
+  margin: 0 auto;
+  width: 100%;
 }
 
 .mainContent {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding: 0px;
-  position: absolute;
-  width: 1368px;
-  height: 932px;
-  left: 36px;
-  top: 148px;
+  padding: 0 36px; // Добавим горизонтальные отступы
+  width: 100%;
+  box-sizing: border-box; // Важно для правильного расчета размеров
+  margin-top: 148px;
+  margin-bottom: 60px;
 }
 
 // Стили для блока с двумя компонентами
@@ -33,6 +34,14 @@
 display: flex;
 flex-direction: column;
 align-items: flex-start;
+}
+
+.userCardContainer {
+  flex: 0 0 auto; // Карточка пользователя не будет растягиваться
+}
+
+.similarSection {
+  width: 100%;
 }
 
 // Стили для состояний загрузки и ошибок
@@ -60,10 +69,15 @@ align-items: flex-start;
       width: 100%;
     }
   }
+  
+  .mainContent {
+    padding: 0 24px;
+  }
 }
 
 @media (max-width: 768px) {
   .mainContent {
-    padding: 16px;
+    padding: 0 16px;
+    margin-top: 100px;
   }
 }
