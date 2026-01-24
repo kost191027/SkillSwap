@@ -1,10 +1,7 @@
-import React, { useState, useRef, useMemo, useEffect } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Icon } from '../icons';
 import styles from './Dropdown.module.scss';
-
-import categoryData from '../../../../public/db/category.json';
-import subcategoryData from '../../../../public/db/subcategories.json';
-import skillData from '../../../../public/db/skills.json';
+import type { Category, Subcategory, Skill } from './types';
 
 export interface DropdownOption {
   value: string;
@@ -40,48 +37,88 @@ const Dropdown: React.FC<DropdownProps> = ({
   const [inputValue, setInputValue] = useState('');
   const dropdownRef = useRef<HTMLDivElement>(null);
 
-  const internalOptions = useMemo<DropdownOption[]>(() => {
+  const [internalOptions, setInternalOptions] = useState<DropdownOption[]>([]);
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
     if (!optionsFromJSON) {
-      return options;
+      setInternalOptions(options);
     }
+  }, [options, optionsFromJSON]);
 
-    let sourceData: any[] = [];
-    let filtered: any[] = [];
+  useEffect(() => {
+    if (optionsFromJSON === undefined) return;
 
-    switch (optionsFromJSON) {
-      case 'category':
-        sourceData = categoryData;
-        filtered = sourceData;
-        break;
+    let isCancelled = false;
 
-      case 'subcategory':
-        sourceData = subcategoryData;
-        if (optionsFromJSONFilterId !== undefined) {
-          filtered = sourceData.filter((item) => item.categoryId === optionsFromJSONFilterId);
-        } else {
-          filtered = [];
+    const loadOptions = async () => {
+      setLoading(true);
+      try {
+        let url = '';
+        switch (optionsFromJSON) {
+          case 'category':
+            url = '/db/category.json';
+            break;
+          case 'subcategory':
+            url = '/db/subcategories.json';
+            break;
+          case 'skill':
+            url = '/db/skills.json';
+            break;
+          default:
+            setInternalOptions([]);
+            return;
         }
-        break;
 
-      case 'skill':
-        sourceData = skillData;
-        // Если фильтр не задан — НЕ показываем ничего
-        if (optionsFromJSONFilterId !== undefined) {
-          filtered = sourceData.filter((item) => item.subcategoryId === optionsFromJSONFilterId);
-        } else {
-          filtered = [];
+        const res = await fetch(url);
+        const data = await res.json();
+
+        let filtered: (Category | Subcategory | Skill)[] = [];
+
+        if (optionsFromJSON === 'category') {
+          filtered = data as Category[];
+        } else if (optionsFromJSON === 'subcategory') {
+          const subcategories = data as Subcategory[];
+          filtered =
+            optionsFromJSONFilterId !== undefined
+              ? subcategories.filter((item) => item.categoryId === optionsFromJSONFilterId)
+              : [];
+        } else if (optionsFromJSON === 'skill') {
+          const skills = data as Skill[];
+          filtered =
+            optionsFromJSONFilterId !== undefined
+              ? skills.filter((item) => item.subcategoryId === optionsFromJSONFilterId)
+              : [];
         }
-        break;
 
-      default:
-        filtered = [];
-    }
+        if (!isCancelled) {
+          setInternalOptions(
+            filtered.map((item) => ({
+              value: String(item.id),
+              label: item.name,
+            }))
+          );
+        }
+      } catch (err) {
+        console.error('Failed to load dropdown options:', err);
+        if (!isCancelled) setInternalOptions([]);
+      } finally {
+        if (!isCancelled) setLoading(false);
+      }
+    };
 
-    return filtered.map((item) => ({
-      value: String(item.id),
-      label: item.name,
-    }));
-  }, [optionsFromJSON, optionsFromJSONFilterId, options]);
+    loadOptions().catch((error) => {
+      console.error('Unexpected error in loadOptions:', error);
+      if (!isCancelled) {
+        setInternalOptions([]);
+        setLoading(false);
+      }
+    });
+
+    return () => {
+      isCancelled = true;
+    };
+  }, [optionsFromJSON, optionsFromJSONFilterId]);
 
   const selectedOption = internalOptions.find((opt) => opt.value === value);
   const filteredOptions = isSearchable
@@ -178,7 +215,9 @@ const Dropdown: React.FC<DropdownProps> = ({
       {isOpen && (
         <div className={`${styles.menu} ${styles.isOpen}`}>
           <div className={styles.options}>
-            {filteredOptions.length > 0 ? (
+            {loading ? (
+              <div className={styles.loading}>Загрузка...</div>
+            ) : filteredOptions.length > 0 ? (
               filteredOptions.map((option) => (
                 <div
                   key={option.value}
