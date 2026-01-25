@@ -5,10 +5,12 @@ import {
   useSelector as selectorHook,
 } from 'react-redux';
 import { categoryReducer } from '../../entities/category/model';
+import { skillReducer } from '../../entities/skills/model';
 
 const store = configureStore({
   reducer: {
     category: categoryReducer,
+    skills: skillReducer,
   },
 });
 
