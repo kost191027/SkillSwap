@@ -24,6 +24,7 @@ const mockUser = {
       name: 'Александр',
       location: 'Белгород',
       age: '34 года',
+      greeting: '',
       skillCanTeach: {
         id: 1,
         name: 'Создание веб-приложений на Vue.js 3',
