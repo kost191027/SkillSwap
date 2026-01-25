@@ -23,7 +23,8 @@ const mockUserData: User = {
     liked: 10,
     skillCanTeach: { id: 1, name: 'React', description: '', subcategoryId: 1 },
     images: [],
-    subcategoriesWantToLearn: []
+    subcategoriesWantToLearn: [],
+    greeting: 'Привет, я Иван!'
 };
 
 const meta: Meta<typeof Profile> = {

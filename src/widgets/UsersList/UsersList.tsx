@@ -47,7 +47,7 @@ export default function UsersList({
     likes: {
       actionLabel: undefined,
       limit: 4, // 4 карточки
-      showButton: false, // с кнопкой
+      showButton: false, // БЕЗ кнопки
     },
     popular: {
       actionLabel: 'Смотреть все',

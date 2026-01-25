@@ -1,1 +1,1 @@
-export * from './UserExchanges';
+export { default as UserExchanges } from './UserExchanges';
