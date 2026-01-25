@@ -36,6 +36,7 @@ export interface User {
   // TODO - обновить users.json либо вернуть как было, но тогда информация будет дублироваться в CardSkill.tsx и SkillDescription
   greeting: string;
   liked: number;
+  likedUserIds: number[];
   skillCanTeach: Skill;
   images: string[];
   subcategoriesWantToLearn: Subcategory[];
