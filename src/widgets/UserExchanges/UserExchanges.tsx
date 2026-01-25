@@ -1,4 +1,3 @@
-// widgets/UserExchanges/UserExchanges.tsx
 import React, { useState } from 'react';
 import { Button } from '../../shared/ui/button';
 import { Icon } from '../../shared/ui/icons';
@@ -45,7 +44,7 @@ export const UserExchanges = () => {
       partnerAvatar: 'https://i.pravatar.cc/150?img=7',
       status: 'completed',
       dateStarted: '2024-02-10',
-      dateEnded: '2024-03-10', // Здесь есть dateEnded
+      dateEnded: '2024-03-10',
       type: 'teaching',
     },
   ];

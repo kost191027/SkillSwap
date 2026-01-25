@@ -1,4 +1,3 @@
-// widgets/UserExchanges/UserExchanges.stories.tsx
 import type { Meta, StoryObj } from '@storybook/react';
 import UserExchanges from './UserExchanges';
 import React from 'react';
@@ -14,7 +13,7 @@ const meta: Meta<typeof UserExchanges> = {
 export default meta;
 type Story = StoryObj<typeof UserExchanges>;
 
-// Основная история с демо данными (как сейчас)
+// Основная история с демо данными
 export const Default: Story = {
   name: 'Демо данные (активные + история)',
   render: () => (
