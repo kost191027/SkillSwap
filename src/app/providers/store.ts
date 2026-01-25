@@ -5,10 +5,12 @@ import {
   useSelector as selectorHook,
 } from 'react-redux';
 import { categoryReducer } from '../../entities/category/model';
+import { userReducer } from '../../entities/user/model';
 
 const store = configureStore({
   reducer: {
     category: categoryReducer,
+    users: userReducer
   },
 });
 
