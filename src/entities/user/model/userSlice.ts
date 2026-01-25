@@ -67,7 +67,9 @@ export const userSlice = createSlice({
       Object.assign(user, changes);
     },
 
-    // лайки: добавляем/убираем targetUserId из likedUserIds текущего пользователя
+    // лайки:
+    // - добавляем/убираем targetUserId из likedUserIds текущего пользователя
+    // - обновляем счетчик лайков
     toggleLike: (state, action: PayloadAction<ToggleLikePayload>) => {
       const { currentUserId, targetUserId } = action.payload;
 
@@ -75,13 +77,25 @@ export const userSlice = createSlice({
       if (currentUserId === targetUserId) return;
 
       const currentUser = state.users.find(u => u.id === currentUserId);
-      if (!currentUser) return;
+      const targetUser = state.users.find(u => u.id === targetUserId);
+
+      // если кого-то не нашли — выходим
+      if (!currentUser || !targetUser) return;
 
       const hasLike = currentUser.likedUserIds.includes(targetUserId);
 
-      currentUser.likedUserIds = hasLike
-        ? currentUser.likedUserIds.filter(id => id !== targetUserId)
-        : [...currentUser.likedUserIds, targetUserId];
+      if (hasLike) {
+        // убираем лайк
+        currentUser.likedUserIds =
+          currentUser.likedUserIds.filter(id => id !== targetUserId);
+
+        // уменьшаем счётчик лайков, но не ниже 0
+        targetUser.liked = Math.max(0, targetUser.liked - 1);
+      } else {
+        // добавляем лайк
+        currentUser.likedUserIds.push(targetUserId);
+        targetUser.liked += 1;
+      }
     },
   },
   extraReducers: builder => {
