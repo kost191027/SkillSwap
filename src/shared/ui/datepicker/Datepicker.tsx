@@ -8,17 +8,21 @@ export interface DatepickerProps {
   onChange?: (date: Date | null) => void;
   label?: string;
   placeholder?: string;
-  className?: string;
   disabled?: boolean;
+  error?: string;
+  onBlur?: () => void;
+  className?: string;
 }
 
 const Datepicker: React.FC<DatepickerProps> = ({
   value,
   onChange,
+  onBlur,
   label,
   placeholder = 'Выберите дату',
   className = '',
   disabled = false,
+  error,
 }) => {
   const inputRef = useRef<HTMLInputElement>(null);
   const pickerRef = useRef<HTMLDivElement>(null);
@@ -57,7 +61,6 @@ const Datepicker: React.FC<DatepickerProps> = ({
       setCurrentYear(value.getFullYear());
     }
   }, [value]);
-
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (
@@ -65,12 +68,15 @@ const Datepicker: React.FC<DatepickerProps> = ({
         !pickerRef.current.contains(event.target as Node) &&
         inputRef.current !== event.target
       ) {
+        if (isOpen) {
+          onBlur?.();
+        }
         setIsOpen(false);
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
+  }, [isOpen, onBlur]);
 
   const formatDateForInput = (date: Date | null | undefined): string => {
     if (!date) return '';
@@ -128,6 +134,7 @@ const Datepicker: React.FC<DatepickerProps> = ({
       onChange(tempDate);
     }
     setIsOpen(false);
+    onBlur?.();
     if (inputRef.current) {
       inputRef.current.blur();
     }
@@ -136,6 +143,7 @@ const Datepicker: React.FC<DatepickerProps> = ({
   const handleCancel = () => {
     setTempDate(value || null);
     setIsOpen(false);
+    onBlur?.();
     if (inputRef.current) {
       inputRef.current.blur();
     }
@@ -157,12 +165,13 @@ const Datepicker: React.FC<DatepickerProps> = ({
 
   const handleIconClick = () => {
     if (!disabled) {
-      setIsOpen(!isOpen);
       if (isOpen) {
+        onBlur?.();
         inputRef.current?.blur();
       } else {
         inputRef.current?.focus();
       }
+      setIsOpen(!isOpen);
     }
   };
 
@@ -172,7 +181,7 @@ const Datepicker: React.FC<DatepickerProps> = ({
     <div className={`${styles.datepicker} ${className}`} ref={pickerRef}>
       {label && <label className={styles.label}>{label}</label>}
       <div
-        className={`${styles.inputWrapper} ${disabled ? styles.disabled : ''}`}
+        className={`${styles.inputWrapper} ${disabled ? styles.disabled : ''} ${error ? styles.error : ''}`}
         onClick={handleInputFocus}
       >
         <input
@@ -187,6 +196,7 @@ const Datepicker: React.FC<DatepickerProps> = ({
         />
         <Icon name='calendar' className={styles.calendarIcon} onClick={handleIconClick} />
       </div>
+      {error && <span className={styles.errorText}>{error}</span>}
 
       {isOpen && (
         <div className={styles.calendar}>

@@ -4,7 +4,6 @@ import type { ComponentProps } from 'react';
 
 type Story = StoryObj<ComponentProps<typeof CardFirstStepRegistration>>;
 
-
 export default {
   title: 'components/CardFirstStepRegistration',
   component: CardFirstStepRegistration,
@@ -27,7 +26,6 @@ export default {
     },
   },
 } as Meta<ComponentProps<typeof CardFirstStepRegistration>>;
-
 
 // Базовый сценарий: пустая форма
 export const EmptyForm: Story = {

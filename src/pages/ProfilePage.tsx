@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { ProfilePageUI } from "./profile/ProfilePageUI";
-import { getUsers } from "../api";
-import type { User } from "../api/types";
+import { ProfilePageUI } from './profile/ProfilePageUI';
+import { getUsers } from '../api';
+import type { User } from '../api/types';
 
-const headerOnSearchChange = () => { };
-const headerOnCompactActionClick = () => { };
-const headerOnLogout = () => { };
+const headerOnSearchChange = () => {};
+const headerOnCompactActionClick = () => {};
+const headerOnLogout = () => {};
 
 const ProfilePage = () => {
   const [userData, setUserData] = useState<User | null>(null);
@@ -18,7 +18,7 @@ const ProfilePage = () => {
           setUserData(users[0]);
         }
       } catch (error) {
-        console.error("Failed to fetch users", error);
+        console.error('Failed to fetch users', error);
       }
     };
     fetchData();

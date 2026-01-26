@@ -11,8 +11,8 @@
   color: var(--color-text);
   font-family: var(--font-roboto), sans-serif;
   font-variation-settings:
-          'wght' 400,
-          'wdth' 100;
+    'wght' 400,
+    'wdth' 100;
 }
 
 .input {
@@ -27,8 +27,8 @@
   font-size: 1rem;
   font-family: var(--font-roboto), sans-serif;
   font-variation-settings:
-          'wght' 400,
-          'wdth' 100;
+    'wght' 400,
+    'wdth' 100;
   outline: none;
   resize: none;
 
@@ -53,4 +53,14 @@
   &::-webkit-scrollbar-button {
     display: none;
   }
+
+  &.error {
+    border-color: #ff4d4f;
+  }
+}
+
+.errorText {
+  color: #ff4d4f;
+  font-size: 12px;
+  margin-top: 2px;
 }

@@ -1,7 +1,7 @@
 .dropdown {
   position: relative;
   width: 100%;
-  max-width: 400px;
+  max-width: 100%;
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
@@ -33,6 +33,16 @@
   &.isOpen {
     z-index: 4;
   }
+
+  &.error {
+    border-color: #ff4d4f;
+  }
+}
+
+.errorText {
+  color: #ff4d4f;
+  font-size: 12px;
+  margin-top: 2px;
 }
 
 .input,
@@ -138,9 +148,6 @@
   &::-webkit-scrollbar-button {
     display: none;
   }
-
-  //scrollbar-width: thin;
-  //scrollbar-color: var(--color-disabled) transparent;
 }
 
 .option {

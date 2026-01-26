@@ -1,7 +1,6 @@
-import { MainPageView } from "./MainPage/MainPageView";
+import { MainPageView } from './MainPage/MainPageView';
 
 const MainPage = () => {
-return(
-<MainPageView/>
-)};
+  return <MainPageView />;
+};
 export default MainPage;

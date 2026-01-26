@@ -24,6 +24,9 @@ interface LoginPageViewProps {
   formData: LoginFormData;
   errors?: LoginErrors;
 
+  isValid?: boolean;
+  onBlur?: (name: keyof LoginFormData) => void;
+
   onLogoClick?: () => void;
   onClose?: () => void;
 
@@ -35,6 +38,8 @@ interface LoginPageViewProps {
 export const LoginPageView: React.FC<LoginPageViewProps> = ({
   formData,
   errors,
+  isValid,
+  onBlur,
   onLogoClick,
   onClose,
   onChange,
@@ -46,19 +51,19 @@ export const LoginPageView: React.FC<LoginPageViewProps> = ({
       <HeaderLogin onLogoClick={onLogoClick} onClose={onClose} />
 
       <div className={styles.pageTitle}>
-       <Text variant="h2">Вход</Text>
+        <Text variant='h2'>Вход</Text>
       </div>
 
       <div className={styles.contentWrapper}>
         <div className={styles.card}>
           <div className={styles.formContainer}>
-            <Button variant="secondary" size="full" type="button" className={styles.socialButton}>
-              <img src={googleIcon} alt="Google logo" className={styles.socialIcon} />
+            <Button variant='secondary' size='full' type='button' className={styles.socialButton}>
+              <img src={googleIcon} alt='Google logo' className={styles.socialIcon} />
               Продолжить с Google
             </Button>
 
-            <Button variant="secondary" size="full" type="button" className={styles.socialButton}>
-              <img src={appleIcon} alt="Apple logo" className={styles.socialIcon} />
+            <Button variant='secondary' size='full' type='button' className={styles.socialButton}>
+              <img src={appleIcon} alt='Apple logo' className={styles.socialIcon} />
               Продолжить с Apple
             </Button>
 
@@ -68,39 +73,40 @@ export const LoginPageView: React.FC<LoginPageViewProps> = ({
 
             <div className={styles.field}>
               <TextInput
-                type="text"
-                label="Email"
-                placeholder="Введите email"
+                type='text'
+                label='Email'
+                placeholder='Введите email'
                 value={formData.email || ''}
                 onChange={(value: string) => onChange({ ...formData, email: value })}
-                className={errors?.email ? styles.errorInput : ''}
-                aria-invalid={Boolean(errors?.email)}
+                onBlur={() => onBlur?.('email')}
+                error={errors?.email}
               />
-              {errors?.email && <span className={styles.errorMessage}>{errors.email}</span>}
             </div>
 
             <div className={styles.field}>
               <TextInput
-                label="Пароль"
-                placeholder="Введите ваш пароль"
-                type="password"
+                label='Пароль'
+                placeholder='Введите ваш пароль'
+                type='password'
                 value={formData.password || ''}
                 onChange={(value: string) => onChange({ ...formData, password: value })}
+                onBlur={() => onBlur?.('password')}
                 error={errors?.password || errors?.common}
               />
             </div>
 
             <Button
-              variant="primary"
-              size="full"
-              type="button"
+              variant='primary'
+              size='full'
+              type='button'
               onClick={onSubmit}
               className={styles.loginButton}
+              disabled={!isValid}
             >
               Войти
             </Button>
 
-            <button type="button" className={styles.registerLink} onClick={onRegisterClick}>
+            <button type='button' className={styles.registerLink} onClick={onRegisterClick}>
               Зарегистрироваться
             </button>
           </div>
@@ -115,10 +121,10 @@ export const LoginPageView: React.FC<LoginPageViewProps> = ({
                 width: 300,
                 height: 300,
               }}
-              title="С возвращением в SkillSwap!"
-              description="Обменивайтесь знаниями и навыками с другими людьми"
-              align="center"
-              spacing="normal"
+              title='С возвращением в SkillSwap!'
+              description='Обменивайтесь знаниями и навыками с другими людьми'
+              align='center'
+              spacing='normal'
             />
           </div>
         </div>

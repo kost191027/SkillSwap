@@ -1,10 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { RegisterStepOne } from './RegisterStepOne';
 
-
 // Тип пропсов для стори
 type Story = StoryObj<typeof RegisterStepOne>;
-
 
 const meta: Meta<typeof RegisterStepOne> = {
   title: 'Pages/RegisterStepOne',

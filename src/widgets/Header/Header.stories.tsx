@@ -3,7 +3,6 @@ import Header from './Header';
 import { MemoryRouter } from 'react-router-dom';
 import { useState } from 'react';
 
-
 const meta: Meta<typeof Header> = {
   title: 'Widgets/Header',
   component: Header,

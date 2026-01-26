@@ -1,48 +1,47 @@
 .registrationForm {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    font-weight: var(--font-weight-regular);
-    font-size: var(--font-size-text,16px);
-    color: var(--text-color);
-    width: 100%;
-    max-width: 400px; /* ДОБАВЬТЕ ЭТО */
-  }
-  
-  .inputGroup {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-weight: var(--font-weight-regular);
-      color: var(--text-color);
-      width: 100%; /* ДОБАВЬТЕ ЭТО */
-  }
-  
-  .actions {
-      display: flex;
-      justify-content: space-between;
-      margin-top: 10px;
-      width: 100%; /* ДОБАВЬТЕ ЭТО */
-      max-width: 400px; /* ДОБАВИТЬ ЭТУ СТРОКУ */
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-text, 16px);
+  color: var(--text-color);
+  width: 100%;
+  max-width: 400px; /* ДОБАВЬТЕ ЭТО */
+}
 
-  }
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-weight: var(--font-weight-regular);
+  color: var(--text-color);
+  width: 100%; /* ДОБАВЬТЕ ЭТО */
+}
 
-  .errorMessage {
-    color: #ff4d4f;
-    font-size: 12px;
-    line-height: 1.3;
-  }
+.actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  width: 100%; /* ДОБАВЬТЕ ЭТО */
+  max-width: 400px; /* ДОБАВИТЬ ЭТУ СТРОКУ */
+}
 
-  .primaryAction {
-    background-color: #abd27a;
-    border-color: #abd27a;
-    color: #253017;
-  }
+.errorMessage {
+  color: #ff4d4f;
+  font-size: 12px;
+  line-height: 1.3;
+}
 
-  .primaryAction:not([disabled]):hover {
-    background-color: #deebc5;
-    border-color: #deebc5;
-  }
+.primaryAction {
+  background-color: #abd27a;
+  border-color: #abd27a;
+  color: #253017;
+}
+
+.primaryAction:not([disabled]):hover {
+  background-color: #deebc5;
+  border-color: #deebc5;
+}
 
 .buttonContainer {
   display: grid;

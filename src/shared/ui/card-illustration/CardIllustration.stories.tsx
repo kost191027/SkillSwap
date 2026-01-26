@@ -111,8 +111,8 @@ export const WithoutDimensions: Story = {
   args: {
     ...Default.args,
     image: {
-      src: '/src/shared/assets/light-bulb.png',    
-      alt: 'Иллюстрация: идея',   
+      src: '/src/shared/assets/light-bulb.png',
+      alt: 'Иллюстрация: идея',
       width: undefined,
       height: undefined,
     },

@@ -30,10 +30,7 @@ const StepsIndicator: React.FC<StepsProps> = ({
   inactiveFill,
 }) => {
   // Генерируем массив номеров шагов
-  const stepNumbers = Array.from(
-    { length: totalSteps },
-    (_, idx) => idx + 1
-  );
+  const stepNumbers = Array.from({ length: totalSteps }, (_, idx) => idx + 1);
 
   // Нормализуем текущий шаг: min=1, max=totalSteps
   const normalizedStep = Math.max(1, Math.min(current, totalSteps));
@@ -45,10 +42,7 @@ const StepsIndicator: React.FC<StepsProps> = ({
   };
 
   return (
-    <div
-      className={`${styles.rootWrapper} ${customClass}`}
-      style={styleProps}
-    >
+    <div className={`${styles.rootWrapper} ${customClass}`} style={styleProps}>
       {/* Текстовая метка текущего прогресса */}
       <div className={styles.stepLabel}>
         Шаг {normalizedStep} из {totalSteps}
@@ -57,7 +51,7 @@ const StepsIndicator: React.FC<StepsProps> = ({
       {/* Контейнер со шкалой шагов */}
       <div
         className={styles.progressContainer}
-        role="progressbar"
+        role='progressbar'
         aria-label={`Текущий шаг ${normalizedStep} из ${totalSteps}`}
         aria-valuenow={normalizedStep}
         aria-valuemin={1}

@@ -5,13 +5,10 @@ import { getUsers } from '../../../api/';
 import type { User } from '../../../api/types';
 
 // ---------- THUNK ----------
-export const getUsersThunk = createAsyncThunk<User[]>(
-  'users/fetchAll',
-  async () => {
-    const users = await getUsers();
-    return users;
-  }
-);
+export const getUsersThunk = createAsyncThunk<User[]>('users/fetchAll', async () => {
+  const users = await getUsers();
+  return users;
+});
 
 // ---------- TYPES ----------
 export interface ToggleLikePayload {
@@ -28,13 +25,20 @@ export type UpdateUserPayload = {
 
 export interface UserState {
   users: User[];
+  currentUser: User | null;
   nextUserId: number;
   isLoading: boolean;
   error: string | null;
 }
 
+const getStoredUser = (): User | null => {
+  const user = localStorage.getItem('currentUser');
+  return user ? JSON.parse(user) : null;
+};
+
 const initialState: UserState = {
   users: [],
+  currentUser: getStoredUser(),
   nextUserId: 51,
   isLoading: false,
   error: null,
@@ -58,47 +62,61 @@ export const userSlice = createSlice({
       state.nextUserId += 1;
     },
 
+    // Базовые экшены для управления состоянием (валидация/авторизация)
+    setCurrentUser: (state, action: PayloadAction<User | null>) => {
+      state.currentUser = action.payload;
+      if (action.payload) {
+        localStorage.setItem('currentUser', JSON.stringify(action.payload));
+      } else {
+        localStorage.removeItem('currentUser');
+      }
+    },
+
+    setError: (state, action: PayloadAction<string | null>) => {
+      state.error = action.payload;
+    },
+
     // редактирование: обновляем поля
     updateUser: (state, action: PayloadAction<UpdateUserPayload>) => {
       const { id, changes } = action.payload;
-      const user = state.users.find(u => u.id === id);
+      const user = state.users.find((u) => u.id === id);
       if (!user) return;
 
       Object.assign(user, changes);
+      if (state.currentUser?.id === id) {
+        state.currentUser = { ...user };
+        localStorage.setItem('currentUser', JSON.stringify(state.currentUser));
+      }
     },
 
-    // лайки:
-    // - добавляем/убираем targetUserId из likedUserIds текущего пользователя
-    // - обновляем счетчик лайков
+    // лайки
     toggleLike: (state, action: PayloadAction<ToggleLikePayload>) => {
       const { currentUserId, targetUserId } = action.payload;
-
-      // запрет лайкать самого себя
       if (currentUserId === targetUserId) return;
 
-      const currentUser = state.users.find(u => u.id === currentUserId);
-      const targetUser = state.users.find(u => u.id === targetUserId);
+      const currentUser = state.users.find((u) => u.id === currentUserId);
+      const targetUser = state.users.find((u) => u.id === targetUserId);
 
-      // если кого-то не нашли — выходим
       if (!currentUser || !targetUser) return;
 
-      const hasLike = currentUser.likedUserIds.includes(targetUserId);
+      const hasLike = currentUser.likedUserIds?.includes(targetUserId);
 
       if (hasLike) {
-        // убираем лайк
-        currentUser.likedUserIds =
-          currentUser.likedUserIds.filter(id => id !== targetUserId);
-
-        // уменьшаем счётчик лайков, но не ниже 0
-        targetUser.liked = Math.max(0, targetUser.liked - 1);
+        currentUser.likedUserIds = currentUser.likedUserIds?.filter((id) => id !== targetUserId);
+        targetUser.liked = Math.max(0, (targetUser.liked ?? 0) - 1);
       } else {
-        // добавляем лайк
+        if (!currentUser.likedUserIds) currentUser.likedUserIds = [];
         currentUser.likedUserIds.push(targetUserId);
-        targetUser.liked += 1;
+        targetUser.liked = (targetUser.liked ?? 0) + 1;
+      }
+
+      if (state.currentUser?.id === currentUserId) {
+        state.currentUser = { ...currentUser };
+        localStorage.setItem('currentUser', JSON.stringify(state.currentUser));
       }
     },
   },
-  extraReducers: builder => {
+  extraReducers: (builder) => {
     builder
       .addCase(getUsersThunk.pending, (state) => {
         state.isLoading = true;
@@ -107,8 +125,6 @@ export const userSlice = createSlice({
       .addCase(getUsersThunk.fulfilled, (state, action) => {
         state.isLoading = false;
         state.users = action.payload;
-
-        // вычисляем следующий id на основе загруженных пользователей
         const maxId = action.payload.reduce((max, u) => Math.max(max, u.id), 0);
         state.nextUserId = maxId + 1;
       })
@@ -119,5 +135,5 @@ export const userSlice = createSlice({
   },
 });
 
-export const { addUser, updateUser, toggleLike } = userSlice.actions;
+export const { addUser, updateUser, toggleLike, setCurrentUser, setError } = userSlice.actions;
 export default userSlice.reducer;

@@ -11,7 +11,7 @@ import { skillReducer } from '../../entities/skills/model';
 const store = configureStore({
   reducer: {
     category: categoryReducer,
-    users: userReducer
+    users: userReducer,
     skills: skillReducer,
   },
 });
