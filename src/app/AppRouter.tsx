@@ -12,7 +12,7 @@ import { UserRequests } from '../widgets/UserRequests';
 import { UserExchanges } from '../widgets/UserExchanges';
 import { UserFavorites } from '../widgets/UserFavorites';
 import { UserSkills } from '../widgets/UserSkills';
-
+import { ProtectedRoute } from './providers/ProtectedRoute';
 
 const AppRouter = () => (
   <BrowserRouter>
@@ -20,13 +20,20 @@ const AppRouter = () => (
       <Route path='/' element={<MainPage />} />
       <Route path='/login' element={<LoginPage />} />
       <Route path='/register' element={<RegisterPage />} />
-      <Route path='/profile' element={<ProfilePage />}>
-        <Route index element={<Navigate to="personal" replace />} />
-        <Route path="personal" element={<PersonalDataContainer />} />
-        <Route path="requests" element={<UserRequests />} />
-        <Route path="exchanges" element={<UserExchanges />} />
-        <Route path="favorites" element={<UserFavorites />} />
-        <Route path="skills" element={<UserSkills />} />
+      <Route
+        path='/profile'
+        element={
+          <ProtectedRoute>
+            <ProfilePage />
+          </ProtectedRoute>
+        }
+      >
+        <Route index element={<Navigate to='personal' replace />} />
+        <Route path='personal' element={<PersonalDataContainer />} />
+        <Route path='requests' element={<UserRequests />} />
+        <Route path='exchanges' element={<UserExchanges />} />
+        <Route path='favorites' element={<UserFavorites />} />
+        <Route path='skills' element={<UserSkills />} />
       </Route>
       <Route path='/favorites' element={<FavoritesPage />} />
       <Route path='/skill/:id' element={<SkillPage />} />
