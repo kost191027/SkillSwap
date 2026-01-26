@@ -3,11 +3,11 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { MemoryRouter, Routes, Route } from 'react-router-dom';
 import Profile from './Profile';
 
-import { PersonalDataContainer } from '../PersonalData';
+import { PersonalData } from '../PersonalData';
 import type { User } from '../../api/types';
-import { UserRequests } from '../UserRequests';
+import UserRequests from '../UserRequests';
 import { UserExchanges } from '../UserExchanges';
-import { UserFavorites } from '../UserFavorites';
+import UserFavorites from '../UserFavorites/ui/UserFavorites';
 import { UserSkills } from '../UserSkills';
 
 // Данные для демонстрации в Storybook
@@ -25,7 +25,32 @@ const mockUserData: User = {
   images: [],
   subcategoriesWantToLearn: [],
   greeting: 'Привет, я Иван!',
+  likedUserIds: [],
 };
+
+// Моковые данные для UserRequests
+const mockRequestItems = [
+  {
+    skill: {
+      id: 1,
+      name: 'Веб‑разработка',
+      description: 'Создание сайтов и приложений на React, TypeScript.',
+      category: 'IT',
+      subcategory: 'Frontend',
+      images: [
+        'https://placehold.co/324x324/4A90E2/FFFFFF?text=1',
+        'https://placehold.co/324x324/50C878/FFFFFF?text=2',
+      ],
+      userId: 1001,
+    },
+    isLiked: false,
+    onLike: () => console.log('Liked'),
+    onShare: () => console.log('Shared'),
+    onMoreDetails: () => console.log('Details'),
+    isOwner: false,
+    requestSent: true,
+  },
+];
 
 const meta: Meta<typeof Profile> = {
   title: 'Widgets/Profile',
@@ -48,10 +73,20 @@ const meta: Meta<typeof Profile> = {
               </div>
             }
           >
-            <Route path='personal' element={<PersonalDataContainer />} />
-            <Route path='requests' element={<UserRequests />} />
+            <Route path='personal' element={<PersonalData />} />
+            <Route path='requests' element={<UserRequests items={mockRequestItems} />} />
             <Route path='exchanges' element={<UserExchanges />} />
-            <Route path='favorites' element={<UserFavorites />} />
+            <Route
+              path='favorites'
+              element={
+                <UserFavorites
+                  users={[]}
+                  onRemove={function (_id: number): void {
+                    throw new Error('Function not implemented.');
+                  }}
+                />
+              }
+            />
             <Route path='skills' element={<UserSkills />} />
           </Route>
         </Routes>

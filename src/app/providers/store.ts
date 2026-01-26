@@ -4,15 +4,19 @@ import {
   useDispatch as dispatchHook,
   useSelector as selectorHook,
 } from 'react-redux';
+import { authReducer } from '../../features/auth';
 import { categoryReducer } from '../../entities/category/model';
 import { userReducer } from '../../entities/user/model';
 import { skillReducer } from '../../entities/skills/model';
+import { subcategoryReducer } from '../../entities/subcategory/model';
 
 const store = configureStore({
   reducer: {
     category: categoryReducer,
+    subcategory: subcategoryReducer,
     users: userReducer,
     skills: skillReducer,
+    auth: authReducer,
   },
 });
 

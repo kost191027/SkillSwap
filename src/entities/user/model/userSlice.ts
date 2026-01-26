@@ -6,26 +6,40 @@ import type { User } from '../../../api/types';
 
 // ---------- THUNK ----------
 export const getUsersThunk = createAsyncThunk<User[]>('users/fetchAll', async () => {
-  const users = await getUsers();
-  return users;
+  const data: User[] = await getUsers();
+  return data;
 });
 
 // ---------- TYPES ----------
+export type Credentials = {
+  id: number;
+  email: string;
+  password: string;
+};
+
+export type NewUserPayload = {
+  profile: Omit<User, 'id' | 'liked' | 'likedUserIds'>;
+  email: string;
+  password: string;
+};
+
+export type UpdateUserPayload = {
+  id: number;
+  changes: Partial<Omit<User, 'id' | 'liked' | 'likedUserIds'>> & {
+    email?: string;
+    password?: string;
+  };
+};
+
 export interface ToggleLikePayload {
   currentUserId: number;
   targetUserId: number;
 }
 
-export type NewUserPayload = Omit<User, 'id' | 'liked' | 'likedUserIds'>;
-
-export type UpdateUserPayload = {
-  id: number;
-  changes: Partial<Omit<User, 'id' | 'liked' | 'likedUserIds'>>;
-};
-
 export interface UserState {
   users: User[];
   currentUser: User | null;
+  credentialsByEmail: Record<string, Credentials>;
   nextUserId: number;
   isLoading: boolean;
   error: string | null;
@@ -39,6 +53,7 @@ const getStoredUser = (): User | null => {
 const initialState: UserState = {
   users: [],
   currentUser: getStoredUser(),
+  credentialsByEmail: {},
   nextUserId: 51,
   isLoading: false,
   error: null,
@@ -49,16 +64,27 @@ export const userSlice = createSlice({
   name: 'users',
   initialState,
   reducers: {
-    // регистрация: добавляем нового пользователя
+    // регистрация: добавляем нового пользователя + сохраняем креденшалы
     addUser: (state, action: PayloadAction<NewUserPayload>) => {
+      const { profile, email, password } = action.payload;
+
+      // email должен быть уникальным
+      if (state.credentialsByEmail[email]) {
+        state.error = 'Пользователь с таким email уже существует';
+        return;
+      }
+
+      const id = state.nextUserId;
+
       const newUser: User = {
-        id: state.nextUserId,
-        ...action.payload,
+        id,
+        ...profile,
         liked: 0,
         likedUserIds: [],
       };
 
       state.users.push(newUser);
+      state.credentialsByEmail[email] = { id, email, password };
       state.nextUserId += 1;
     },
 
@@ -76,20 +102,59 @@ export const userSlice = createSlice({
       state.error = action.payload;
     },
 
-    // редактирование: обновляем поля
+    // редактирование: обновляем профильные поля + (опционально) email/password
     updateUser: (state, action: PayloadAction<UpdateUserPayload>) => {
       const { id, changes } = action.payload;
       const user = state.users.find((u) => u.id === id);
       if (!user) return;
 
-      Object.assign(user, changes);
+      // --- 1) обновляем профиль
+      const { email, password, ...profileChanges } = changes;
+      Object.assign(user, profileChanges);
+
+      // --- 2) обновляем креденшалы
+      if (email !== undefined || password !== undefined) {
+        // найдём текущие креды по userId
+        const currentEntry = Object.values(state.credentialsByEmail).find((c) => c.id === id);
+
+        // если кредов ещё нет — создадим запись, но email обязателен
+        if (!currentEntry) {
+          if (!email) return; // без email некуда класть
+          if (state.credentialsByEmail[email]) {
+            state.error = 'Пользователь с таким email уже существует';
+            return;
+          }
+          state.credentialsByEmail[email] = { id, email, password: password ?? '' };
+        } else {
+          const oldEmail = currentEntry.email;
+          const nextEmail = email ?? oldEmail;
+          const nextPassword = password ?? currentEntry.password;
+
+          // если меняем email — проверим уникальность
+          if (nextEmail !== oldEmail && state.credentialsByEmail[nextEmail]) {
+            state.error = 'Пользователь с таким email уже существует';
+            return;
+          }
+
+          // если email поменялся — переносим запись в новый ключ
+          if (nextEmail !== oldEmail) {
+            delete state.credentialsByEmail[oldEmail];
+            state.credentialsByEmail[nextEmail] = { id, email: nextEmail, password: nextPassword };
+          } else {
+            // иначе просто обновим пароль (и email оставим)
+            state.credentialsByEmail[oldEmail] = { id, email: oldEmail, password: nextPassword };
+          }
+        }
+      }
+
+      // Если обновили текущего юзера, обновляем его и в currentUser
       if (state.currentUser?.id === id) {
         state.currentUser = { ...user };
         localStorage.setItem('currentUser', JSON.stringify(state.currentUser));
       }
     },
 
-    // лайки
+    // лайки + счетчик liked у targetUser
     toggleLike: (state, action: PayloadAction<ToggleLikePayload>) => {
       const { currentUserId, targetUserId } = action.payload;
       if (currentUserId === targetUserId) return;
@@ -102,10 +167,16 @@ export const userSlice = createSlice({
       const hasLike = currentUser.likedUserIds?.includes(targetUserId);
 
       if (hasLike) {
+        // убираем лайк
         currentUser.likedUserIds = currentUser.likedUserIds?.filter((id) => id !== targetUserId);
+
+        // уменьшаем счётчик лайков, но не ниже 0
         targetUser.liked = Math.max(0, (targetUser.liked ?? 0) - 1);
       } else {
-        if (!currentUser.likedUserIds) currentUser.likedUserIds = [];
+        // добавляем лайк
+        if (!currentUser.likedUserIds) {
+          currentUser.likedUserIds = [];
+        }
         currentUser.likedUserIds.push(targetUserId);
         targetUser.liked = (targetUser.liked ?? 0) + 1;
       }
@@ -114,6 +185,11 @@ export const userSlice = createSlice({
         state.currentUser = { ...currentUser };
         localStorage.setItem('currentUser', JSON.stringify(state.currentUser));
       }
+    },
+
+    // сбросить ошибку
+    clearUsersError: (state) => {
+      state.error = null;
     },
   },
   extraReducers: (builder) => {
@@ -124,8 +200,25 @@ export const userSlice = createSlice({
       })
       .addCase(getUsersThunk.fulfilled, (state, action) => {
         state.isLoading = false;
-        state.users = action.payload;
-        const maxId = action.payload.reduce((max, u) => Math.max(max, u.id), 0);
+
+        // 1) users: кладём профиль без email/password
+        const loaded = action.payload;
+        state.users = loaded.map(({ email, password, ...user }) => user);
+
+        // 2) credentialsByEmail: строим из загруженных данных
+        state.credentialsByEmail = {};
+        for (const u of loaded) {
+          if (u.email) {
+            state.credentialsByEmail[u.email] = {
+              id: u.id,
+              email: u.email,
+              password: u.password ?? '',
+            };
+          }
+        }
+
+        // 3) nextUserId
+        const maxId = state.users.reduce((max, u) => Math.max(max, u.id), 0);
         state.nextUserId = maxId + 1;
       })
       .addCase(getUsersThunk.rejected, (state, action) => {
@@ -135,5 +228,12 @@ export const userSlice = createSlice({
   },
 });
 
-export const { addUser, updateUser, toggleLike, setCurrentUser, setError } = userSlice.actions;
+export const {
+  addUser,
+  updateUser,
+  toggleLike,
+  setCurrentUser,
+  setError,
+  clearUsersError,
+} = userSlice.actions;
 export default userSlice.reducer;

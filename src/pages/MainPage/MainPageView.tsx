@@ -11,6 +11,7 @@ export type User = {
   name: string;
   location: string;
   age: string;
+  greeting: string,
   skillCanTeach: {
     id: number;
     name: string;

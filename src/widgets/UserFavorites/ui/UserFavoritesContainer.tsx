@@ -54,3 +54,5 @@ export const UserFavoritesContainer = () => {
 
   return <UserFavorites users={favorites} onRemove={handleRemove} />;
 };
+
+export default UserFavoritesContainer;

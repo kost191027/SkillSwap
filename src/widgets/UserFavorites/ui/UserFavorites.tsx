@@ -1,4 +1,4 @@
-import type React from 'react';
+import React from 'react';
 import { CardSkill } from '../../CardSkill/CardSkill';
 import type { User } from '../../../api/types';
 import { Button } from '../../../shared/ui/button';

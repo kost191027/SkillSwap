@@ -30,6 +30,8 @@ export interface User {
   dateOfBirth: string;
   age: string;
   gender: string;
+  email: string;
+  password: string
   about: string;
   email?: string;
   password?: string;
@@ -45,3 +47,6 @@ export interface User {
   images: string[];
   subcategoriesWantToLearn: Subcategory[];
 }
+
+// JSON содержит email/password, но в доменной модели User их нет
+//export type UserFromJson = User & { email: string; password: string };

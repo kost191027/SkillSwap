@@ -6,7 +6,7 @@ import styles from './Error404Page.module.css';
 
 export type ErrorType = 404 | 500;
 
-export interface Error404PageProps {
+export interface Error404PageUIProps {
   errorType: ErrorType;
   showHeader?: boolean;
   showFooter?: boolean;
@@ -17,7 +17,7 @@ export interface Error404PageProps {
   onRetry?: () => void;
 }
 
-export const Error404Page: React.FC<Error404PageProps> = ({
+export const Error404PageUI: React.FC<Error404PageUIProps> = ({
   errorType,
   showHeader = true,
   showFooter = true,

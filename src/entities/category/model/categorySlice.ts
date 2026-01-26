@@ -1,41 +1,43 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-//import categoriesData from '../../../../public/db/category.json';
-
-export interface Category {
-  id: number;
-  name: string;
-  color: string;
-}
+import type { Category } from '../../../api/types';
+import { getCategories } from '../../../api/';
 
 export interface СategoryState {
   categories: Category[];
+  isLoading: boolean;
   errorText: string;
 }
 
-const categoryInitialState: СategoryState = {
+const initialState: СategoryState = {
   categories: [],
+  isLoading: false,
   errorText: '',
 };
 
-export const getCategory = createAsyncThunk<Category[]>('category/getCaterory', async () => {
-  const response = await fetch('/db/category.json');
-  if (!response.ok) {
-    throw new Error('Ошибка при загрузке категорий');
+export const fetchCategories = createAsyncThunk<Category[]>(
+  'category/fetchCategories',
+  async () => {
+    const data: Category[] = await getCategories();
+    return data;
   }
-  const data: Category[] = await response.json();
-  return data;
-});
+);
 
 const categorySlice = createSlice({
   name: 'category',
-  initialState: categoryInitialState,
+  initialState,
   reducers: {},
   extraReducers(builder) {
     builder
-      .addCase(getCategory.fulfilled, (state, action) => {
+      .addCase(fetchCategories.pending, (state) => {
+        state.isLoading = true;
+        state.errorText = '';
+      })
+      .addCase(fetchCategories.fulfilled, (state, action) => {
+        state.isLoading = false;
         state.categories = action.payload;
       })
-      .addCase(getCategory.rejected, (state, action) => {
+      .addCase(fetchCategories.rejected, (state, action) => {
+        state.isLoading = false;
         state.errorText = action.error.message || 'Ошибка при загрузке категорий';
       });
   },
