@@ -31,7 +31,7 @@ export interface User {
   age: string;
   gender: string;
   email: string;
-  password: string
+  password: string;
   about: string;
   email?: string;
   password?: string;
