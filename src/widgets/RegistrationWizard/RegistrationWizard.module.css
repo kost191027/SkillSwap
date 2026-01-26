@@ -1,0 +1,61 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 24px;
+  box-sizing: border-box;
+	background-color: #F9FAF7;
+}
+
+.stepsContainer {
+  margin: 24px auto;
+  text-align: center;
+}
+
+.contentWrapper {
+  display: flex;
+  justify-content: center;      /* Центрируем по горизонтали */
+  align-items: center;         /* Центрируем по вертикали */
+  gap: 24px;
+  margin-top: 32px;
+  width: 1136px;               /* Фиксированная ширина контейнера */
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.formBlock,
+.illustrationBlock {
+  flex: 1;                     /* Даём обоим блокам равную гибкость */
+  max-width: 556px;         /* Максимальная ширина каждого блока */
+  display: flex;
+  justify-content: center;   /* Центрируем содержимое по горизонтали */
+  align-items: center;      /* Центрируем содержимое по вертикали */
+  height: 692px;            /* Фиксированная высота */
+	background-color: #fff;
+}
+
+.illustrationBlock {
+  padding-left: 60px;
+  padding-right: 60px;
+}
+
+/* Адаптивность: на мобильных устройствах делаем блоки полноширинными */
+@media (max-width: 1180px) {
+  .contentWrapper {
+    flex-direction: column;
+    align-items: stretch;     /* На мобильных — растягиваем на всю ширину */
+  }
+  
+  .formBlock,
+  .illustrationBlock {
+    width: 100%;
+    max-width: none;
+    height: auto;             /* Высота подстраивается под контент */
+    padding: 16px;
+  }
+
+	.illustrationBlock {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
