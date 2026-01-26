@@ -12,7 +12,7 @@ import {
 } from '../entities/user/model/selectors';
 
 /**
- * Страница входа. 
+ * Страница входа.
  * Реализует валидацию полей и проверку существования пользователя в Сторе.
  */
 const LoginPage = () => {
@@ -78,7 +78,7 @@ const LoginPage = () => {
         if (data.email !== values.email) handleChange('email', data.email);
         if (data.password !== values.password) handleChange('password', data.password);
       }}
-      onBlur={(field) => handleBlur(field as keyof LoginFormData)}
+      onBlur={(field) => handleBlur(field)}
       onSubmit={() => handleSubmit(handleLogin)}
       onLogoClick={() => navigate('/')}
       onClose={() => navigate('/')}

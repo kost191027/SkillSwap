@@ -203,7 +203,8 @@ export const userSlice = createSlice({
 
         // 1) users: кладём профиль без email/password
         const loaded = action.payload;
-        state.users = loaded.map(({ email, password, ...user }) => user);
+        state.users = loaded.map(({ email: _email, password: _password, ...user }) => user);
+
 
         // 2) credentialsByEmail: строим из загруженных данных
         state.credentialsByEmail = {};
@@ -228,12 +229,6 @@ export const userSlice = createSlice({
   },
 });
 
-export const {
-  addUser,
-  updateUser,
-  toggleLike,
-  setCurrentUser,
-  setError,
-  clearUsersError,
-} = userSlice.actions;
+export const { addUser, updateUser, toggleLike, setCurrentUser, setError, clearUsersError } =
+  userSlice.actions;
 export default userSlice.reducer;
