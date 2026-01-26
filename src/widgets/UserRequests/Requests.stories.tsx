@@ -1,11 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import React from 'react';
 
-import Requests from './Requests';
-import SkillDescription from '../SkillDescription/SkillDescription';
+import UserRequests from './UserRequests';
 import type { SkillDescriptionProps } from '../SkillDescription/SkillDescription';
 import type { SkillType } from '../SkillDescription/SkillDescription';
-
 
 // Базовый набор изображений
 const baseImages = [
@@ -103,9 +101,9 @@ const sentRequestItems: SkillDescriptionProps[] = [
 ];
 
 //Метаданные компонента
-const meta: Meta<typeof Requests> = {
-  title: 'widgets/Requests',
-  component: Requests,
+const meta: Meta<typeof UserRequests> = {
+  title: 'widgets/UserRequests',
+  component: UserRequests,
   decorators: [
     (Story) => (
       <div style={{ width: '1020px', margin: '0 auto' }}>
@@ -118,7 +116,7 @@ const meta: Meta<typeof Requests> = {
 export default meta;
 
 //История: список карточек с requestSent=true и вертикальным скроллом
-export const RequestSent: StoryObj<typeof Requests> = {
+export const RequestSent: StoryObj<typeof UserRequests> = {
   render: () => (
     <div
       style={{
@@ -130,10 +128,10 @@ export const RequestSent: StoryObj<typeof Requests> = {
         padding: '8px',
         boxSizing: 'border-box',
         display: 'flex',
-        flexDirection: 'column', 
+        flexDirection: 'column',
       }}
     >
-      <Requests items={sentRequestItems} />
+      <UserRequests items={sentRequestItems} />
     </div>
   ),
   name: 'Обмен предложен (вертикальный скроллинг)',

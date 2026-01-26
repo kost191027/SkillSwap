@@ -1,1 +1,1 @@
-export * from './UserSkills';
+export { default as UserSkills } from './UserSkills';
