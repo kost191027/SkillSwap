@@ -22,10 +22,15 @@ export const getCategories = async (): Promise< Category[]> => {
     return data.categories;
 };
 
+// export const getSubcategories = async (): Promise<Subcategory[]> => {
+//     const data = await get<{ subcategories: Subcategory[] }>('/subcategories.json');
+//     return data.subcategories;
+// }
+
 export const getSubcategories = async (): Promise<Subcategory[]> => {
-    const data = await get<{ subcategories: Subcategory[] }>('/subcategories.json');
-    return data.subcategories;
-}
+  const data = await get<Subcategory[]>('/subcategories.json');
+  return data;
+};
 
 export const getCities = async (): Promise<City[]> => {
     const data = await get<{ cities: City[] }>('/city.json');
