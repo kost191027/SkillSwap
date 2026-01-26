@@ -1,5 +1,6 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import type { Skill } from '../../../api/types';
+import { getSkills } from '../../../api/';
 
 interface SkillsState {
   skills: Skill[];
@@ -13,10 +14,9 @@ const initialState: SkillsState = {
   error: null,
 };
 
-export const fetchSkills = createAsyncThunk<Skill[]>('skill/fetchSkills', async () => {
-  const response = await fetch('/db/skills.json');
-  if (!response.ok) throw new Error('Ошибка при загрузке навыков');
-  return response.json();
+export const fetchSkills = createAsyncThunk<Skill[]>('skills/fetchSkills', async () => {
+  const data: Skill[] = await getSkills();
+  return data;
 });
 
 const skillsSlice = createSlice({

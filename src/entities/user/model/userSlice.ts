@@ -2,16 +2,13 @@ import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import type { PayloadAction } from '@reduxjs/toolkit';
 
 import { getUsers } from '../../../api/';
-import type { User, UserFromJson } from '../../../api/types';
+import type { User } from '../../../api/types';
 
 // ---------- THUNK ----------
-export const getUsersThunk = createAsyncThunk<UserFromJson[]>(
-  'users/fetchAll',
-  async () => {
-    const users = await getUsers();
-    return users as UserFromJson[];
-  }
-);
+export const getUsersThunk = createAsyncThunk<User[]>('users/fetchAll', async () => {
+  const data: User[] = await getUsers();
+  return data;
+});
 
 // ---------- TYPES ----------
 export type Credentials = {
@@ -87,7 +84,7 @@ export const userSlice = createSlice({
     // редактирование: обновляем профильные поля + (опционально) email/password
     updateUser: (state, action: PayloadAction<UpdateUserPayload>) => {
       const { id, changes } = action.payload;
-      const user = state.users.find(u => u.id === id);
+      const user = state.users.find((u) => u.id === id);
       if (!user) return;
 
       // --- 1) обновляем профиль
@@ -97,7 +94,7 @@ export const userSlice = createSlice({
       // --- 2) обновляем креденшалы
       if (email !== undefined || password !== undefined) {
         // найдём текущие креды по userId
-        const currentEntry = Object.values(state.credentialsByEmail).find(c => c.id === id);
+        const currentEntry = Object.values(state.credentialsByEmail).find((c) => c.id === id);
 
         // если кредов ещё нет — создадим запись, но email обязателен
         if (!currentEntry) {
@@ -138,8 +135,8 @@ export const userSlice = createSlice({
       // запрет лайкать самого себя
       if (currentUserId === targetUserId) return;
 
-      const currentUser = state.users.find(u => u.id === currentUserId);
-      const targetUser = state.users.find(u => u.id === targetUserId);
+      const currentUser = state.users.find((u) => u.id === currentUserId);
+      const targetUser = state.users.find((u) => u.id === targetUserId);
 
       // если кого-то не нашли — выходим
       if (!currentUser || !targetUser) return;
@@ -148,8 +145,7 @@ export const userSlice = createSlice({
 
       if (hasLike) {
         // убираем лайк
-        currentUser.likedUserIds =
-          currentUser.likedUserIds.filter(id => id !== targetUserId);
+        currentUser.likedUserIds = currentUser.likedUserIds.filter((id) => id !== targetUserId);
 
         // уменьшаем счётчик лайков, но не ниже 0
         targetUser.liked = Math.max(0, targetUser.liked - 1);
@@ -164,7 +160,7 @@ export const userSlice = createSlice({
       state.error = null;
     },
   },
-  extraReducers: builder => {
+  extraReducers: (builder) => {
     builder
       .addCase(getUsersThunk.pending, (state) => {
         state.isLoading = true;

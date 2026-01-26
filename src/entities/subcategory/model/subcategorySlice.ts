@@ -33,9 +33,11 @@ const subcategorySlice = createSlice({
         state.errorText = '';
       })
       .addCase(fetchSubcategories.fulfilled, (state, action) => {
+        state.isLoading = false;
         state.subcategories = action.payload;
       })
       .addCase(fetchSubcategories.rejected, (state, action) => {
+        state.isLoading = false;
         state.errorText = action.error.message || 'Ошибка при загрузке подкатегорий';
       });
   },
