@@ -30,6 +30,8 @@ export interface User {
   dateOfBirth: string;
   age: string;
   gender: string;
+  email: string;
+  password: string
   about: string;
   // Добавлен дополнотельный тип Приветствие-greeting.
   // По макету это отличается от описания - description
@@ -43,4 +45,4 @@ export interface User {
 }
 
 // JSON содержит email/password, но в доменной модели User их нет
-export type UserFromJson = User & { email: string; password: string };
+//export type UserFromJson = User & { email: string; password: string };
