@@ -6,7 +6,7 @@ import { Icon } from '../../shared/ui/icons';
 import ImageSlider from '../../shared/ui/ImageSlider/ImageSlider';
 import styles from './SkillDescription.module.scss';
 
-interface SkillType {
+export interface SkillType {
   name: string;
   id: number;
   description: string;
