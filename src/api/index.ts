@@ -1,4 +1,11 @@
-import type { Category, Subcategory, City, Skill, User } from './types';
+import type {
+    Category,
+    Subcategory,
+    City,
+    Skill,
+    User,
+    UserFromJson
+} from './types';
 
 const BASE_URL = '/db';
 
@@ -31,6 +38,6 @@ export const getSkills = async (): Promise<Skill[]> => {
 };
 
 export const getUsers = async (): Promise<User[]> => {
-    const data = await get<{ users: User[] }>('/users.json');
+    const data = await get<{ users: UserFromJson[] }>('/users.json');
     return data.users;
 };
