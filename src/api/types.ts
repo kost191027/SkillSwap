@@ -44,4 +44,3 @@ export interface User {
 
 // JSON содержит email/password, но в доменной модели User их нет
 export type UserFromJson = User & { email: string; password: string };
-
