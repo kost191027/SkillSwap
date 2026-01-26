@@ -9,6 +9,7 @@ import UserRequests from '../../widgets/UserRequests';
 import { UserExchanges } from '../../widgets/UserExchanges';
 import UserFavorites from '../../widgets/UserFavorites/ui/UserFavorites';
 import { UserSkills } from '../../widgets/UserSkills';
+import { ProfilePageUI } from './ProfilePageUI';
 
 // Данные для демонстрации в Storybook
 const mockUserData: User = {
@@ -77,9 +78,9 @@ const mockFavoriteUsers = [
   },
 ];
 
-const meta: Meta<typeof Profile> = {
-  title: 'Pages/ProfilePage',
-  component: Profile,
+const meta: Meta<typeof ProfilePageUI> = {
+  title: 'Pages/ProfilePageUI',
+  component: ProfilePageUI,
   parameters: {
     layout: 'fullscreen',
     viewport: {
