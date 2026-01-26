@@ -79,6 +79,7 @@ export const ProfilePageUI: React.FC<ProfilePageUIProps> = ({
     );
   }
 
+  // Просто рендерим компоненты профиля - они сами управляют данными
   return (
     <>
       <Header
@@ -92,7 +93,10 @@ export const ProfilePageUI: React.FC<ProfilePageUIProps> = ({
         onCompactActionClick={headerOnCompactActionClick}
         onLogout={headerOnLogout}
       />
+
+      {/* Profile будет использовать Outlet для рендеринга дочерних компонентов */}
       <Profile userData={userData} />
+
       <Footer />
     </>
   );

@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import MySkills from './MySkills';
+import UserSkills from './UserSkills';
 import React from 'react';
 
-const meta: Meta<typeof MySkills> = {
-  title: 'Widgets/MySkills',
-  component: MySkills,
+const meta: Meta<typeof UserSkills> = {
+  title: 'Widgets/UserSkills',
+  component: UserSkills,
   parameters: {
     layout: 'fullscreen',
   },
@@ -12,7 +12,7 @@ const meta: Meta<typeof MySkills> = {
 };
 
 export default meta;
-type Story = StoryObj<typeof MySkills>;
+type Story = StoryObj<typeof UserSkills>;
 
 export const Default: Story = {
   name: 'С навыками',
@@ -20,7 +20,7 @@ export const Default: Story = {
     <div
       style={{ padding: '2rem', backgroundColor: 'var(--color-background)', minHeight: '100vh' }}
     >
-      <MySkills />
+      <UserSkills />
     </div>
   ),
 };
@@ -28,7 +28,7 @@ export const Default: Story = {
 export const EmptyState: Story = {
   name: 'Пустое состояние',
   render: () => {
-    const EmptyMySkills = () => {
+    const EmptyUserSkills = () => {
       const [skills] = React.useState<any[]>([]);
 
       return (
@@ -116,9 +116,7 @@ export const EmptyState: Story = {
                   marginBottom: '1rem',
                   color: 'var(--color-caption)',
                 }}
-              >
-                
-              </div>
+              ></div>
               <h3
                 style={{
                   margin: '1rem 0 0.5rem',
@@ -155,7 +153,7 @@ export const EmptyState: Story = {
       );
     };
 
-    return <EmptyMySkills />;
+    return <EmptyUserSkills />;
   },
 };
 
@@ -167,17 +165,20 @@ export const ManySkills: Story = {
         {
           id: 1,
           title: 'Интенсив по игре на гитаре',
-          description: 'Научу играть ваши любимые песни на гитаре за 10 уроков. Подход для начинающих и продолжающих.',
+          description:
+            'Научу играть ваши любимые песни на гитаре за 10 уроков. Подход для начинающих и продолжающих.',
           type: 'teaching',
           category: 'Музыка',
-          imageUrl: 'https://images.unsplash.com/photo-1511379938547-c1f69419868d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+          imageUrl:
+            'https://images.unsplash.com/photo-1511379938547-c1f69419868d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
           tags: ['гитара', 'музыка', 'уроки', 'онлайн'],
           createdAt: '2024-03-01',
         },
         {
           id: 2,
           title: 'UX/UI дизайн для начинающих',
-          description: 'Хочу научиться создавать интерфейсы для мобильных приложений. Ищу ментора или курс для старта.',
+          description:
+            'Хочу научиться создавать интерфейсы для мобильных приложений. Ищу ментора или курс для старта.',
           type: 'learning',
           category: 'Дизайн',
           tags: ['дизайн', 'ux/ui', 'figma', 'обучение'],
@@ -186,10 +187,12 @@ export const ManySkills: Story = {
         {
           id: 3,
           title: 'Разговорный английский',
-          description: 'Помогу преодолеть языковой барьер и улучшить разговорные навыки. Индивидуальный подход к каждому ученику.',
+          description:
+            'Помогу преодолеть языковой барьер и улучшить разговорные навыки. Индивидуальный подход к каждому ученику.',
           type: 'teaching',
           category: 'Языки',
-          imageUrl: 'https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+          imageUrl:
+            'https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
           tags: ['английский', 'языки', 'разговорный', 'практика'],
           createdAt: '2024-02-15',
           updatedAt: '2024-03-05',
@@ -197,17 +200,20 @@ export const ManySkills: Story = {
         {
           id: 4,
           title: 'Кулинария: Итальянская кухня',
-          description: 'Научу готовить настоящую итальянскую пасту, пиццу и тирамису. Все секреты от шеф-повара.',
+          description:
+            'Научу готовить настоящую итальянскую пасту, пиццу и тирамису. Все секреты от шеф-повара.',
           type: 'teaching',
           category: 'Кулинария',
-          imageUrl: 'https://images.unsplash.com/photo-1563379926898-05f4575a45d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+          imageUrl:
+            'https://images.unsplash.com/photo-1563379926898-05f4575a45d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
           tags: ['кулинария', 'италия', 'паста', 'пицца'],
           createdAt: '2024-03-12',
         },
         {
           id: 5,
           title: 'Йога для начинающих',
-          description: 'Ищу инструктора по йоге для занятий онлайн. Хочу улучшить гибкость и снять стресс.',
+          description:
+            'Ищу инструктора по йоге для занятий онлайн. Хочу улучшить гибкость и снять стресс.',
           type: 'learning',
           category: 'Спорт',
           tags: ['йога', 'здоровье', 'онлайн', 'медитация'],
@@ -216,10 +222,12 @@ export const ManySkills: Story = {
         {
           id: 6,
           title: 'Веб-разработка на React',
-          description: 'Помогу освоить современную фронтенд-разработку. От основ JavaScript до продвинутых паттернов React.',
+          description:
+            'Помогу освоить современную фронтенд-разработку. От основ JavaScript до продвинутых паттернов React.',
           type: 'teaching',
           category: 'Программирование',
-          imageUrl: 'https://images.unsplash.com/photo-1633356122544-f134324a6cee?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+          imageUrl:
+            'https://images.unsplash.com/photo-1633356122544-f134324a6cee?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
           tags: ['react', 'javascript', 'frontend', 'программирование'],
           createdAt: '2024-02-28',
           updatedAt: '2024-03-15',
@@ -418,7 +426,7 @@ export const ManySkills: Story = {
                         marginBottom: '1rem',
                       }}
                     >
-                      {skill.tags.map((tag: string, index: number) => ( // ИЗМЕНЕНИЕ ЗДЕСЬ - ДОБАВЛЕНЫ ТИПЫ
+                      {skill.tags.map((tag: string, index: number) => (
                         <span
                           key={index}
                           style={{
@@ -479,7 +487,8 @@ export const ManySkills: Story = {
                     }}
                   >
                     Добавлен: {new Date(skill.createdAt).toLocaleDateString('ru-RU')}
-                    {skill.updatedAt && ` • Обновлен: ${new Date(skill.updatedAt).toLocaleDateString('ru-RU')}`}
+                    {skill.updatedAt &&
+                      ` • Обновлен: ${new Date(skill.updatedAt).toLocaleDateString('ru-RU')}`}
                   </div>
                 </div>
               ))}

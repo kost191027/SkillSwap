@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { ProfilePageUI } from './profile/ProfilePageUI';
+import { ProfilePageUI } from './ProfilePage/ProfilePageUI';
 import { getUsers } from '../api';
 import type { User } from '../api/types';
 
