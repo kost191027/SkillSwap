@@ -40,7 +40,7 @@
       "https://example.com/international-meeting.jpg"
     ],
     "about": "Преподаю английский 10 лет. Специализируюсь на технической лексике для IT-специалистов.",
-    "likedUserIds": [34, 43],
+    "likedUserIds": [34, 43, 8],
     "greeting": "С удовольствием поделюсь знаниями и практикой."
   },
   {
@@ -739,9 +739,9 @@
     "skillCanTeach": 36,
     "subcategoriesWantToLearn": [14, 15, 27],
     "images": [
-      "https://example.com/anime-japanese.jpg",
-      "https://example.com/cultural-context.jpg",
-      "https://example.com/fan-communication.jpg"
+      "https://miro.medium.com/0*3sAg-vqY-sKOhOr_.jpg",
+      "https://media.licdn.com/dms/image/v2/D4E12AQEtKnIpRiHnZQ/article-cover_image-shrink_600_2000/article-cover_image-shrink_600_2000/0/1685975460598?e=2147483647&v=beta&t=QbECzXNWO-7cjET89cNmrhPrzOqb3rqZPOH4hdGRCog",
+      "https://i.ytimg.com/vi/b8ZGzURQP0M/maxresdefault.jpg"
     ],
     "about": "Филолог-японист. Преподаю разговорные фразы и сленг из аниме для начинающих фанатов.",
     "likedUserIds": [18, 1],
