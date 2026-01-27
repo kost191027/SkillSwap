@@ -11,7 +11,7 @@ export interface MultiselectProps {
   categoriesUrl?: string; // /db/category.json
 
   subcategoriesUrl?: string; // /db/subcategories.json
-  categoryId?: number; // Фильтр для подкатегорий
+  categoryId?: number | number[]; // Фильтр для подкатегорий
   className?: string;
   disabled?: boolean;
 }
@@ -46,15 +46,22 @@ const Multiselect: React.FC<MultiselectProps> = ({
       } else if (subcategoriesUrl) {
         const res = await fetch(subcategoriesUrl).then((r) => r.json());
         const all = Array.isArray(res) ? res : [];
-        const filtered = categoryId ? all.filter((s: any) => s.categoryId === categoryId) : all;
 
-        data = Array.isArray(res)
-          ? filtered.map((subcat: any) => ({
-              id: subcat.id,
-              cat_id: subcat.categoryId,
-              label: subcat.name,
-            }))
-          : [];
+        const categoryIds = Array.isArray(categoryId)
+          ? categoryId
+          : categoryId
+            ? [categoryId]
+            : null;
+
+        const filtered = categoryIds
+          ? all.filter((s: any) => categoryIds.includes(s.categoryId))
+          : all;
+
+        data = filtered.map((subcat: any) => ({
+          id: subcat.id,
+          cat_id: subcat.categoryId,
+          label: subcat.name,
+        }));
       }
 
       setItems(data);
