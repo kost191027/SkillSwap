@@ -1,5 +1,5 @@
 import { useState, type SetStateAction } from 'react';
-import { RegisterStepOne } from './register/RegisterStepOne';
+import { RegisterStepOne } from './register/RegistePage';
 
 const RegisterPage = () => {
   const [formData, setFormData] = useState({
