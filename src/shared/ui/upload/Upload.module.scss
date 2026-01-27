@@ -3,10 +3,11 @@
   border: 1px dashed var(--color-caption);
   border-radius: 0.75rem;
   padding: 1.25rem;
-  height: 7.5rem;
+  height: 6rem;
   display: flex;
   align-items: center;
   justify-content: center;
+  box-sizing: border-box;
 }
 
 .dropArea {
@@ -42,10 +43,14 @@
   font-variation-settings:
           'wght' 400,
           'wdth' 100;
+  max-width: 100%;
 }
 
 .text {
   color: var(--color-caption);
+  white-space: nowrap;
+  overflow-x: hidden;
+  text-overflow: ellipsis;
 }
 
 .link {
@@ -68,7 +73,7 @@
 
 .imagePreview {
   max-width: 90%;
-  max-height: 70px;
+  max-height: 56px;
   object-fit: contain;
 }
 
