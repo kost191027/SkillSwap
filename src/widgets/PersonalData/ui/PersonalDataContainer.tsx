@@ -29,21 +29,31 @@ export const PersonalDataContainer = () => {
   );
 
   const [cities, setCities] = React.useState<{ value: string; label: string }[]>([]);
+  const citiesById = React.useMemo(() => {
+    const map = new Map<number, string>();
+    for (const c of cities) map.set(Number(c.value), c.label);
+    return map;
+  }, [cities]);
 
   React.useEffect(() => {
     getCities().then((list) => {
-      setCities(list.map((c) => ({ value: c.name, label: c.name })));
+      setCities(list.map((c) => ({ value: String(c.id), label: c.name })));
     });
   }, []);
 
   React.useEffect(() => {
     if (!user) return;
 
+    const cityId =
+      typeof user.location === 'number'
+        ? user.location
+        : (user.location as any)?.id;
+
     setValues({
-      name: user.name,
-      email: user.email,
-      about: user.about,
-      city: typeof user.location === 'number' ? '' : user.location?.name ?? '',
+      name: user.name ?? '',
+      email: user.email ?? '',
+      about: user.about ?? '',
+      city: cityId ? String(cityId) : '',
       gender: mapGender(user.gender),
       date: user.dateOfBirth ? new Date(user.dateOfBirth) : null,
     });

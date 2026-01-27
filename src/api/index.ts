@@ -21,19 +21,18 @@ export const getSubcategories = async (): Promise<Subcategory[]> => {
 };
 
 export const getCities = async (): Promise<City[]> => {
-  const data = await get<City[]>('/city.json');
-  return data;
+  const data = await get<any>('/city.json');
+
+  if (Array.isArray(data)) return data as City[];
+  if (data && Array.isArray(data.cities)) return data.cities as City[];
+
+  return [];
 };
 
 export const getSkills = async (): Promise<Skill[]> => {
   const data = await get<Skill[]>('/skills.json');
   return data;
 };
-
-// export const getUsers = async (): Promise<User[]> => {
-//   const data = await get<{ users: UserFromJson[] }>('/users.json');
-//   return data.users;
-// };
 
 export const getUsers = async (): Promise<User[]> => {
   const data = await get<User[]>('/users.json');

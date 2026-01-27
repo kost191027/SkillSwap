@@ -8,6 +8,8 @@ import { Icon } from '../../shared/ui/icons';
 import styles from './Header.module.scss';
 import Avatar from '../../shared/ui/avatar/Avatar';
 import avatarPlaceholder from '/src/shared/assets/user-circle.png';
+import { useAppSelector } from '../../app/providers/store';
+import { selectCurrentUser } from '../../entities/user/model/selectors';
 
 export interface HeaderProps {
   isAuth?: boolean;
@@ -32,12 +34,13 @@ const Header: React.FC<HeaderProps> = ({
   searchValue = '',
   onCompactActionClick,
 }) => {
-  //заглушка для аватара юзера
-  const user = {
-    avatarUrl: 'https://i.pravatar.cc/150?img=28',
-    name: 'Анастасия Макиевская',
-  };
-  const avatarSrc = isAuth ? user.avatarUrl : avatarPlaceholder; //используем заглушку, если не авторизован
+  const user = useAppSelector(selectCurrentUser);
+
+  const avatarSrc =
+    isAuth && user?.avatarUrl ? user.avatarUrl : avatarPlaceholder;
+
+  const userName = user?.name ?? '';
+
   return (
     <header className={styles.header}>
       <div className={`${styles.container} ${!pushToLeft ? styles.isWide : ''}`}>
@@ -92,7 +95,7 @@ const Header: React.FC<HeaderProps> = ({
                 <Avatar
                   src={avatarSrc}
                   fallbackSrc={avatarPlaceholder}
-                  alt={`Аватар ${user.name}`}
+                  alt={`Аватар ${userName}`}
                   className={styles.avatar}
                 />
               </Link>
