@@ -15,10 +15,12 @@ export interface DropdownProps {
   optionsFromJSONFilterId?: number;
   value?: string;
   onChange?: (value: string) => void;
+  onBlur?: () => void;
   placeholder?: string;
   isSearchable?: boolean;
   className?: string;
   disabled?: boolean;
+  error?: string;
 }
 
 const Dropdown: React.FC<DropdownProps> = ({
@@ -28,10 +30,12 @@ const Dropdown: React.FC<DropdownProps> = ({
   optionsFromJSONFilterId,
   value,
   onChange,
+  onBlur,
   placeholder = 'Выберите значение',
   isSearchable = false,
   className = '',
   disabled = false,
+  error,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [inputValue, setInputValue] = useState('');
@@ -136,6 +140,7 @@ const Dropdown: React.FC<DropdownProps> = ({
   const handleSelect = (option: DropdownOption) => {
     onChange?.(option.value);
     setIsOpen(false);
+    onBlur?.();
     if (isSearchable) {
       setInputValue(option.label);
     }
@@ -143,6 +148,9 @@ const Dropdown: React.FC<DropdownProps> = ({
 
   const handleInputClick = () => {
     if (disabled) return;
+    if (isOpen) {
+      onBlur?.();
+    }
     setIsOpen(!isOpen);
   };
 
@@ -159,23 +167,27 @@ const Dropdown: React.FC<DropdownProps> = ({
     setInputValue('');
     onChange?.('');
     setIsOpen(false);
+    onBlur?.();
   };
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        if (isOpen) {
+          onBlur?.();
+        }
         setIsOpen(false);
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
+  }, [isOpen, onBlur]);
 
   return (
     <div className={`${styles.dropdown} ${className}`} ref={dropdownRef}>
       {label && <label className={styles.label}>{label}</label>}
       <div
-        className={`${styles.control} ${disabled ? styles.disabled : ''} ${isOpen ? styles.isOpen : ''}`}
+        className={`${styles.control} ${disabled ? styles.disabled : ''} ${isOpen ? styles.isOpen : ''} ${error ? styles.error : ''}`}
         onClick={handleInputClick}
       >
         {isSearchable ? (
@@ -212,6 +224,7 @@ const Dropdown: React.FC<DropdownProps> = ({
           <Icon name={isOpen ? 'chevronUp' : 'chevronDown'} className={styles.arrowIcon} />
         </div>
       </div>
+      {error && <span className={styles.errorText}>{error}</span>}
       {isOpen && (
         <div className={`${styles.menu} ${styles.isOpen}`}>
           <div className={styles.options}>

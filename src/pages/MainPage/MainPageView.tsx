@@ -57,11 +57,7 @@ export const MainPageView: React.FC<MainPageViewProps> = ({
 }) => {
   return (
     <div className={styles.page}>
-      <Header
-        isAuth={isAuth}
-        searchValue={searchValue}
-        onSearchChange={onSearchChange}
-      />
+      <Header isAuth={isAuth} searchValue={searchValue} onSearchChange={onSearchChange} />
       <div className={styles.mainContainer}>
         <aside className={styles.sidebar}>
           <FiltersPanel />
@@ -69,13 +65,13 @@ export const MainPageView: React.FC<MainPageViewProps> = ({
 
         <div className={styles.usersListContainer}>
           <div className={styles.usersList}>
-          <UsersList title='Популярное' mode='likes' users={popularUsers}/>
+            <UsersList title='Популярное' mode='likes' users={popularUsers} />
           </div>
           <div className={styles.UsersList}>
-          <UsersList title='Новое' mode='created' users={newUsers} />
+            <UsersList title='Новое' mode='created' users={newUsers} />
           </div>
           <div className={styles.UsersList}>
-          <UsersList title='Рекомендуем' mode='recommended' users={recommendedUsers} />
+            <UsersList title='Рекомендуем' mode='recommended' users={recommendedUsers} />
           </div>
           {/*<UsersList title='Точное совпадение' mode='likes' users={popularUsers} />*/}
           {/*<UsersList title='Новые идеи' mode='likes' users={popularUsers} />*/}

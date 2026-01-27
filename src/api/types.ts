@@ -31,15 +31,19 @@ export interface User {
   age: string;
   gender: string;
   email: string;
-  password: string
+  password: string;
   about: string;
+  email?: string;
+  password?: string;
   // Добавлен дополнотельный тип Приветствие-greeting.
+
   // По макету это отличается от описания - description
   // TODO - обновить users.json либо вернуть как было, но тогда информация будет дублироваться в CardSkill.tsx и SkillDescription
   greeting: string;
   liked: number;
-  likedUserIds: number[];
+  likedUserIds?: number[];
   skillCanTeach: Skill;
+
   images: string[];
   subcategoriesWantToLearn: Subcategory[];
 }

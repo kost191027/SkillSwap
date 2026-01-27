@@ -38,7 +38,6 @@ export default {
  */
 type Story = StoryObj<typeof StepsIndicator>;
 
-
 /**
  * Базовый шаблон для всех сценариев
  * Принимает пропсы компонента и рендерит StepsIndicator

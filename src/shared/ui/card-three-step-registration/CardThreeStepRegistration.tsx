@@ -17,11 +17,15 @@ export interface CardThreeStepRegistrationProps {
     imagesBase64?: string; // строка в формате base64 для сохранения в Redux-сторе
   };
   errors?: {
-    canTeach?: string; // сообщение об ошибке валидации (например, для поля "умение учить")
+    skillName?: string;
+    categoryId?: string;
+    description?: string;
+    canTeach?: string;
   };
-  onChange: (data: Partial<CardThreeStepRegistrationProps['data']>) => void; // обработчик изменения данных формы
-  onBack?: () => void; // обработчик кнопки "Назад"
-  onNext?: () => void; // обработчик кнопки "Далее"
+  onChange: (data: Partial<CardThreeStepRegistrationProps['data']>) => void;
+  onBlur?: (field: string) => void;
+  onBack?: () => void;
+  onNext?: () => void;
 }
 
 // Основной компонент формы регистрации в три шага
@@ -29,6 +33,7 @@ export const CardThreeStepRegistration: React.FC<CardThreeStepRegistrationProps>
   data,
   errors,
   onChange,
+  onBlur,
   onBack,
   onNext,
 }) => {
@@ -120,8 +125,10 @@ export const CardThreeStepRegistration: React.FC<CardThreeStepRegistrationProps>
           placeholder='Введите название вашего навыка'
           value={data.skillName || ''}
           onChange={(val) => onChange({ skillName: val })}
+          onBlur={() => onBlur?.('skillName')}
           type='text'
           label='Название навыка'
+          error={errors?.skillName}
         />
       </div>
 
@@ -158,6 +165,8 @@ export const CardThreeStepRegistration: React.FC<CardThreeStepRegistrationProps>
           placeholder='Коротко опишите, чему можете научить'
           value={data.description || ''}
           onChange={(val: string) => onChange({ description: val })}
+          onBlur={() => onBlur?.('description')}
+          error={errors?.description}
         />
       </div>
 

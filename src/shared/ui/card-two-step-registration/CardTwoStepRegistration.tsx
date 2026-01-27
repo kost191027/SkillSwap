@@ -35,9 +35,14 @@ export interface CardTwoStepRegistrationProps {
     avatarBase64?: string;
   };
   errors?: {
+    name?: string;
+    birthDate?: string;
+    gender?: string;
+    city?: string;
     wantToLearn?: string;
   };
   onChange: (data: Partial<CardTwoStepRegistrationProps['data']>) => void;
+  onBlur?: (field: string) => void;
   onBack?: () => void;
   onNext?: () => void;
 }
@@ -71,6 +76,7 @@ const CardTwoStepRegistration: React.FC<CardTwoStepRegistrationProps> = ({
   data,
   errors,
   onChange,
+  onBlur,
   onBack,
   onNext,
 }) => {
@@ -187,8 +193,8 @@ const CardTwoStepRegistration: React.FC<CardTwoStepRegistrationProps> = ({
           src={data.avatarBase64 ?? avatarSrc}
           alt={data.name || 'Пользователь'}
           className={styles.avatarImage}
-          loading="lazy"
-          decoding="async"
+          loading='lazy'
+          decoding='async'
         />
       </div>
 
@@ -200,6 +206,8 @@ const CardTwoStepRegistration: React.FC<CardTwoStepRegistrationProps> = ({
           placeholder='Введите ваше имя'
           value={data.name || ''}
           onChange={handleNameChange}
+          onBlur={() => onBlur?.('name')}
+          error={errors?.name}
         />
       </div>
 
@@ -209,9 +217,11 @@ const CardTwoStepRegistration: React.FC<CardTwoStepRegistrationProps> = ({
         <div className={styles.inputGroup}>
           <Datepicker
             onChange={handleBirthDateChange}
+            onBlur={() => onBlur?.('birthDate')}
             placeholder='дд.мм.гггг'
             label='Дата рождения'
             value={birthDateValue}
+            error={errors?.birthDate}
           />
         </div>
         {/* Поле выбора пола */}
@@ -221,7 +231,9 @@ const CardTwoStepRegistration: React.FC<CardTwoStepRegistrationProps> = ({
             options={mockGenders}
             value={data.gender || ''}
             onChange={handleGenderChange}
+            onBlur={() => onBlur?.('gender')}
             placeholder='Не указан'
+            error={errors?.gender}
           />
         </div>
       </div>
@@ -233,7 +245,9 @@ const CardTwoStepRegistration: React.FC<CardTwoStepRegistrationProps> = ({
           placeholder='Не указан'
           value={data.city || ''}
           onChange={handleCityChange}
+          onBlur={() => onBlur?.('city')}
           options={mockCities}
+          error={errors?.city}
         />
       </div>
 
