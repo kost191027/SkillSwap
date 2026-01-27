@@ -1,5 +1,6 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useEffect } from 'react';
 import { MainPageView } from './MainPage/MainPageView';
+import { RegistrationStep3Modal } from '../pages/modals/RegistrationStep3Modal';
 
 import { useAppDispatch, useAppSelector } from '../app/providers/store';
 import { toggleLike } from '../entities/user/model/userSlice';
@@ -49,6 +50,9 @@ const MainPage = () => {
   // UI state
   const [searchValue, setSearchValue] = useState('');
   const [filters, setFilters] = useState<FiltersValue>(defaultFilters);
+  
+  // State для модалки регистрации
+  const [isRegistrationModalOpen, setIsRegistrationModalOpen] = useState(false);
 
   // redux state
   const allUsers = useAppSelector((state) => state.users.users);
@@ -178,6 +182,19 @@ const MainPage = () => {
     return toCardUsers(base).slice(0, 10);
   }, [isMatchMode, allUsers, currentUser, toCardUsers]);
 
+  // Демо: показываем модалку через 1.5 секунды после загрузки
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      // В реальном приложении здесь будет проверка,
+      // нужно ли показывать модалку регистраци
+      
+      // Для демонстрации раскомментируйте следующую строку:
+      // setIsRegistrationModalOpen(true);
+    }, 1500);
+    
+    return () => clearTimeout(timer);
+  }, []);
+
   // лайки
   const handleLikeClick = (targetUserId: number) => {
     if (!currentUserId) return;
@@ -188,22 +205,50 @@ const MainPage = () => {
     setSearchValue(value);
   };
 
+  // Функция для открытия модалки (можно вызывать из других компонентов)
+  const handleOpenRegistrationModal = () => {
+    setIsRegistrationModalOpen(true);
+  };
+
   return (
-    <MainPageView
-      popularUsers={popularUsers}
-      newUsers={newUsers}
-      recommendedUsers={recommendedUsers}
-      isMatchMode={isMatchMode}
-      matchUsers={matchUsers}
-      isAuth={isAuth}
-      searchValue={searchValue}
-      onSearchChange={handleSearchChange}
-      filters={filters}
-      onFiltersChange={setFilters}
-      isLoading={isLoading}
-      error={error ?? undefined}
-      onLikeClick={handleLikeClick}
-    />
+    <>
+      <MainPageView
+        popularUsers={popularUsers}
+        newUsers={newUsers}
+        recommendedUsers={recommendedUsers}
+        isMatchMode={isMatchMode}
+        matchUsers={matchUsers}
+        isAuth={isAuth}
+        searchValue={searchValue}
+        onSearchChange={handleSearchChange}
+        filters={filters}
+        onFiltersChange={setFilters}
+        isLoading={isLoading}
+        error={error ?? undefined}
+        onLikeClick={handleLikeClick}
+        // Передаем функцию открытия модалки, если нужно
+        // onOpenRegistrationModal={handleOpenRegistrationModal}
+      />
+
+      {/* Модалка регистрации (шаг 3) */}
+      <RegistrationStep3Modal
+        isOpen={isRegistrationModalOpen}
+        onClose={() => setIsRegistrationModalOpen(false)}
+        onConfirm={() => {
+          console.log('Регистрация завершена');
+          setIsRegistrationModalOpen(false);
+          // Дополнительная логика после подтверждения
+        }}
+        onEdit={() => {
+          console.log('Переход к редактированию');
+          setIsRegistrationModalOpen(false);
+          // Навигация к шагу редактирования
+        }}
+        skillTitle="Игра на барабанах"
+        skillCategory="Творчество и искусство / Музыка и звук"
+        skillDescription="Привет! Я играю на барабанах уже больше 10 лет — от репетиций в гараже до выступлений на сцене с живыми группами. Научу основам техники (и как не отбить себе пальцы), играть любимые ритмы и разбирать песни, импровизировать и звучать уверенно даже без партитуры"
+      />
+    </>
   );
 };
 
