@@ -16,6 +16,10 @@ import { selectUsersLoading, selectUsersError } from '../entities/user/model';
 
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+/**
+ * Страница входа.
+ * Реализует валидацию полей и проверку существования пользователя в Сторе.
+ */
 const LoginPage = () => {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();

@@ -26,7 +26,7 @@
 .nextButton {
   margin: 0;
   margin-top: 8px;
-  background-color: #abd27a ;
+  background-color: #abd27a;
   border-color: #abd27a;
   color: #253017;
 }
@@ -56,3 +56,8 @@
   content: '';
 }
 
+.successMessage {
+  color: #52c41a;
+  font-size: 14px;
+  margin-top: 4px;
+}

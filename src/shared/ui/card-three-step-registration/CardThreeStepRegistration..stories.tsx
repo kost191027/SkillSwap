@@ -46,7 +46,8 @@ const mockDataFilled: CardThreeStepRegistrationProps['data'] = {
   categoryId: 1,
   subcategoryId: 101,
   description: 'Учу создавать интерактивные веб‑приложения на React.',
-  image: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAYAAACNbyblAAAAHElEQVQI12P4//8/w38GIAXDIBKE0DHxgljNBAAO9TXL0Y4OHwAAAABJRU5ErkJggg==',
+  image:
+    'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAYAAACNbyblAAAAHElEQVQI12P4//8/w38GIAXDIBKE0DHxgljNBAAO9TXL0Y4OHwAAAABJRU5ErkJggg==',
   imagesBase64: 'data:image/png;base64,...',
 };
 
@@ -59,7 +60,8 @@ const meta: Meta<CardThreeStepRegistrationProps> = {
   argTypes: {
     data: {
       control: { type: 'object' },
-      description: 'Данные формы (skillName, categoryId, subcategoryId, description, image, imagesBase64)',
+      description:
+        'Данные формы (skillName, categoryId, subcategoryId, description, image, imagesBase64)',
     },
     errors: {
       control: { type: 'object' },

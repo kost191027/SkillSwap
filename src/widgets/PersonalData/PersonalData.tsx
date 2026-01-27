@@ -28,6 +28,11 @@ export interface PersonalDataProps {
   saveOnClick: () => void;
   foto: string;
   iconOnClick: () => void;
+  errors?: {
+    email?: string;
+    name?: string;
+  };
+  onBlur?: (field: string) => void;
 }
 
 const PersonalData: React.FC<PersonalDataProps> = ({
@@ -48,6 +53,8 @@ const PersonalData: React.FC<PersonalDataProps> = ({
   saveOnClick,
   foto,
   iconOnClick,
+  errors,
+  onBlur,
 }) => {
   const gender: DropdownOption[] = [
     { value: 'male', label: 'мужской' },
@@ -57,10 +64,23 @@ const PersonalData: React.FC<PersonalDataProps> = ({
     <div className={styles.personalDataContainer}>
       <section className={styles.info}>
         <div>
-          <TextInput label='Почта' value={emailValue} onChange={emailOnChange} />
+          <TextInput
+            label='Почта'
+            value={emailValue}
+            onChange={emailOnChange}
+            onBlur={() => onBlur?.('email')}
+            error={errors?.email}
+          />
           <p className={styles.passChange}>Изменить пароль</p>
         </div>
-        <TextInput label='Имя' value={nameValue} onChange={nameOnChange} />
+        <TextInput
+          label='Имя'
+          value={nameValue}
+          onChange={nameOnChange}
+          onBlur={() => onBlur?.('name')}
+          error={errors?.name}
+        />
+
         <div className={styles.date_wg}>
           <Datepicker label='День рождения' value={dateValue} onChange={dateOnChange} />
           <Dropdown
@@ -81,7 +101,7 @@ const PersonalData: React.FC<PersonalDataProps> = ({
         <TextArea label='О себе' value={aboutValue} onChange={aboutOnChange} />
       </section>
       <section className={styles.personalFoto}>
-        <div className={styles.foto}>          
+        <div className={styles.foto}>
           <Avatar
             src={foto}
             fallbackSrc={avatarPlaceholder}

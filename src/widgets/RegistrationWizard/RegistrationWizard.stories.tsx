@@ -1,0 +1,172 @@
+import React from 'react';
+import type { Meta, StoryObj } from '@storybook/react';
+import RegistrationWizard from './RegistrationWizard';
+import type { RegistrationData } from './RegistrationWizard'; 
+
+// Метаданные компонента
+const meta: Meta<typeof RegistrationWizard> = {
+  title: 'Widgets/RegistrationWizard',
+  component: RegistrationWizard,
+  tags: ['autodocs'],
+  argTypes: {
+    onLogoClick: { action: 'logoClicked' },
+    onClose: { action: 'closed' },
+    onSubmit: { action: 'submitted' },
+  },
+};
+
+export default meta;
+
+type Story = StoryObj<typeof RegistrationWizard>;
+
+
+// Вспомогательные данные для стори
+const mockData: RegistrationData = {
+  email: 'test@example.com',
+  password: 'password123',
+  name: 'Иван Иванов',
+  birthDate: '1990-01-01',
+  gender: 'male',
+  city: 'Москва',
+  wantToLearn: [
+    { name: 'JavaScript', categoryId: 1, subcategoryId: 1 },
+    { name: 'TypeScript', categoryId: 1, subcategoryId: 2 },
+  ],
+  avatarBase64: 'data:image/png;base64,...',
+  skillName: 'React Development',
+  categoryId: 1,
+  subcategoryId: 2,
+  description: 'Опытный разработчик React, готов делиться знаниями.',
+  image: 'data:image/png;base64,...',
+  imagesBase64: 'data:image/png;base64,...',
+};
+
+// Базовая история (все пропсы по умолчанию)
+export const Default: Story = {
+  args: {
+    onLogoClick: () => {},
+    onClose: () => {},
+    onSubmit: (data) => console.log('Form submitted:', data),
+  },
+};
+
+// История с заполненными данными (шаг 1)
+export const Step1Filled: Story = {
+  args: {
+    ...Default.args,
+    onSubmit: (data) => {
+      console.log('Step 1 data:', { email: data.email, password: data.password });
+    },
+  },
+  render: (args) => {
+    const [data, setData] = React.useState<RegistrationData>(mockData);
+    return (
+      <RegistrationWizard
+        {...args}
+        onSubmit={(data) => {
+          setData(data);
+          args.onSubmit?.(data);
+        }}
+      />
+    );
+  },
+};
+
+// История для шага 2 (личная информация)
+export const Step2: Story = {
+  args: {
+    ...Default.args,
+    onSubmit: (data) => {
+      console.log('Step 2 data:', {
+        name: data.name,
+        birthDate: data.birthDate,
+        gender: data.gender,
+        city: data.city,
+        wantToLearn: data.wantToLearn,
+      });
+    },
+  },
+  render: (args) => {
+    const [step, setStep] = React.useState(2);
+    const [data, setData] = React.useState<RegistrationData>({});
+
+    
+    return (
+      <div style={{ width: '1440px', height: '1024px' }}>
+        <RegistrationWizard
+          {...args}
+          onSubmit={(formData) => {
+            setData(formData);
+            args.onSubmit?.(formData);
+          }}
+        />
+      </div>
+    );
+  },
+};
+
+// История для шага 3 (навыки)
+export const Step3: Story = {
+  args: {
+    ...Default.args,
+    onSubmit: (data) => {
+      console.log('Step 3 data:', {
+        skillName: data.skillName,
+        description: data.description,
+      });
+    },
+  },
+  render: (args) => {
+    const [step] = React.useState(3);
+    const [data, setData] = React.useState<RegistrationData>({});
+    
+    return (
+      <div style={{ width: '1440px', height: '1024px' }}>
+        <RegistrationWizard
+          {...args}
+          onSubmit={(formData) => {
+            setData(formData);
+            args.onSubmit?.(formData);
+          }}
+        />
+      </div>
+    );
+  },
+};
+
+// История с ошибками валидации
+export const WithValidationErrors: Story = {
+  args: {
+    ...Default.args,
+    onSubmit: (data) => console.log('Attempted submit with errors:', data),
+  },
+  render: (args) => {
+    const [errors] = React.useState({
+      email: 'Email обязателен',
+      password: 'Пароль обязателен',
+      wantToLearn: 'Выберите навык, которому хотите научиться',
+      canTeach: 'Название навыка и описание обязательны',
+    });
+    
+    return (
+      <div style={{ width: '1440px', height: '1024px' }}>
+        <RegistrationWizard
+          {...args}
+          // Здесь нужно было бы модифицировать компонент, чтобы принимать errors извне,
+          // но в текущей реализации errors управляются внутри компонента
+        />
+      </div>
+    );
+  },
+};
+
+// История с кастомными обработчиками
+export const CustomHandlers: Story = {
+  args: {
+    onLogoClick: () => alert('Logo clicked!'),
+    onClose: () => console.log('Modal closed'),
+    onSubmit: (data) => {
+      alert(`Регистрация завершена!\nEmail: ${data.email}\nName: ${data.name}`);
+    },
+  },
+};

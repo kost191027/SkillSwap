@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import PersonalData, { type PersonalDataProps } from './PersonalData';
 
-const noop = () => { };
+const noop = () => {};
 const citiesExample = [
   { value: 'spb', label: 'Санкт-Петербург' },
   { value: 'samara', label: 'Самара' },

@@ -6,6 +6,7 @@ export interface TextInputProps {
   label?: string;
   value: string;
   onChange: (value: string) => void;
+  onBlur?: () => void;
   placeholder?: string;
   type?: 'text' | 'password';
   hint?: string;
@@ -18,6 +19,7 @@ const TextInput: React.FC<TextInputProps> = ({
   label,
   value,
   onChange,
+  onBlur,
   placeholder,
   type = 'text',
   hint,
@@ -48,6 +50,7 @@ const TextInput: React.FC<TextInputProps> = ({
           type={displayType}
           value={value}
           onChange={(e) => onChange(e.target.value)}
+          onBlur={onBlur}
           placeholder={placeholder}
           disabled={disabled}
           className={styles.input}
