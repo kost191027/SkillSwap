@@ -4,23 +4,8 @@ import Footer from '../../widgets/Footer';
 import FiltersPanel from '../../widgets/FiltersPanel';
 import UsersList from '../../widgets/UsersList';
 import styles from './MainPageView.module.scss';
-
-export type User = {
-  id: number;
-  avatarUrl: string;
-  name: string;
-  location: string;
-  age: string;
-  greeting: string,
-  skillCanTeach: {
-    id: number;
-    name: string;
-  };
-  subcategoriesWantToLearn: Array<{
-    id: number;
-    name: string;
-  }>;
-};
+import type { User } from '../../api/types';
+import type { FiltersValue } from './types';
 
 export type UserCardProps = {
   isLiked?: boolean;
@@ -43,39 +28,93 @@ interface MainPageViewProps {
   // состояния страницы
   isLoading?: boolean;
   error?: string;
+
+  // ✅ режим "подходящие предложения"
+  isMatchMode: boolean;
+  matchUsers: (User & UserCardProps)[];
+
+  // ✅ фильтры
+  filters: FiltersValue;
+  onFiltersChange: (v: FiltersValue) => void;
+
+  // ✅ лайки
+  onLikeClick?: (userId: number) => void;
 }
 
 export const MainPageView: React.FC<MainPageViewProps> = ({
   popularUsers = [],
   newUsers = [],
   recommendedUsers = [],
+
   isAuth = false,
   searchValue = '',
   onSearchChange,
+
   isLoading = false,
   error,
+
+  // ✅ обязательно добавить
+  isMatchMode,
+  matchUsers,
+  filters,
+  onFiltersChange,
+  onLikeClick,
 }) => {
   return (
     <div className={styles.page}>
       <Header isAuth={isAuth} searchValue={searchValue} onSearchChange={onSearchChange} />
       <div className={styles.mainContainer}>
         <aside className={styles.sidebar}>
-          <FiltersPanel />
+          <FiltersPanel value={filters} onChange={onFiltersChange} />
         </aside>
 
         <div className={styles.usersListContainer}>
-          <div className={styles.usersList}>
-            <UsersList title='Популярное' mode='likes' users={popularUsers} />
-          </div>
-          <div className={styles.UsersList}>
-            <UsersList title='Новое' mode='created' users={newUsers} />
-          </div>
-          <div className={styles.UsersList}>
-            <UsersList title='Рекомендуем' mode='recommended' users={recommendedUsers} />
-          </div>
-          {/*<UsersList title='Точное совпадение' mode='likes' users={popularUsers} />*/}
-          {/*<UsersList title='Новые идеи' mode='likes' users={popularUsers} />*/}
-          {/*<UsersList title='Подходящие предложения' mode='likes' users={popularUsers} />*/}
+          {/* можно показать loader/error здесь */}
+          {isLoading && <div>Загрузка...</div>}
+          {error && <div>{error}</div>}
+
+          {isMatchMode ? (
+            <div className={styles.usersList}>
+              <UsersList
+                title="Подходящие предложения"
+                mode="all"
+                users={matchUsers}
+                onLikeClick={onLikeClick}
+              />
+            </div>
+          ) : (
+            <>
+              <div className={styles.usersList}>
+                <UsersList
+                  title="Популярное"
+                  mode="likes"
+                  users={popularUsers}
+                  onLikeClick={onLikeClick}
+                />
+              </div>
+
+              <div className={styles.usersList}>
+                <UsersList
+                  title="Новое"
+                  mode="created"
+                  users={newUsers}
+                  onLikeClick={onLikeClick}
+                />
+              </div>
+
+              <div className={styles.usersList}>
+                <UsersList
+                  title="Рекомендуем"
+                  mode="recommended"
+                  users={recommendedUsers}
+                  onLikeClick={onLikeClick}
+                />
+              </div>
+              {/*<UsersList title='Точное совпадение' mode='likes' users={popularUsers} />*/}
+              {/*<UsersList title='Новые идеи' mode='likes' users={popularUsers} />*/}
+              {/*<UsersList title='Подходящие предложения' mode='likes' users={popularUsers} />*/}
+            </>
+          )}
         </div>
       </div>
 

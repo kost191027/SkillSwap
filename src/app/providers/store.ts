@@ -9,11 +9,13 @@ import { categoryReducer } from '../../entities/category/model';
 import { userReducer } from '../../entities/user/model';
 import { skillReducer } from '../../entities/skills/model';
 import { subcategoryReducer } from '../../entities/subcategory/model';
+import { citiesReducer } from '../../entities/city/model';
 
 const store = configureStore({
   reducer: {
     category: categoryReducer,
     subcategory: subcategoryReducer,
+    cities: citiesReducer,
     users: userReducer,
     skills: skillReducer,
     auth: authReducer,

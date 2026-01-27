@@ -4,60 +4,50 @@ import SvgCross from '../../shared/ui/icons/svg/Cross';
 import { FilterTree } from '../../shared/ui/filter-tree/FilterTree';
 import { RadioButton } from '../../shared/ui/radio/RadioButton';
 
-type SkillType = 'all' | 'learn' | 'teach';
-type Gender = 'all' | 'male' | 'female';
+import type { FiltersValue, SkillType, Gender, SelectedItem } from '../../pages/MainPage/types';
 
-type SelectedItem = {
-  id: number;
-  name: string;
+type Props = {
+  value: FiltersValue;
+  onChange: (next: FiltersValue) => void;
 };
 
-function FiltersPanel() {
-  // локальное состояние (заглушки)
-  const [skillType, setSkillType] = useState<SkillType>('all');
-  const [gender, setGender] = useState<Gender>('all');
-
-  const [selectedSkills, setSelectedSkills] = useState<SelectedItem[]>([]);
-  const [selectedCities, setSelectedCities] = useState<SelectedItem[]>([]);
-
+function FiltersPanel({ value, onChange }: Props) {
+  // resetKey нужен только для того, чтобы "перемонтировать" FilterTree
   const [resetCounter, setResetCounter] = useState(0);
 
-  // опции
   const skillVariants = [
     { label: 'Всё', value: 'all' },
     { label: 'Хочу научиться', value: 'learn' },
     { label: 'Могу научить', value: 'teach' },
-  ];
+  ] as const;
 
   const genderVariants = [
     { label: 'Не имеет значения', value: 'all' },
     { label: 'Мужской', value: 'male' },
     { label: 'Женский', value: 'female' },
-  ];
+  ] as const;
 
-  // сброс фильтров
   const handleResetFilters = () => {
-    setSkillType('all');
-    setGender('all');
-    setSelectedSkills([]);
-    setSelectedCities([]);
-
+    onChange({
+      skillType: 'all',
+      gender: 'all',
+      selectedSkills: [],
+      selectedCities: [],
+    });
     setResetCounter((c) => c + 1);
   };
 
-  // Подсчёт активных фильтров
   const activeFiltersCount = useMemo(() => {
     let count = 0;
 
-    count += selectedSkills.length;
-    count += selectedCities.length;
+    count += value.selectedSkills.length;
+    count += value.selectedCities.length;
 
-    if (skillType !== 'all') count += 1;
-
-    if (gender !== 'all') count += 1;
+    if (value.skillType !== 'all') count += 1;
+    if (value.gender !== 'all') count += 1;
 
     return count;
-  }, [selectedSkills, selectedCities, skillType, gender]);
+  }, [value]);
 
   const hasActiveFilters = activeFiltersCount > 0;
 
@@ -67,14 +57,19 @@ function FiltersPanel() {
         <h2 className={styles.filtersHeader}>
           Фильтры
           <span
-            className={`${styles.filtersCounter} ${hasActiveFilters ? styles['filtersCounterVisible'] : ''}`}
+            className={`${styles.filtersCounter} ${
+              hasActiveFilters ? styles['filtersCounterVisible'] : ''
+            }`}
           >
             {` (${activeFiltersCount})`}
           </span>
         </h2>
+
         <button
-          type='button'
-          className={`${styles['filtersResetBtn']} ${hasActiveFilters ? styles['filtersResetBtnVisible'] : ''}`}
+          type="button"
+          className={`${styles['filtersResetBtn']} ${
+            hasActiveFilters ? styles['filtersResetBtnVisible'] : ''
+          }`}
           onClick={handleResetFilters}
           aria-hidden={!hasActiveFilters}
           tabIndex={hasActiveFilters ? 0 : -1}
@@ -83,6 +78,7 @@ function FiltersPanel() {
           <SvgCross className={styles['filtersResetIcon']} />
         </button>
       </div>
+
       <div className={styles.filtersContent}>
         {/* Тип навыка */}
         <section className={styles.filtersSection}>
@@ -91,25 +87,27 @@ function FiltersPanel() {
               key={option.value}
               value={option.value}
               label={option.label}
-              checked={skillType === option.value}
-              onChange={(value) => setSkillType(value as SkillType)}
+              checked={value.skillType === option.value}
+              onChange={(v) =>
+                onChange({ ...value, skillType: v as SkillType })
+              }
             />
           ))}
         </section>
 
-        {/* Навыки (TreeView) */}
+        {/* Навыки */}
         <section className={styles.filtersSection}>
           <h3 className={styles.filtersSubheader}>Навыки</h3>
 
           <FilterTree
             resetKey={resetCounter}
-            categoryUrl='/db/category.json'
-            subcategoriesUrl='/db/subcategories.json'
+            categoryUrl="/db/category.json"
+            subcategoriesUrl="/db/subcategories.json"
             maxVisible={6}
-            showAllText='Все категории'
-            collapseText='Скрыть'
-            onSelectionChange={(selected) => {
-              setSelectedSkills(selected);
+            showAllText="Все категории"
+            collapseText="Скрыть"
+            onSelectionChange={(selected: SelectedItem[]) => {
+              onChange({ ...value, selectedSkills: selected });
             }}
           />
         </section>
@@ -123,24 +121,26 @@ function FiltersPanel() {
               key={option.value}
               value={option.value}
               label={option.label}
-              checked={gender === option.value}
-              onChange={(value) => setGender(value as Gender)}
+              checked={value.gender === option.value}
+              onChange={(v) =>
+                onChange({ ...value, gender: v as Gender })
+              }
             />
           ))}
         </section>
 
-        {/* Города (ListView) */}
+        {/* Города */}
         <section className={styles.filtersSection}>
           <h3 className={styles.filtersSubheader}>Город</h3>
 
           <FilterTree
             resetKey={resetCounter}
-            url='/db/city.json'
+            url="/db/city.json"
             maxVisible={5}
-            showAllText='Все города'
-            collapseText='Скрыть'
-            onSelectionChange={(selected) => {
-              setSelectedCities(selected);
+            showAllText="Все города"
+            collapseText="Скрыть"
+            onSelectionChange={(selected: SelectedItem[]) => {
+              onChange({ ...value, selectedCities: selected });
             }}
           />
         </section>
