@@ -64,11 +64,12 @@
   width: 100%;
   height: auto;
   position: relative;
+  flex-wrap: wrap;
 }
 
 .cardWrapper {
   position: relative;
-  flex: 1;
+  //flex: 1;
 }
 
 .navButton {
