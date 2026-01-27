@@ -1,10 +1,13 @@
 import React from 'react';
+import { NavLink } from 'react-router-dom';
 import styles from './Logo.module.scss';
 import starIcon from '../../assets/Star 6.png';
 
 const Logo: React.FC = () => {
   return (
-    <div className={styles.logo}>
+    <NavLink 
+      to='/'
+      className={styles.logo}>
       <div className={styles.logopic}>
         <img
           src={starIcon}
@@ -15,7 +18,7 @@ const Logo: React.FC = () => {
         />
       </div>
       <p className={styles.logotext}>SkillSwap</p>
-    </div>
+    </NavLink>
   );
 };
 
