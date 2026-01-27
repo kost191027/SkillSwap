@@ -1,85 +1,110 @@
-import React from 'react';
-import { useForm } from '../shared/lib/hooks/useForm';
-import { loginValidation } from '../shared/lib/validation/login';
-import { LoginPageView, type LoginFormData } from './login/LoginPageView';
-import { useNavigate } from 'react-router-dom';
+import { useEffect, useMemo, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
+
+import { LoginPageView } from './login/LoginPageView';
+import type { LoginErrors, LoginFormData } from './login/LoginPageView';
+
 import { useAppDispatch, useAppSelector } from '../app/providers/store';
-import { getUsersThunk, setCurrentUser, setError } from '../entities/user/model/userSlice';
 import {
-  selectAllUsers,
-  selectCurrentUser,
-  selectUsersError,
-} from '../entities/user/model/selectors';
+  loginThunk,
+  clearAuthError,
+  selectAuthError,
+  selectAuthStatus,
+  selectIsAuthenticated,
+} from '../features/auth';
+import { selectUsersLoading, selectUsersError } from '../entities/user/model';
+
+const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /**
  * Страница входа.
  * Реализует валидацию полей и проверку существования пользователя в Сторе.
  */
 const LoginPage = () => {
-  const navigate = useNavigate();
   const dispatch = useAppDispatch();
-  const users = useAppSelector(selectAllUsers);
-  const currentUser = useAppSelector(selectCurrentUser);
-  const reduxError = useAppSelector(selectUsersError);
+  const navigate = useNavigate();
+  const location = useLocation();
 
-  // Подгружаем пользователей в Стор, чтобы не читать файлы напрямую (требование Тимлида)
-  React.useEffect(() => {
-    if (users.length === 0) {
-      dispatch(getUsersThunk());
+  const authStatus = useAppSelector(selectAuthStatus);
+  const authError = useAppSelector(selectAuthError);
+  const isAuthenticated = useAppSelector(selectIsAuthenticated);
+
+  const usersLoading = useAppSelector(selectUsersLoading);
+  const usersError = useAppSelector(selectUsersError);
+
+  const fromPathname = useMemo(() => {
+    const state = location.state as { from?: { pathname?: string } } | null;
+    return state?.from?.pathname || '/';
+  }, [location.state]);
+
+  const [formData, setFormData] = useState<LoginFormData>({ email: '', password: '' });
+  const [errors, setErrors] = useState<LoginErrors>({});
+
+  useEffect(() => {
+    if (isAuthenticated) {
+      navigate(fromPathname, { replace: true });
     }
-  }, [dispatch, users.length]);
+  }, [isAuthenticated, fromPathname, navigate]);
 
-  // Редирект после успешной "авторизации"
-  React.useEffect(() => {
-    if (currentUser) {
-      navigate('/');
+  useEffect(() => {
+    if (authError) {
+      setErrors((prev) => ({ ...prev, common: authError }));
     }
-  }, [currentUser, navigate]);
+  }, [authError]);
 
-  const { values, errors, touched, handleChange, handleBlur, handleSubmit, isValid } = useForm(
-    { email: '', password: '' },
-    loginValidation
-  );
+  const validate = (data: LoginFormData): LoginErrors => {
+    const next: LoginErrors = {};
 
-  const handleLogin = (data: LoginFormData) => {
-    // Проверка наличия пользователя в загруженном списке (бизнес-валидация)
-    const user = users.find((u) => u.email === data.email && u.password === data.password);
+    const email = (data.email || '').trim();
+    const password = data.password || '';
 
-    if (user) {
-      dispatch(setCurrentUser(user));
-    } else {
-      // Устанавливаем общую ошибку согласно UX-требованию (generic error message)
-      dispatch(setError('Некорректный email или пароль'));
-    }
+    if (!email) next.email = 'Введите email';
+    else if (!emailRegex.test(email)) next.email = 'Некорректный email';
+
+    if (!password) next.password = 'Введите пароль';
+
+    if (usersLoading) next.common = 'Пользователи загружаются, попробуйте ещё раз';
+    if (usersError) next.common = usersError;
+
+    return next;
   };
 
-  const getErrors = () => {
-    const displayErrors: Partial<Record<keyof LoginFormData | 'common', string>> = {};
+  const onChange = (data: LoginFormData) => {
+    setFormData(data);
 
-    // Ошибки из Стора (результат проверки существования) показываются как общие
-    if (reduxError) {
-      displayErrors.common = reduxError;
-    } else {
-      // Ошибки полей показываются после блюра
-      if (touched.email) displayErrors.email = errors.email;
-      if (touched.password) displayErrors.password = errors.password;
+    if (Object.keys(errors).length) setErrors({});
+    dispatch(clearAuthError());
+  };
+
+  const onSubmit = async () => {
+    const nextErrors = validate(formData);
+    if (Object.keys(nextErrors).length) {
+      setErrors(nextErrors);
+      return;
     }
 
-    return displayErrors;
+    try {
+      await dispatch(
+        loginThunk({
+          email: (formData.email || '').trim(),
+          password: formData.password || '',
+        })
+      ).unwrap();
+
+      navigate(fromPathname, { replace: true });
+    } catch (e) {
+      const msg = typeof e === 'string' ? e : 'Ошибка авторизации';
+      setErrors({ common: msg });
+    }
   };
 
   return (
     <LoginPageView
-      formData={values}
-      errors={getErrors()}
-      isValid={isValid}
-      onChange={(data) => {
-        if (reduxError) dispatch(setError(null)); // Сброс ошибки при вводе
-        if (data.email !== values.email) handleChange('email', data.email);
-        if (data.password !== values.password) handleChange('password', data.password);
-      }}
-      onBlur={(field) => handleBlur(field)}
-      onSubmit={() => handleSubmit(handleLogin)}
+      formData={formData}
+      errors={errors}
+      onChange={onChange}
+      onSubmit={onSubmit}
+      onRegisterClick={() => navigate('/register')}
       onLogoClick={() => navigate('/')}
       onClose={() => navigate('/')}
     />
