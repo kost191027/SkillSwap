@@ -4,28 +4,15 @@ import { Icon } from '../../shared/ui/icons';
 import { Tag } from '../../shared/ui/tag';
 import { Button } from '../../shared/ui/button';
 import { Text } from '../../shared/ui/text';
-import type { City } from '../../api/types';
+import type { User } from '../../api/types';
 import Avatar from '../../shared/ui/avatar/Avatar';
 import avatarPlaceholder from '/src/shared/assets/user-circle.png';
+import { getFirstName } from '../../shared/helpers/getFirstName';
+import { getAgeFromBirthDate } from '../../shared/helpers/getAgeFromBirthData';
+
 
 interface CardSkillProps {
-  user: {
-    id: number;
-    avatarUrl: string;
-    name: string;
-    location: City | string;
-    age: string;
-    greeting: string;
-    description?: string;
-    skillCanTeach: {
-      id: number;
-      name: string;
-    };
-    subcategoriesWantToLearn: Array<{
-      id: number;
-      name: string;
-    }>;
-  };
+  user: User;
   variant?: 'compact' | 'detailed';
   isLiked?: boolean;
   likesCount?: number;
@@ -70,10 +57,10 @@ export const CardSkill: React.FC<CardSkillProps> = ({
             </button>
           )}
 
-          <Text variant='h3' children={user.name} className={styles.userText} />
+          <Text variant='h3' children={getFirstName(user.name)} className={styles.userText} />
           <Text
             variant='caption'
-            children={`${typeof user.location === 'string' ? user.location : user.location.name}, ${user.age}`}
+            children={`${user.location.name}, ${getAgeFromBirthDate(user.dateOfBirth)}`}
             className={styles.userText}
           />
         </div>
@@ -101,8 +88,8 @@ export const CardSkill: React.FC<CardSkillProps> = ({
             {user.subcategoriesWantToLearn.slice(0, 1).map((skill) => (
               <Tag key={skill.id} type='home' children={skill.name} />
             ))}
-            {user.subcategoriesWantToLearn.length > 2 && (
-              <Tag type='home' children={`+${user.subcategoriesWantToLearn.length - 2}`} />
+            {user.subcategoriesWantToLearn.length > 1 && (
+              <Tag type='home' children={`+${user.subcategoriesWantToLearn.length - 1}`} />
             )}
           </div>
         </div>

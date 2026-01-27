@@ -1,14 +1,68 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import type { PayloadAction } from '@reduxjs/toolkit';
 
+import type { RootState } from '../../../app/providers/store';
+import type { User, City, Skill, Subcategory } from '../../../api/types';
 import { getUsers } from '../../../api/';
-import type { User } from '../../../api/types';
 
-// ---------- THUNK ----------
-export const getUsersThunk = createAsyncThunk<User[]>('users/fetchAll', async () => {
-  const data: User[] = await getUsers();
-  return data;
-});
+// THUNK загружаем данные из файла и собирает полный объект пользователя
+type UserDto = Omit<User, 'location' | 'skillCanTeach' | 'subcategoriesWantToLearn'> & {
+  location: number;                 // cityId
+  skillCanTeach: number;            // skillId
+  subcategoriesWantToLearn: number[]; // subcategoryIds
+};
+
+const UNKNOWN_CITY: City = { id: -1, name: 'Неизвестный город' };
+
+const UNKNOWN_SKILL: Skill = {
+  id: -1,
+  subcategoryId: -1,
+  name: 'Неизвестный навык',
+  description: '',
+};
+
+const UNKNOWN_SUBCATEGORY: Subcategory = {
+  id: -1,
+  name: 'Неизвестная подкатегория',
+  categoryId: -1,
+};
+
+export const getUsersThunk = createAsyncThunk<User[], void, { state: RootState }>(
+  'users/fetchAll',
+  async (_, { getState }) => {
+    const state = getState();
+
+    // Если справочники ещё не загружены — просто будут пустые массивы, и мы подставим UNKNOWN_*
+    const skills = state.skills.skills ?? [];
+    const subcategories = state.subcategory.subcategories ?? [];
+    const cities = state.cities.cities ?? [];
+
+    const cityById = new Map<number, City>(cities.map(c => [c.id, c]));
+    const skillById = new Map<number, Skill>(skills.map(s => [s.id, s]));
+    const subById = new Map<number, Subcategory>(subcategories.map(s => [s.id, s]));
+
+    const raw = (await getUsers()) as unknown as UserDto[];
+
+    const users: User[] = raw.map((u) => {
+      const city = cityById.get(u.location) ?? UNKNOWN_CITY;
+      const skill = skillById.get(u.skillCanTeach) ?? UNKNOWN_SKILL;
+
+      const resolvedSubcats =
+        Array.isArray(u.subcategoriesWantToLearn)
+          ? u.subcategoriesWantToLearn.map(id => subById.get(id) ?? UNKNOWN_SUBCATEGORY)
+          : [];
+
+      return {
+        ...u,
+        location: city,
+        skillCanTeach: skill,
+        subcategoriesWantToLearn: resolvedSubcats,
+      };
+    });
+
+    return users;
+  }
+);
 
 // ---------- TYPES ----------
 export type Credentials = {
@@ -171,7 +225,7 @@ export const userSlice = createSlice({
 
         // 1) users: кладём профиль без email/password
         const loaded = action.payload;
-        state.users = loaded.map(({ email, password, ...user }) => user);
+        state.users = action.payload;
 
         // 2) credentialsByEmail: строим из загруженных данных
         state.credentialsByEmail = {};

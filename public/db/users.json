@@ -11,14 +11,15 @@
     "createdAt": "2023-01-10T08:30:00Z",
     "liked": 42,
     "skillCanTeach": 1,
-    "subcategoriesWantToLearn": [9, 25, 36],
+    "subcategoriesWantToLearn": [9, 25],
     "images": [
       "https://example.com/scrum-board.jpg",
       "https://example.com/team-retrospective.jpg",
       "https://example.com/agile-planning.jpg"
     ],
     "about": "Руководитель IT-проектов с 8-летним опытом. Помогу внедрить процессы, которые не будут грузить команду.",
-    "likedUserIds": []
+    "likedUserIds": [],
+    "greeting": "С удовольствием поделюсь знаниями и практикой."
   },
   {
     "id": 2,
@@ -39,7 +40,8 @@
       "https://example.com/international-meeting.jpg"
     ],
     "about": "Преподаю английский 10 лет. Специализируюсь на технической лексике для IT-специалистов.",
-    "likedUserIds": [34, 43]
+    "likedUserIds": [34, 43],
+    "greeting": "С удовольствием поделюсь знаниями и практикой."
   },
   {
     "id": 3,
@@ -53,14 +55,15 @@
     "createdAt": "2023-03-22T11:45:00Z",
     "liked": 29,
     "skillCanTeach": 5,
-    "subcategoriesWantToLearn": [18, 37, 40],
+    "subcategoriesWantToLearn": [18, 37, 40, 11],
     "images": [
       "https://example.com/ableton-session.jpg",
       "https://example.com/music-production.jpg",
       "https://example.com/electronic-mixing.jpg"
     ],
     "about": "Звукорежиссёр с опытом работы в electronic-музыке. Научу сведению треков в Ableton Live.",
-    "likedUserIds": []
+    "likedUserIds": [],
+    "greeting": "Буду рад обмену опытом и новым знакомствам."
   },
   {
     "id": 4,
@@ -74,14 +77,15 @@
     "createdAt": "2023-04-05T09:15:00Z",
     "liked": 56,
     "skillCanTeach": 6,
-    "subcategoriesWantToLearn": [22, 35, 38],
+    "subcategoriesWantToLearn": [2, 3, 5, 22],
     "images": [
       "https://example.com/meditation-session.jpg",
       "https://example.com/mindfulness-practice.jpg",
       "https://example.com/breathing-techniques.jpg"
     ],
     "about": "Практикующий психолог с акцентом на осознанность. Помогаю снизить тревожность через короткие ежедневные практики.",
-    "likedUserIds": [40]
+    "likedUserIds": [40],
+    "greeting": "Буду рада обмену опытом и новым знакомствам."
   },
   {
     "id": 5,
@@ -95,14 +99,15 @@
     "createdAt": "2023-01-30T16:40:00Z",
     "liked": 18,
     "skillCanTeach": 7,
-    "subcategoriesWantToLearn": [23, 26, 41],
+    "subcategoriesWantToLearn": [23, 26, 41, 35, 38],
     "images": [
       "https://example.com/procreate-art.jpg",
       "https://example.com/digital-character.jpg",
       "https://example.com/concept-art.jpg"
     ],
     "about": "Цифровой художник с опытом работы в инди-играх. Научу создавать персонажей в Procreate без художественного образования.",
-    "likedUserIds": [38, 37, 48]
+    "likedUserIds": [38, 37, 48],
+    "greeting": "Буду рад обмену опытом и новым знакомствам."
   },
   {
     "id": 6,
@@ -116,14 +121,15 @@
     "createdAt": "2023-02-28T10:25:00Z",
     "liked": 45,
     "skillCanTeach": 8,
-    "subcategoriesWantToLearn": [31, 32, 42],
+    "subcategoriesWantToLearn": [31, 32],
     "images": [
       "https://example.com/procrastination-tips.jpg",
       "https://example.com/focus-techniques.jpg",
       "https://example.com/productivity-hacks.jpg"
     ],
     "about": "Коуч по продуктивности. Помогаю бороться с прокрастинацией через микропривычки и управление энергией.",
-    "likedUserIds": [50, 39, 30]
+    "likedUserIds": [50, 39, 30, 42],
+    "greeting": "С удовольствием поделюсь знаниями и практикой."
   },
   {
     "id": 7,
@@ -144,7 +150,8 @@
       "https://example.com/healthy-recipes.jpg"
     ],
     "about": "Шеф-повар с опытом работы в европейских ресторанах. Учу готовить средиземноморские блюда из доступных продуктов.",
-    "likedUserIds": [1]
+    "likedUserIds": [1],
+    "greeting": "Буду рад обмену опытом и новым знакомствам."
   },
   {
     "id": 8,
@@ -158,14 +165,15 @@
     "createdAt": "2023-04-20T15:30:00Z",
     "liked": 52,
     "skillCanTeach": 10,
-    "subcategoriesWantToLearn": [2, 4, 34],
+    "subcategoriesWantToLearn": [2, 4, 34, 12, 8],
     "images": [
       "https://example.com/personal-brand.jpg",
       "https://example.com/social-media-profile.jpg",
       "https://example.com/portfolio-design.jpg"
     ],
     "about": "SMM-специалист с 7-летним опытом. Помогу создать сильный личный бренд для фрилансеров без бюджета на рекламу.",
-    "likedUserIds": []
+    "likedUserIds": [],
+    "greeting": "С удовольствием поделюсь знаниями и практикой."
   },
   {
     "id": 9,
@@ -179,14 +187,15 @@
     "createdAt": "2023-01-18T12:10:00Z",
     "liked": 24,
     "skillCanTeach": 11,
-    "subcategoriesWantToLearn": [24, 27, 29],
+    "subcategoriesWantToLearn": [24, 27],
     "images": [
       "https://example.com/smartphone-photography.jpg",
       "https://example.com/food-photography.jpg",
       "https://example.com/portrait-lighting.jpg"
     ],
     "about": "Фотограф-блогер с 200к подписчиков. Научу снимать качественные фото на смартфон для соцсетей и портфолио.",
-    "likedUserIds": []
+    "likedUserIds": [],
+    "greeting": "С удовольствием поделюсь знаниями и практикой."
   },
   {
     "id": 10,
@@ -200,14 +209,15 @@
     "createdAt": "2023-02-05T09:45:00Z",
     "liked": 39,
     "skillCanTeach": 12,
-    "subcategoriesWantToLearn": [17, 41, 18],
+    "subcategoriesWantToLearn": [17, 41, 18, 20],
     "images": [
       "https://example.com/meal-planning.jpg",
       "https://example.com/healthy-snacks.jpg",
       "https://example.com/nutrition-balance.jpg"
     ],
     "about": "Нутрициолог с медицинским образованием. Помогу составить сбалансированный рацион для плотного рабочего графика.",
-    "likedUserIds": [7, 30]
+    "likedUserIds": [7, 30],
+    "greeting": "Буду рада обмену опытом и новым знакомствам."
   },
   {
     "id": 11,
@@ -221,14 +231,15 @@
     "createdAt": "2023-03-08T14:20:00Z",
     "liked": 27,
     "skillCanTeach": 13,
-    "subcategoriesWantToLearn": [5, 1, 30],
+    "subcategoriesWantToLearn": [5, 1, 30, 33, 35],
     "images": [
       "https://example.com/resume-design.jpg",
       "https://example.com/career-coaching.jpg",
       "https://example.com/interview-preparation.jpg"
     ],
     "about": "HR-специалист в IT-сфере. Помогу переписать резюме так, чтобы его замечали топовые компании.",
-    "likedUserIds": []
+    "likedUserIds": [],
+    "greeting": "С удовольствием поделюсь знаниями и практикой."
   },
   {
     "id": 12,
@@ -242,14 +253,15 @@
     "createdAt": "2023-04-12T11:15:00Z",
     "liked": 48,
     "skillCanTeach": 14,
-    "subcategoriesWantToLearn": [9, 15, 25],
+    "subcategoriesWantToLearn": [9, 15, 25, 28],
     "images": [
       "https://example.com/french-lesson.jpg",
       "https://example.com/paris-travel-tips.jpg",
       "https://example.com/language-practice.jpg"
     ],
     "about": "Преподаватель французского 12 лет. Специализируюсь на языке для путешествий и жизни в Париже.",
-    "likedUserIds": [45, 22, 15]
+    "likedUserIds": [45, 22, 15],
+    "greeting": "С удовольствием поделюсь знаниями и практикой."
   },
   {
     "id": 13,
@@ -263,14 +275,15 @@
     "createdAt": "2023-01-25T10:05:00Z",
     "liked": 33,
     "skillCanTeach": 15,
-    "subcategoriesWantToLearn": [36, 38, 42],
+    "subcategoriesWantToLearn": [36],
     "images": [
       "https://example.com/home-workout.jpg",
       "https://example.com/functional-training.jpg",
       "https://example.com/bodyweight-exercises.jpg"
     ],
     "about": "Фитнес-тренер с 9-летним стажем. Обучаю функциональному тренингу дома без оборудования.",
-    "likedUserIds": [18, 24, 26]
+    "likedUserIds": [18, 24, 26, 38, 42],
+    "greeting": "С удовольствием поделюсь знаниями и практикой."
   },
   {
     "id": 14,
@@ -284,14 +297,15 @@
     "createdAt": "2023-02-19T16:35:00Z",
     "liked": 41,
     "skillCanTeach": 16,
-    "subcategoriesWantToLearn": [20, 31, 33],
+    "subcategoriesWantToLearn": [20, 31],
     "images": [
       "https://example.com/memory-techniques.jpg",
       "https://example.com/study-systems.jpg",
       "https://example.com/learning-hacks.jpg"
     ],
     "about": "Педагог-психолог. Учу методам запоминания информации для экзаменов и профессионального роста.",
-    "likedUserIds": []
+    "likedUserIds": [],
+    "greeting": "С удовольствием поделюсь знаниями и практикой."
   },
   {
     "id": 15,
@@ -305,14 +319,15 @@
     "createdAt": "2023-03-27T09:50:00Z",
     "liked": 22,
     "skillCanTeach": 17,
-    "subcategoriesWantToLearn": [20, 21, 33],
+    "subcategoriesWantToLearn": [20, 21, 33, 38],
     "images": [
       "https://example.com/small-apartment.jpg",
       "https://example.com/storage-systems.jpg",
       "https://example.com/organization-tips.jpg"
     ],
     "about": "Дизайнер интерьеров. Помогу организовать пространство в малогабаритной квартире с умными системами хранения.",
-    "likedUserIds": [6, 37]
+    "likedUserIds": [6, 37],
+    "greeting": "С удовольствием поделюсь знаниями и практикой. Люблю практический подход."
   },
   {
     "id": 16,
@@ -326,14 +341,15 @@
     "createdAt": "2023-04-03T12:40:00Z",
     "liked": 55,
     "skillCanTeach": 18,
-    "subcategoriesWantToLearn": [11, 43, 49],
+    "subcategoriesWantToLearn": [11],
     "images": [
       "https://example.com/video-editing.jpg",
       "https://example.com/color-grading.jpg",
       "https://example.com/youtube-workflow.jpg"
     ],
     "about": "Видеомонтажёр с опытом работы с блогерами. Обучаю быстрому монтажу для YouTube в DaVinci Resolve.",
-    "likedUserIds": [20, 31]
+    "likedUserIds": [20, 31],
+    "greeting": "С удовольствием поделюсь знаниями и практикой."
   },
   {
     "id": 17,
@@ -347,14 +363,15 @@
     "createdAt": "2023-01-14T14:15:00Z",
     "liked": 26,
     "skillCanTeach": 19,
-    "subcategoriesWantToLearn": [6, 30, 42],
+    "subcategoriesWantToLearn": [6, 30, 42, 43, 49],
     "images": [
       "https://example.com/time-management.jpg",
       "https://example.com/priority-system.jpg",
       "https://example.com/work-life-balance.jpg"
     ],
     "about": "Коуч по продуктивности для предпринимателей. Помогаю выстраивать системы управления временем после 40 лет.",
-    "likedUserIds": [43]
+    "likedUserIds": [43],
+    "greeting": "Буду рад обмену опытом и новым знакомствам."
   },
   {
     "id": 18,
@@ -375,7 +392,8 @@
       "https://example.com/learning-systems.jpg"
     ],
     "about": "Эксперт по обучению. Учу методам скорочтения технической литературы для IT-специалистов.",
-    "likedUserIds": [2, 47]
+    "likedUserIds": [2, 47],
+    "greeting": "С удовольствием поделюсь знаниями и практикой."
   },
   {
     "id": 19,
@@ -396,7 +414,8 @@
       "https://example.com/business-correspondence.jpg"
     ],
     "about": "Инженер-переводчик. Преподаю немецкий для работы в инженерных компаниях с акцентом на техническую документацию.",
-    "likedUserIds": [25, 31]
+    "likedUserIds": [25, 31],
+    "greeting": "Буду рад обмену знаниями и новым знакомствам."
   },
   {
     "id": 20,
@@ -417,7 +436,8 @@
       "https://example.com/presentation-skills.jpg"
     ],
     "about": "Копирайтер с опытом в стартапах. Учу превращать сухие данные в захватывающие истории для бизнеса.",
-    "likedUserIds": [6, 27, 39]
+    "likedUserIds": [6, 27, 39],
+    "greeting": "Буду рада обмену опытом и новым знакомствам."
   },
   {
     "id": 21,
@@ -438,7 +458,8 @@
       "https://example.com/workplace-wellness.jpg"
     ],
     "about": "Психолог-практик. Помогаю справляться с тревогой на рабочем месте через осознанность и дыхательные практики.",
-    "likedUserIds": [8, 29, 34]
+    "likedUserIds": [8, 29, 34],
+    "greeting": "Буду рад обмену опытом и новым знакомствам."
   },
   {
     "id": 22,
@@ -459,7 +480,8 @@
       "https://example.com/fundraising-strategy.jpg"
     ],
     "about": "Бизнес-ангел. Обучаю поиску первых инвестиций для малого бизнеса без опыта в стартапах.",
-    "likedUserIds": [27, 35, 17]
+    "likedUserIds": [27, 35, 17],
+    "greeting": "С удовольствием поделюсь знаниями и практикой."
   },
   {
     "id": 23,
@@ -480,7 +502,8 @@
       "https://example.com/creative-expression.jpg"
     ],
     "about": "Арт-терапевт. Использую рисование для работы с эмоциями и личными целями без психологического образования.",
-    "likedUserIds": [38, 32, 34]
+    "likedUserIds": [38, 32, 34],
+    "greeting": "С удовольствием поделюсь знаниями и практикой."
   },
   {
     "id": 24,
@@ -501,7 +524,8 @@
       "https://example.com/post-workout.jpg"
     ],
     "about": "Спортивный нутрициолог. Помогаю быстро восстанавливаться после интенсивных тренировок через сон и питание.",
-    "likedUserIds": []
+    "likedUserIds": [],
+    "greeting": "С удовольствием поделюсь знаниями и практикой."
   },
   {
     "id": 25,
@@ -522,7 +546,8 @@
       "https://example.com/b2b-negotiations.jpg"
     ],
     "about": "Топ-менеджер в B2B-продажах. Делаю ставку на хладнокровные звонки с конверсией выше 30%.",
-    "likedUserIds": [9]
+    "likedUserIds": [9],
+    "greeting": "Буду рад обмену опытом и новым знакомствам."
   },
   {
     "id": 26,
@@ -543,7 +568,8 @@
       "https://example.com/tropical-species.jpg"
     ],
     "about": "Ботаник-любитель. Учу выращивать редкие тропические растения в городской квартире с минимальным уходом.",
-    "likedUserIds": []
+    "likedUserIds": [],
+    "greeting": "С удовольствием поделюсь знаниями и практикой."
   },
   {
     "id": 27,
@@ -564,7 +590,8 @@
       "https://example.com/knowledge-transfer.jpg"
     ],
     "about": "Корпоративный тренер. Специализируюсь на обучении сложным темам для аудитории 35+ без потери внимания.",
-    "likedUserIds": []
+    "likedUserIds": [],
+    "greeting": "Буду рад обмену опытом и новым знакомствам."
   },
   {
     "id": 28,
@@ -578,14 +605,15 @@
     "createdAt": "2023-04-14T13:15:00Z",
     "liked": 53,
     "skillCanTeach": 30,
-    "subcategoriesWantToLearn": [25, 26, 28],
+    "subcategoriesWantToLearn": [25, 26, 28, 33, 35],
     "images": [
       "https://example.com/acting-improvisation.jpg",
       "https://example.com/confidence-building.jpg",
       "https://example.com/spontaneity-practice.jpg"
     ],
     "about": "Актриса театра и кино. Помогаю развить спонтанность и раскрепощённость через импровизацию.",
-    "likedUserIds": [32, 10, 15]
+    "likedUserIds": [32, 10, 15],
+    "greeting": "С удовольствием поделюсь знаниями и практикой."
   },
   {
     "id": 29,
@@ -606,7 +634,8 @@
       "https://example.com/cultural-etiquette.jpg"
     ],
     "about": "Переводчик с китайского. Преподаю язык для бизнес-переговоров с акцентом на культурные особенности.",
-    "likedUserIds": []
+    "likedUserIds": [],
+    "greeting": "Буду рад обмену знаниями и новым знакомствам."
   },
   {
     "id": 30,
@@ -627,7 +656,8 @@
       "https://example.com/digital-detox.jpg"
     ],
     "about": "Практик осознанности. Учу сохранять фокус в условиях многозадачности через короткие практики.",
-    "likedUserIds": [45, 32, 47]
+    "likedUserIds": [45, 32, 47],
+    "greeting": "С удовольствием поделюсь знаниями и практикой."
   },
   {
     "id": 31,
@@ -648,7 +678,8 @@
       "https://example.com/floor-installation.jpg"
     ],
     "about": "Мастер по ремонту. Обучаю косметическому ремонту квартиры своими руками без вызова специалистов.",
-    "likedUserIds": [37, 26]
+    "likedUserIds": [37, 26],
+    "greeting": "С удовольствием поделюсь знаниями и практикой."
   },
   {
     "id": 32,
@@ -669,7 +700,8 @@
       "https://example.com/professional-goals.jpg"
     ],
     "about": "Карьерный коуч. Помогаю ставить цели и находить наставника в условиях нестабильного рынка труда.",
-    "likedUserIds": [37, 43]
+    "likedUserIds": [37, 43],
+    "greeting": "С удовольствием поделюсь знаниями и практикой."
   },
   {
     "id": 33,
@@ -690,7 +722,8 @@
       "https://example.com/offline-activities.jpg"
     ],
     "about": "Эксперт по цифровому здоровью. Помогаю вернуть контроль над экранами и создать баланс между работой и личной жизнью.",
-    "likedUserIds": [26, 28, 13]
+    "likedUserIds": [26, 28, 13],
+    "greeting": "Буду рад обмену опытом и новым знакомствам."
   },
   {
     "id": 34,
@@ -711,7 +744,8 @@
       "https://example.com/fan-communication.jpg"
     ],
     "about": "Филолог-японист. Преподаю разговорные фразы и сленг из аниме для начинающих фанатов.",
-    "likedUserIds": [18, 1]
+    "likedUserIds": [18, 1],
+    "greeting": "Буду рада обмену знаниями и новым знакомствам."
   },
   {
     "id": 35,
@@ -732,7 +766,8 @@
       "https://example.com/wall-art.jpg"
     ],
     "about": "Дизайнер интерьеров. Учу создавать уникальный декор для дома из подручных материалов без специальных инструментов.",
-    "likedUserIds": []
+    "likedUserIds": [],
+    "greeting": "С удовольствием поделюсь знаниями и практикой. Люблю практический подход."
   },
   {
     "id": 36,
@@ -753,7 +788,8 @@
       "https://example.com/financial-goals.jpg"
     ],
     "about": "Финансовый аналитик. Создаю шаблоны Excel для ведения семейного бюджета с учётом накоплений и долгосрочных целей.",
-    "likedUserIds": [43]
+    "likedUserIds": [43],
+    "greeting": "Буду рада обмену опытом и новым знакомствам."
   },
   {
     "id": 37,
@@ -774,7 +810,8 @@
       "https://example.com/storage-solutions.jpg"
     ],
     "about": "Организатор пространства. Помогаю оптимизировать системы хранения одежды в малогабаритных квартирах.",
-    "likedUserIds": [34, 32, 24]
+    "likedUserIds": [34, 32, 24],
+    "greeting": "Буду рад обмену опытом и новым знакомствам."
   },
   {
     "id": 38,
@@ -795,7 +832,8 @@
       "https://example.com/self-study-plan.jpg"
     ],
     "about": "Преподаватель английского. Делаю ставку на подготовку к IELTS за 3 месяца без репетиторов через стратегии набора баллов.",
-    "likedUserIds": [17]
+    "likedUserIds": [17],
+    "greeting": "С удовольствием поделюсь знаниями и практикой."
   },
   {
     "id": 39,
@@ -816,7 +854,8 @@
       "https://example.com/learning-motivation.jpg"
     ],
     "about": "Геймификация в обучении. Превращаю скучные темы в увлекательные квесты для детей и взрослых.",
-    "likedUserIds": [30, 33, 32]
+    "likedUserIds": [30, 33, 32],
+    "greeting": "Буду рад обмену опытом и новым знакомствам."
   },
   {
     "id": 40,
@@ -837,7 +876,8 @@
       "https://example.com/digital-transformation.jpg"
     ],
     "about": "Цифровой стратег. Помогаю малому бизнесу выйти в онлайн за 30 дней: от сайта до настройки доставки.",
-    "likedUserIds": [36, 44, 3]
+    "likedUserIds": [36, 44, 3],
+    "greeting": "Буду рада обмену опытом и новым знакомствам."
   },
   {
     "id": 41,
@@ -858,7 +898,8 @@
       "https://example.com/hotel-communication.jpg"
     ],
     "about": "Гид с 10-летним стажем. Преподаю испанский для работы в туризме: от обслуживания гостей до организации экскурсий.",
-    "likedUserIds": [21, 30]
+    "likedUserIds": [21, 30],
+    "greeting": "Буду рад обмену знаниями и новым знакомствам."
   },
   {
     "id": 42,
@@ -879,7 +920,8 @@
       "https://example.com/sound-quality.jpg"
     ],
     "about": "Подкастер с 50к подписчиков. Обучаю обработке звука в Audacity для чистого аудио без профессионального оборудования.",
-    "likedUserIds": []
+    "likedUserIds": [],
+    "greeting": "С удовольствием поделюсь знаниями и практикой."
   },
   {
     "id": 43,
@@ -900,7 +942,8 @@
       "https://example.com/mobility-exercises.jpg"
     ],
     "about": "Йога-терапевт. Создаю 15-минутные комплексы для снятия напряжения в шее и спине во время рабочего дня.",
-    "likedUserIds": [46, 47, 33]
+    "likedUserIds": [46, 47, 33],
+    "greeting": "Буду рад обмену опытом и новым знакомствам."
   },
   {
     "id": 44,
@@ -921,7 +964,8 @@
       "https://example.com/social-media-integration.jpg"
     ],
     "about": "Веб-дизайнер. Помогаю создать сайт-визитку на Tilda за 1 вечер без навыков программирования.",
-    "likedUserIds": [29, 12]
+    "likedUserIds": [29, 12],
+    "greeting": "С удовольствием поделюсь знаниями и практикой. Люблю практический подход."
   },
   {
     "id": 45,
@@ -942,7 +986,8 @@
       "https://example.com/balcony-plants.jpg"
     ],
     "about": "Ландшафтный дизайнер. Учу создавать вертикальные сады для балконов и маленьких кухонь с использованием гидропоники.",
-    "likedUserIds": [48, 31, 5]
+    "likedUserIds": [48, 31, 5],
+    "greeting": "Буду рад обмену опытом и новым знакомствам. Люблю практический подход."
   },
   {
     "id": 46,
@@ -963,7 +1008,8 @@
       "https://example.com/professional-growth.jpg"
     ],
     "about": "Психолог-коуч. Помогаю снизить внутреннюю критику и развить уверенность в профессиональной деятельности.",
-    "likedUserIds": [32, 24]
+    "likedUserIds": [32, 24],
+    "greeting": "С удовольствием поделюсь знаниями и практикой."
   },
   {
     "id": 47,
@@ -984,7 +1030,8 @@
       "https://example.com/video-editing.jpg"
     ],
     "about": "Видеоблогер с 1 млн подписчиков. Учу снимать виральные видео для Reels и Shorts с учётом алгоритмов 2024 года.",
-    "likedUserIds": []
+    "likedUserIds": [],
+    "greeting": "С удовольствием поделюсь знаниями и практикой."
   },
   {
     "id": 48,
@@ -1005,7 +1052,8 @@
       "https://example.com/screen-free.jpg"
     ],
     "about": "Семейный психолог. Разработала методики цифрового детокса для семей с детьми для возврата живого общения.",
-    "likedUserIds": [49]
+    "likedUserIds": [49],
+    "greeting": "Буду рада обмену опытом и новым знакомствам. Люблю практический подход."
   },
   {
     "id": 49,
@@ -1026,7 +1074,8 @@
       "https://example.com/budget-optimization.jpg"
     ],
     "about": "Digital-маркетолог. Специализируюсь на контекстной рекламе в Яндекс.Директ с CPA ниже рынка.",
-    "likedUserIds": [10, 29, 1]
+    "likedUserIds": [10, 29, 1],
+    "greeting": "С удовольствием поделюсь знаниями и практикой. Люблю практический подход."
   },
   {
     "id": 50,
@@ -1040,13 +1089,14 @@
     "createdAt": "2023-02-07T14:45:00Z",
     "liked": 42,
     "skillCanTeach": 2,
-    "subcategoriesWantToLearn": [1, 7, 2],
+    "subcategoriesWantToLearn": [1, 7, 2, 20, 21, 33],
     "images": [
       "https://example.com/remote-team.jpg",
       "https://example.com/team-engagement.jpg",
       "https://example.com/virtual-meetings.jpg"
     ],
     "about": "HR-директор в IT-компании. Обучаю мотивации распределённых команд без ежедневных митингов.",
-    "likedUserIds": []
+    "likedUserIds": [],
+    "greeting": "Буду рада обмену опытом и новым знакомствам."
   }
 ]

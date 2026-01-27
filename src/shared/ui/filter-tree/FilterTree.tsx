@@ -47,7 +47,7 @@ const FilterTree: React.FC<FilterTreeProps> = ({
       fetch(url!)
         .then((res) => res.json())
         .then((data) => {
-          const list = data.cities || data.subcategories || data.categories || [];
+          const list = data || [];
           if (!Array.isArray(list)) {
             console.error(
               'Invalid flat data format: expected array under "cities", "subcategories", or "categories"'
