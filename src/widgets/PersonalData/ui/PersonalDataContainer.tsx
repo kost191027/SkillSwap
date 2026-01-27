@@ -6,13 +6,20 @@ import { personalDataValidation } from '../../../shared/lib/validation/login';
 import { useAppSelector } from '../../../app/providers/store';
 import { selectCurrentUser } from '../../../entities/user/model/selectors';
 
+const mapGender = (g: unknown) => {
+  const s = String(g ?? '').toLowerCase();
+  if (s.includes('женский')) return 'female';
+  if (s.includes('мужской')) return 'male';
+  return s;
+};
+
 export const PersonalDataContainer = () => {
   const user = useAppSelector(selectCurrentUser);
 
-  const { values, errors, touched, handleChange, handleBlur, setValues } = useForm(
+  const { values, handleChange, setValues } = useForm(
     {
       name: '',
-      email: 'user@example.com',
+      email: '',
       about: '',
       city: '',
       gender: '',
@@ -20,31 +27,26 @@ export const PersonalDataContainer = () => {
     },
     personalDataValidation
   );
-  const [citiesList, setCitiesList] = React.useState<{ value: string; label: string }[]>([]);
+
+  const [cities, setCities] = React.useState<{ value: string; label: string }[]>([]);
 
   React.useEffect(() => {
-    const initData = async () => {
-      try {
-        const cities = await getCities();
-        setCitiesList(cities.map((c) => ({ value: c.name, label: c.name })));
-      } catch (error) {
-        console.error('Failed to fetch cities', error);
-      }
-    };
-    initData();
+    getCities().then((list) => {
+      setCities(list.map((c) => ({ value: c.name, label: c.name })));
+    });
   }, []);
 
   React.useEffect(() => {
-    if (user) {
-      setValues({
-        name: user.name,
-        email: user.email || 'user@example.com',
-        about: user.about,
-        city: user.location.name,
-        gender: user.gender,
-        date: user.dateOfBirth ? new Date(user.dateOfBirth) : null,
-      });
-    }
+    if (!user) return;
+
+    setValues({
+      name: user.name,
+      email: user.email,
+      about: user.about,
+      city: typeof user.location === 'number' ? '' : user.location?.name ?? '',
+      gender: mapGender(user.gender),
+      date: user.dateOfBirth ? new Date(user.dateOfBirth) : null,
+    });
   }, [user, setValues]);
 
   if (!user) return <div>Загрузка...</div>;
@@ -52,27 +54,23 @@ export const PersonalDataContainer = () => {
   return (
     <PersonalData
       emailValue={values.email}
-      emailOnChange={(val) => handleChange('email', val)}
+      emailOnChange={(v) => handleChange('email', v)}
       nameValue={values.name}
-      nameOnChange={(val) => handleChange('name', val)}
+      nameOnChange={(v) => handleChange('name', v)}
       dateValue={values.date}
-      dateOnChange={(date) => handleChange('date', date)}
+      dateOnChange={(d) => handleChange('date', d)}
       genderValue={values.gender}
-      genderOnChange={(val) => handleChange('gender', val)}
+      genderOnChange={(v) => handleChange('gender', v)}
       cityValue={values.city}
-      cities={citiesList}
-      cityOnChange={(val) => handleChange('city', val)}
+      cities={cities}
+      cityOnChange={(v) => handleChange('city', v)}
       aboutValue={values.about}
-      aboutOnChange={(val) => handleChange('about', val)}
-      saveOnClick={() => console.log('Saving:', values)}
+      aboutOnChange={(v) => handleChange('about', v)}
+      saveOnClick={() => {}}
       foto={user.avatarUrl}
       iconOnClick={() => {}}
       saveDisabled={false}
-      errors={{
-        email: touched.email ? errors.email : undefined,
-        name: touched.name ? errors.name : undefined,
-      }}
-      onBlur={(field) => handleBlur(field)}
+      errors={{}}
     />
   );
 };
