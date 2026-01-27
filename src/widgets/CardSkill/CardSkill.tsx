@@ -42,8 +42,8 @@ export const CardSkill: React.FC<CardSkillProps> = ({
           fallbackSrc={avatarPlaceholder}
           alt={user.name}
           className={styles.userAvatar}
-          loading="lazy"
-          decoding="async"
+          loading='lazy'
+          decoding='async'
         />
         <div className={styles.userInfo}>
           {isCompact && onLikeClick && (

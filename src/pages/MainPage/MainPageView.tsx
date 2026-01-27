@@ -62,12 +62,7 @@ export const MainPageView: React.FC<MainPageViewProps> = ({
 }) => {
   return (
     <div className={styles.page}>
-      <Header
-        isAuth={isAuth}
-        searchValue={searchValue}
-        onSearchChange={onSearchChange}
-      />
-
+      <Header isAuth={isAuth} searchValue={searchValue} onSearchChange={onSearchChange} />
       <div className={styles.mainContainer}>
         <aside className={styles.sidebar}>
           <FiltersPanel value={filters} onChange={onFiltersChange} />

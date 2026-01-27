@@ -25,6 +25,10 @@
     height: 3rem;
     box-sizing: border-box;
 
+    &.error {
+      border-color: #ff4d4f;
+    }
+
     .input {
       border: none;
       outline: none;
@@ -59,6 +63,12 @@
         color: var(--color-text);
       }
     }
+  }
+
+  .errorText {
+    color: #ff4d4f;
+    font-size: 12px;
+    margin-top: 2px;
   }
 
   .calendar {
@@ -202,6 +212,7 @@
     opacity: 0;
     transform: translateY(-10px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);

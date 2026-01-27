@@ -1,0 +1,62 @@
+.registerPageModal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* Прижали к верху */
+  z-index: 1000;
+  inset: 0;
+}
+
+.modalOverlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1;
+}
+
+.modalContent {
+  position: relative;
+  background-color: #fff;
+  border-radius: 0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  width: 1440px; /* Фиксированная ширина по ТЗ */
+  height: 1024px; /* Фиксированная высота по ТЗ */
+  overflow: hidden;
+  z-index: 2;
+  margin-top: 0; /* Убираем лишние отступы сверху */
+}
+
+/* Для RegistrationWizard внутри modalContent */
+.modalContent > .registrationWizard {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 1439px) {
+  .modalContent {
+    width: calc(100vw - 32px); /* Почти на всю ширину с отступами */
+    height: calc(100vh - 32px); /* Почти на всю высоту с отступами */
+    max-width: 1440px;
+    max-height: 1024px;
+  }
+}
+
+/* Мобильные устройства */
+@media (max-width: 768px) {
+  .modalContent {
+    width: 100vw;
+    height: 100vh;
+    margin: 0;
+    border-radius: 0;
+  }
+
+  .modalContent > .registrationWizard {
+    padding: 0 16px; /* Отступы по краям на мобильных */
+  }
+}

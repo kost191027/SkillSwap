@@ -1,17 +1,17 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import Error404Page from '../pages/Error404Page';
+import FavoritesPage from '../pages/FavoritesPage';
+import LoginPage from '../pages/LoginPage';
 import MainPage from '../pages/MainPage';
 import ProfilePage from '../pages/ProfilePage';
-import LoginPage from '../pages/LoginPage';
-import RegisterPage from '../pages/RegisterPage';
-import FavoritesPage from '../pages/FavoritesPage';
+import RegisterPage from '../pages/register/RegisterPage';
 import SkillPage from '../pages/SkillPage';
-import Error404Page from '../pages/Error404Page';
 import { PersonalData } from '../widgets/PersonalData';
 import { UserExchanges } from '../widgets/UserExchanges';
 import { UserFavorites } from '../widgets/UserFavorites';
+import UserRequests from '../widgets/UserRequests';
 import { UserSkills } from '../widgets/UserSkills';
 import { ProtectedRoute } from './providers/ProtectedRoute';
-import UserRequests from '../widgets/UserRequests';
 
 const AppRouter = () => (
   <BrowserRouter>

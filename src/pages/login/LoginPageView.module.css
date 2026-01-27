@@ -81,12 +81,10 @@
   line-height: 1.3;
 }
 
-/* ✅ НЕ перекрашиваем кнопку вручную — пусть Button делает как в Storybook */
 .loginButton {
   margin-top: 8px;
 }
 
-/* ссылка */
 .registerLink {
   border: none;
   background: transparent;
@@ -103,7 +101,6 @@
   text-decoration: underline;
 }
 
-/* ✅ правая карточка: отступы как в макете */
 .illustrationInner {
   width: 100%;
   height: 100%;

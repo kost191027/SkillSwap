@@ -38,16 +38,13 @@ export const Error404PageUI: React.FC<Error404PageUIProps> = ({
           onSearchChange={onSearchChange || (() => {})}
         />
       )}
-      
+
       <div className={styles.contentWrapper}>
         <div className={styles.errorContainer}>
-          <ErrorPageComponent
-            errorType={errorType}
-            onRetry={onRetry}
-          />
+          <ErrorPageComponent errorType={errorType} onRetry={onRetry} />
         </div>
       </div>
-      
+
       {showFooter && <Footer />}
     </div>
   );

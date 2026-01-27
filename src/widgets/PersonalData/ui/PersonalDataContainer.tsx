@@ -1,69 +1,76 @@
 import React from 'react';
-import { useOutletContext } from 'react-router-dom';
-import type { User } from '../../../api/types';
 import { getCities } from '../../../api';
 import PersonalData from '../PersonalData';
+import { useForm } from '../../../shared/lib/hooks/useForm';
+import { personalDataValidation } from '../../../shared/lib/validation/login';
+import { useAppSelector } from '../../../app/providers/store';
+import { selectCurrentUser } from '../../../entities/user/model/selectors';
+
+const mapGender = (g: unknown) => {
+  const s = String(g ?? '').toLowerCase();
+  if (s.includes('женский')) return 'female';
+  if (s.includes('мужской')) return 'male';
+  return s;
+};
 
 export const PersonalDataContainer = () => {
-    const user = useOutletContext<User | null>();
-    const [formData, setFormData] = React.useState({
-        name: '',
-        // TODO: Получать email из реального объекта пользователя (сейчас API не возвращает email)
-        email: 'user@example.com',
-        about: '',
-        city: '',
-        gender: '',
-        date: null as Date | null,
+  const user = useAppSelector(selectCurrentUser);
+
+  const { values, handleChange, setValues } = useForm(
+    {
+      name: '',
+      email: '',
+      about: '',
+      city: '',
+      gender: '',
+      date: null as Date | null,
+    },
+    personalDataValidation
+  );
+
+  const [cities, setCities] = React.useState<{ value: string; label: string }[]>([]);
+
+  React.useEffect(() => {
+    getCities().then((list) => {
+      setCities(list.map((c) => ({ value: c.name, label: c.name })));
     });
-    const [citiesList, setCitiesList] = React.useState<{ value: string; label: string }[]>([]);
+  }, []);
 
-    React.useEffect(() => {
-        const initData = async () => {
-            try {
-                const cities = await getCities();
-                setCitiesList(cities.map(c => ({ value: c.name, label: c.name })));
-            } catch (error) {
-                console.error("Failed to fetch cities", error);
-            }
-        };
-        initData();
-    }, []);
+  React.useEffect(() => {
+    if (!user) return;
 
-    React.useEffect(() => {
-        if (user) {
-            setFormData({
-                name: user.name,
-                email: 'user@example.com',
-                about: user.about,
-                city: user.location.name,
-                gender: user.gender,
-                date: new Date(user.dateOfBirth),
-            });
-        }
-    }, [user]);
+    setValues({
+      name: user.name,
+      email: user.email,
+      about: user.about,
+      city: typeof user.location === 'number' ? '' : user.location?.name ?? '',
+      gender: mapGender(user.gender),
+      date: user.dateOfBirth ? new Date(user.dateOfBirth) : null,
+    });
+  }, [user, setValues]);
 
-    if (!user) {
-        return <div>Loading...</div>;
-    }
+  if (!user) return <div>Загрузка...</div>;
 
-    const props = {
-        emailValue: formData.email,
-        emailOnChange: (value: string) => setFormData(prev => ({ ...prev, email: value })),
-        nameValue: formData.name,
-        nameOnChange: (value: string) => setFormData(prev => ({ ...prev, name: value })),
-        dateValue: formData.date,
-        dateOnChange: (date: Date | null) => setFormData(prev => ({ ...prev, date })),
-        genderValue: formData.gender,
-        genderOnChange: (value: string) => setFormData(prev => ({ ...prev, gender: value })),
-        cityValue: formData.city,
-        cities: citiesList,
-        cityOnChange: (value: string) => setFormData(prev => ({ ...prev, city: value })),
-        aboutValue: formData.about,
-        aboutOnChange: (value: string) => setFormData(prev => ({ ...prev, about: value })),
-        saveOnClick: () => { console.log('Saving:', formData); },
-        foto: user.avatarUrl,
-        iconOnClick: () => { },
-        saveDisabled: false,
-    };
-    return <PersonalData {...props} />;
+  return (
+    <PersonalData
+      emailValue={values.email}
+      emailOnChange={(v) => handleChange('email', v)}
+      nameValue={values.name}
+      nameOnChange={(v) => handleChange('name', v)}
+      dateValue={values.date}
+      dateOnChange={(d) => handleChange('date', d)}
+      genderValue={values.gender}
+      genderOnChange={(v) => handleChange('gender', v)}
+      cityValue={values.city}
+      cities={cities}
+      cityOnChange={(v) => handleChange('city', v)}
+      aboutValue={values.about}
+      aboutOnChange={(v) => handleChange('about', v)}
+      saveOnClick={() => {}}
+      foto={user.avatarUrl}
+      iconOnClick={() => {}}
+      saveDisabled={false}
+      errors={{}}
+    />
+  );
 };

@@ -40,17 +40,17 @@ export const DifferentSizes: Story = {
   render: () => (
     <div style={{ display: 'flex', gap: 24, alignItems: 'center' }}>
       <Avatar
-        src="https://i.pravatar.cc/100?img=10"
+        src='https://i.pravatar.cc/100?img=10'
         style={{ width: 40, height: 40, borderRadius: '50%' }}
       />
 
       <Avatar
-        src="https://i.pravatar.cc/150?img=11"
+        src='https://i.pravatar.cc/150?img=11'
         style={{ width: 80, height: 80, borderRadius: '50%' }}
       />
 
       <Avatar
-        src="https://i.pravatar.cc/200?img=12"
+        src='https://i.pravatar.cc/200?img=12'
         style={{ width: 120, height: 120, borderRadius: '50%' }}
       />
     </div>
