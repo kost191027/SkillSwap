@@ -22,31 +22,23 @@ export interface Skill {
   description: string;
 }
 
+export type UserLocation = number | City;
+
 export interface User {
   id: number;
   avatarUrl: string;
   name: string;
-  location: City;
+  location: UserLocation;
   dateOfBirth: string;
-  age: string;
   gender: string;
-  email: string;
-  password: string;
-  about: string;
   email?: string;
   password?: string;
-  // Добавлен дополнотельный тип Приветствие-greeting.
-
-  // По макету это отличается от описания - description
-  // TODO - обновить users.json либо вернуть как было, но тогда информация будет дублироваться в CardSkill.tsx и SkillDescription
-  greeting: string;
-  liked: number;
+  about: string;
+  greeting?: string;
+  createdAt?: string;
+  liked?: number;
   likedUserIds?: number[];
-  skillCanTeach: Skill;
-
-  images: string[];
-  subcategoriesWantToLearn: Subcategory[];
+  skillCanTeach?: number;
+  subcategoriesWantToLearn?: number[];
+  images?: string[];
 }
-
-// JSON содержит email/password, но в доменной модели User их нет
-//export type UserFromJson = User & { email: string; password: string };
