@@ -101,7 +101,6 @@ export const LoginPageView: React.FC<LoginPageViewProps> = ({
               type='button'
               onClick={onSubmit}
               className={styles.loginButton}
-              disabled={!isValid}
             >
               Войти
             </Button>

@@ -29,12 +29,15 @@ const initialState: AuthState = {
 export type LoginPayload = {
   email: string;
   password: string;
+  /** куда редиректить после успешного входа (например, url из location.state.from) */
+  redirectTo?: string;
 };
 
 // что вернём при успешном логине
 type LoginResult = {
   token: string;
   userId: number;
+  redirectTo: string;
 };
 
 // LOGIN THUNK: проверяем email+password через credentialsByEmail в usersSlice
@@ -44,20 +47,20 @@ export const loginThunk = createAsyncThunk<
   { state: RootState; rejectValue: string }
 >(
   'auth/login',
-  async ({ email, password }, { getState, rejectWithValue }) => {
+  async ({ email, password, redirectTo }, { getState, rejectWithValue }) => {
     const creds = getState().users.credentialsByEmail[email];
 
     if (!creds || creds.password !== password) {
       return rejectWithValue('Неверный email или пароль');
     }
 
-    // создаем токен
-    const token = `token_${creds.id}_${Date.now()}`;
+    // создаем mock-JWT токен (по ТЗ)
+    const token = 'token123';
 
     localStorage.setItem(AUTH_TOKEN_KEY, token);
     localStorage.setItem(AUTH_USER_ID_KEY, String(creds.id));
 
-    return { token, userId: creds.id };
+    return { token, userId: creds.id, redirectTo: redirectTo || '/' };
   }
 );
 
@@ -104,7 +107,7 @@ export const authSlice = createSlice({
         state.currentUserId = action.payload.userId;
         state.isAuthenticated = true;
         state.error = null;
-        state.redirectTo = '/';
+        state.redirectTo = action.payload.redirectTo;
       })
       .addCase(loginThunk.rejected, (state, action) => {
         state.status = 'failed';
