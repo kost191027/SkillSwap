@@ -47,4 +47,20 @@ export const Subcategories: Story = {
       />
     );
   },
+}
+
+export const SubcategoriesFromMulticategories: Story = {
+  render: () => {
+    const [selected, setSelected] = useState<number[]>([]);
+    return (
+      <Multiselect
+        label='Подкатегории'
+        subcategoriesUrl='/db/subcategories.json'
+        categoryId={[1, 2, 3]}
+        placeholder='Выберите подкатегории'
+        selectedIds={selected}
+        onSelectionChange={setSelected}
+      />
+    );
+  },
 };
