@@ -3,9 +3,14 @@
   border: 1px dashed var(--color-caption);
   border-radius: 0.75rem;
   padding: 1.25rem;
+  height: 7.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .dropArea {
+  padding: 0;
   max-width: 100%;
   display: flex;
   align-items: center;
@@ -23,7 +28,7 @@
 
 .withFile {
   min-height: auto;
-  padding: 0.75rem;
+  //padding: 0.75rem;
 }
 
 .placeholder {
@@ -62,8 +67,8 @@
 }
 
 .imagePreview {
-  max-width: 100%;
-  max-height: 200px;
+  max-width: 90%;
+  max-height: 70px;
   object-fit: contain;
 }
 
