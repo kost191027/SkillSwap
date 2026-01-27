@@ -1,8 +1,13 @@
 .filters {
   max-inline-size: 284px;
-  padding: 20px;
+  padding: 20px 0 20px 20px;
   border-radius: 12px;
   background-color: var(--color-card);
+  position: sticky;
+  top: 110px;
+  max-height: calc(100vh - 110px);
+  display: flex;
+  flex-direction: column;
 }
 
 .filtersHeaderRow {
@@ -94,6 +99,8 @@
   flex-direction: column;
   gap: 9px;
   margin-block-start: 16px;
+  overflow-y: auto;
+  flex: 1;
 }
 
 .filtersSection {
