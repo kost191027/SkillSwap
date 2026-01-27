@@ -5,7 +5,7 @@ import { useAppSelector, useAppDispatch } from './store';
 import { hydrateAuthFromStorage, selectIsAuthenticated } from '../../features/auth';
 
 interface ProtectedRouteProps {
-  children: ReactElement;
+  children?: ReactElement;
 }
 
 export const ProtectedRoute = ({ children }: ProtectedRouteProps) => {
