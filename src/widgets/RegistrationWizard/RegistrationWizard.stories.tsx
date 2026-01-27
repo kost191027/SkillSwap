@@ -1,133 +1,172 @@
-import React, { useState } from 'react';
+import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { RegistrationWizard } from './RegistrationWizard';
-import type { RegistrationData, RegistrationErrors } from './RegistrationWizard'; 
+import RegistrationWizard from './RegistrationWizard';
+import type { RegistrationData } from './RegistrationWizard'; 
 
+// Метаданные компонента
 const meta: Meta<typeof RegistrationWizard> = {
   title: 'Widgets/RegistrationWizard',
   component: RegistrationWizard,
-  parameters: {
-    layout: 'fullscreen', // чтобы видеть весь экран регистрации
+  tags: ['autodocs'],
+  argTypes: {
+    onLogoClick: { action: 'logoClicked' },
+    onClose: { action: 'closed' },
+    onSubmit: { action: 'submitted' },
   },
-  argTypes: {},
 };
 
 export default meta;
 
 type Story = StoryObj<typeof RegistrationWizard>;
 
-// Вспомогательные данные для стори
-const defaultData: RegistrationData = {
-  email: '',
-  password: '',
-  name: '',
-  birthDate: '',
-  gender: '',
-  city: '',
-  wantToLearn: [],
-  avatarBase64: '',
-  skillName: '',
-  categoryId: undefined,
-  subcategoryId: undefined,
-  description: '',
-  image: '',
-  imagesBase64: '',
-};
 
-const filledData: RegistrationData = {
-  ...defaultData,
-  email: 'user@example.com',
-  password: 'secret123',
-  name: 'Анна Иванова',
-  birthDate: '1990-05-15',
-  gender: 'female',
+// Вспомогательные данные для стори
+const mockData: RegistrationData = {
+  email: 'test@example.com',
+  password: 'password123',
+  name: 'Иван Иванов',
+  birthDate: '1990-01-01',
+  gender: 'male',
   city: 'Москва',
   wantToLearn: [
-    { name: 'Английский язык', categoryId: 1, subcategoryId: 2 },
+    { name: 'JavaScript', categoryId: 1, subcategoryId: 1 },
+    { name: 'TypeScript', categoryId: 1, subcategoryId: 2 },
   ],
-  skillName: 'Рисование акварелью',
-  categoryId: 3,
-  subcategoryId: 5,
-  description: 'Учу основам акварели: смешивание цветов, работа с тоном, композиция.',
-  image: '/src/shared/assets/sample-skill.png',
+  avatarBase64: 'data:image/png;base64,...',
+  skillName: 'React Development',
+  categoryId: 1,
+  subcategoryId: 2,
+  description: 'Опытный разработчик React, готов делиться знаниями.',
+  image: 'data:image/png;base64,...',
+  imagesBase64: 'data:image/png;base64,...',
 };
 
-const errorData = {
-  email: 'Email обязателен',
-  password: 'Пароль обязателен',
-  wantToLearn: 'Выберите навык, которому хотите научиться',
-  canTeach: 'Название навыка обязательно',
-};
-
-// Стори: пустой wizard, шаг 1
-export const EmptyStep1: Story = {
+// Базовая история (все пропсы по умолчанию)
+export const Default: Story = {
   args: {
-    // Здесь мы не передаём props, т. к. RegistrationWizard не принимает внешних props
-    // Но Storybook требует хотя бы один export с args
+    onLogoClick: () => {},
+    onClose: () => {},
+    onSubmit: (data) => console.log('Form submitted:', data),
   },
-  render: () => <RegistrationWizard />,
 };
 
-// Стори: заполненные данные, шаг 1
-export const FilledStep1: Story = {
-  render: () => {
-    const [data] = useState(filledData);
+// История с заполненными данными (шаг 1)
+export const Step1Filled: Story = {
+  args: {
+    ...Default.args,
+    onSubmit: (data) => {
+      console.log('Step 1 data:', { email: data.email, password: data.password });
+    },
+  },
+  render: (args) => {
+    const [data, setData] = React.useState<RegistrationData>(mockData);
     return (
       <RegistrationWizard
-        // Чтобы подменить состояние, нужно обернуть в провайдер или использовать декораторы
-        // Но проще создать mock-версию с фиксированным step и data
+        {...args}
+        onSubmit={(data) => {
+          setData(data);
+          args.onSubmit?.(data);
+        }}
       />
     );
   },
 };
 
-// Для демонстрации разных шагов и состояний создадим обёртки
+// История для шага 2 (личная информация)
+export const Step2: Story = {
+  args: {
+    ...Default.args,
+    onSubmit: (data) => {
+      console.log('Step 2 data:', {
+        name: data.name,
+        birthDate: data.birthDate,
+        gender: data.gender,
+        city: data.city,
+        wantToLearn: data.wantToLearn,
+      });
+    },
+  },
+  render: (args) => {
+    const [step, setStep] = React.useState(2);
+    const [data, setData] = React.useState<RegistrationData>({});
 
-/**
- * Mock-компонент для отображения RegistrationWizard на конкретном шаге с данными и ошибками
- */
-const RegistrationWizardMock = ({
-  step = 1,
-  data = defaultData,
-  errors = {},
-}: {
-  step?: 1 | 2 | 3;
-  data?: RegistrationData;
-  errors?: RegistrationErrors;
-}) => {
-  const [currentStep, setCurrentStep] = useState<1 | 2 | 3>(step);
-  const [formData, setFormData] = useState<RegistrationData>(data);
-  const [formErrors, setFormErrors] = useState<RegistrationErrors>(errors);
-
-  const handleDataChange = (newData: Partial<RegistrationData>) => {
-    setFormData((prev) => ({ ...prev, ...newData }));
-  };
-
-  const goNext = () => {
-    if (currentStep < 3) {
-      // Явно приводим тип: мы знаем, что currentStep+1 будет 2 или 3
-      setCurrentStep(currentStep + 1 as 1 | 2 | 3);
-    }
-  };
-
-  const goBack = () => {
-    if (currentStep > 1) {
-      // Аналогично: currentStep−1 будет 1 или 2
-      setCurrentStep(currentStep - 1 as 1 | 2 | 3);
-    }
-  };
-
-  // Временная заглушка: не делаем реальную валидацию, а просто переключаем шаги
-  return (
-    <RegistrationWizard
-      // Здесь нужно передать пропсы, имитирующие внутреннее состояние,
-      // Но т. к. оригинальный компонент не принимает их, mock остаётся «изолированным»
-    />
-  );
+    
+    return (
+      <div style={{ width: '1440px', height: '1024px' }}>
+        <RegistrationWizard
+          {...args}
+          onSubmit={(formData) => {
+            setData(formData);
+            args.onSubmit?.(formData);
+          }}
+        />
+      </div>
+    );
+  },
 };
 
-// Перепишем стори через mock, чтобы явно задавать шаг и данные
+// История для шага 3 (навыки)
+export const Step3: Story = {
+  args: {
+    ...Default.args,
+    onSubmit: (data) => {
+      console.log('Step 3 data:', {
+        skillName: data.skillName,
+        description: data.description,
+      });
+    },
+  },
+  render: (args) => {
+    const [step] = React.useState(3);
+    const [data, setData] = React.useState<RegistrationData>({});
+    
+    return (
+      <div style={{ width: '1440px', height: '1024px' }}>
+        <RegistrationWizard
+          {...args}
+          onSubmit={(formData) => {
+            setData(formData);
+            args.onSubmit?.(formData);
+          }}
+        />
+      </div>
+    );
+  },
+};
 
-export const Step1Empty: Story = {
-  render: () => <RegistrationWizardMock step={1} data={defaultData} errors={{}} />,
+// История с ошибками валидации
+export const WithValidationErrors: Story = {
+  args: {
+    ...Default.args,
+    onSubmit: (data) => console.log('Attempted submit with errors:', data),
+  },
+  render: (args) => {
+    const [errors] = React.useState({
+      email: 'Email обязателен',
+      password: 'Пароль обязателен',
+      wantToLearn: 'Выберите навык, которому хотите научиться',
+      canTeach: 'Название навыка и описание обязательны',
+    });
+    
+    return (
+      <div style={{ width: '1440px', height: '1024px' }}>
+        <RegistrationWizard
+          {...args}
+          // Здесь нужно было бы модифицировать компонент, чтобы принимать errors извне,
+          // но в текущей реализации errors управляются внутри компонента
+        />
+      </div>
+    );
+  },
+};
+
+// История с кастомными обработчиками
+export const CustomHandlers: Story = {
+  args: {
+    onLogoClick: () => alert('Logo clicked!'),
+    onClose: () => console.log('Modal closed'),
+    onSubmit: (data) => {
+      alert(`Регистрация завершена!\nEmail: ${data.email}\nName: ${data.name}`);
+    },
+  },
 };

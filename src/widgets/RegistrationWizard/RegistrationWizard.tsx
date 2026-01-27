@@ -84,90 +84,65 @@ export interface RegistrationErrors {
   canTeach?: string;
 }
 
-// Основной компонент мастера регистрации
-export const RegistrationWizard: React.FC = () => {
-  // Текущий шаг регистрации (1, 2 или 3)
+interface RegistrationWizardProps {
+  onLogoClick: () => void;
+  onClose: () => void;
+  onSubmit: (data: RegistrationData) => void; // Callback для передачи данных родителю
+}
+
+export const RegistrationWizard: React.FC<RegistrationWizardProps> = ({
+  onLogoClick,
+  onClose,
+  onSubmit,
+}) => {
   const [step, setStep] = useState<1 | 2 | 3>(1);
-
-  // Все данные формы, собираемые на протяжении трёх шагов
   const [data, setData] = useState<RegistrationData>({});
-
-  // Ошибки валидации для текущего шага
   const [errors, setErrors] = useState<RegistrationErrors>({});
 
-  // Общий обработчик изменения данных формы
-  // Принимает частичное обновление данных и сливает его с текущим состоянием
   const handleDataChange = (newData: Partial<RegistrationData>) => {
     setData((prev) => ({ ...prev, ...newData }));
   };
 
-  // Функция валидации текущего шага
-  // Возвращает true, если валидация пройдена успешно
   const validateStep = (currentStep: number): boolean => {
     const newErrors: RegistrationErrors = {};
 
     if (currentStep === 1) {
-      // Проверка обязательных полей первого шага
       if (!data.email) newErrors.email = 'Email обязателен';
       if (!data.password) newErrors.password = 'Пароль обязателен';
     } else if (currentStep === 2) {
-      // Проверка обязательных полей второго шага
       if (!data.name) newErrors.wantToLearn = 'Имя обязательно';
       if (!data.wantToLearn || data.wantToLearn.length === 0) {
         newErrors.wantToLearn = 'Выберите навык, которому хотите научиться';
       }
     } else if (currentStep === 3) {
-      // Проверка обязательных полей третьего шага
       if (!data.skillName) newErrors.canTeach = 'Название навыка обязательно';
       if (!data.description) newErrors.canTeach = 'Описание обязательно';
     }
 
-    // Сохраняем ошибки в состояние
     setErrors(newErrors);
-    // Возвращаем результат валидации (true, если ошибок нет)
     return Object.keys(newErrors).length === 0;
   };
 
-  // Переход к следующему шагу
-  // Сначала валидирует текущий шаг, затем переключает шаг при успешной валидации
   const goNext = () => {
     if (validateStep(step)) {
       setStep((s) => (s < 3 ? (s + 1) as 1 | 2 | 3 : s));
     }
   };
 
-  // Возврат к предыдущему шагу
   const goBack = () => {
     setStep((s) => (s > 1 ? (s - 1) as 1 | 2 | 3 : s));
   };
 
-  // Общие пропсы для компонента шапки (обработчики кликов)
-  const commonProps = {
-    onLogoClick: () => console.log('Клик по логотипу'),
-    onClose: () => console.log('Закрытие формы'),
-  };
-
-  // Получаем конфигурацию иллюстрации для текущего шага (индекс массива = step - 1)
   const currentIllustration = illustrationConfigs[step - 1];
 
   return (
     <div className={styles.page}>
-      {/* Шапка с логотипом и кнопкой закрытия */}
-      <HeaderLogin
-        onLogoClick={commonProps.onLogoClick}
-        onClose={commonProps.onClose}
-      />
-
-      {/* Индикатор прогресса: показывает текущий шаг из трёх */}
+      <HeaderLogin onLogoClick={onLogoClick} onClose={onClose} />
       <div className={styles.stepsContainer}>
         <StepsIndicator totalSteps={3} current={step} />
       </div>
-
-      {/* Основной контейнер: содержит форму и иллюстрацию */}
       <div className={styles.contentWrapper}>
-        {/* Левая колонка: отображает форму текущего шага */}
         <div className={styles.formBlock}>
-          {/* Шаг 1: форма ввода email и пароля */}
           {step === 1 && (
             <CardFirstStepRegistration
               data={{ email: data.email, password: data.password }}
@@ -176,8 +151,6 @@ export const RegistrationWizard: React.FC = () => {
               onNext={goNext}
             />
           )}
-
-          {/* Шаг 2: форма заполнения личной информации */}
           {step === 2 && (
             <CardTwoStepRegistration
               data={{
@@ -194,8 +167,6 @@ export const RegistrationWizard: React.FC = () => {
               onNext={goNext}
             />
           )}
-
-          {/* Шаг 3: форма указания навыков */}
           {step === 3 && (
             <CardThreeStepRegistration
               data={{
@@ -209,14 +180,10 @@ export const RegistrationWizard: React.FC = () => {
               errors={{ canTeach: errors.canTeach }}
               onChange={(d) => handleDataChange(d)}
               onBack={goBack}
-              onNext={() => {
-                console.log('Регистрация завершена!', data);
-              }}
+              onNext={() => onSubmit(data)}
             />
           )}
         </div>
-
-        {/* Правая колонка: динамическая иллюстрация, соответствующая текущему шагу */}
         <div className={styles.illustrationBlock}>
           <CardIllustration
             image={currentIllustration.image}
@@ -224,7 +191,7 @@ export const RegistrationWizard: React.FC = () => {
             description={currentIllustration.description}
             align={currentIllustration.align}
             spacing={currentIllustration.spacing}
-            className={currentIllustration.className} // передаём класс, если он задан
+            className={currentIllustration.className}
           />
         </div>
       </div>
@@ -232,5 +199,4 @@ export const RegistrationWizard: React.FC = () => {
   );
 };
 
-// Экспорт компонента для использования в других модулях
 export default RegistrationWizard;
