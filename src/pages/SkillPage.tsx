@@ -8,12 +8,15 @@ import { useAppSelector } from '../app/providers/store';
 import { selectSkillById } from '../entities/skills/model';
 import { selectAllUsers } from '../entities/user/model';
 import { selectCurrentUser } from '../entities/user/model/selectors';
-import { selectSubcategoryById, selectSubcategoryIdsByCategoryId } from '../entities/subcategory/model/selectors';
+import {
+  selectSubcategoryById,
+  selectSubcategoryIdsByCategoryId,
+} from '../entities/subcategory/model/selectors';
 
-export interface UserWithSkill extends Omit<User, "skillCanTeach" | "subcategoriesWantToLearn"> {
+export interface UserWithSkill extends Omit<User, 'skillCanTeach' | 'subcategoriesWantToLearn'> {
   skillCanTeach: Skill;
-  location: { id: number; name: string;};
-  subcategoriesWantToLearn?: { id: number; name: string;}[];
+  location: { id: number; name: string };
+  subcategoriesWantToLearn?: { id: number; name: string }[];
 }
 
 const SkillPage: React.FC = () => {
@@ -29,29 +32,38 @@ const SkillPage: React.FC = () => {
   const subcategoryInfo = useAppSelector(selectSubcategoryById(skillData?.subcategoryId ?? -1));
   //console.log('Subcategory data:', subcategoryInfo);
 
-  const categoryInfo = useAppSelector(selectSubcategoryIdsByCategoryId(subcategoryInfo?.categoryId ?? -1));
+  const categoryInfo = useAppSelector(
+    selectSubcategoryIdsByCategoryId(subcategoryInfo?.categoryId ?? -1)
+  );
   //console.log('Category data:', categoryInfo);
 
-  const allUsers = useAppSelector(selectAllUsers) as unknown  as UserWithSkill[];
-  console.log('All users from store:', allUsers);
-  
+  const allUsers = useAppSelector(selectAllUsers) as unknown as UserWithSkill[];
+  //console.log('All users from store:', allUsers);
+
+  //в первом вариант в походие мог попасть и текущий пользователь
+  // const similarUsersData = useMemo(() => {
+  //   if (!categoryInfo?.length) return [];
+  //   return allUsers.filter((user) => categoryInfo.includes(user.skillCanTeach?.id ?? -1));
+  // }, [allUsers, categoryInfo]);
+  //во втором варианте исключаем текущего пользователя из похожих
   const similarUsersData = useMemo(() => {
-    if (!categoryInfo?.length) return [];
-    return allUsers.filter(user =>
-      categoryInfo.includes(user.skillCanTeach?.id ?? -1)
-    );
-  }, [allUsers, categoryInfo]);
+    if (!categoryInfo?.length || !skillData?.id) return [];
+
+    return allUsers.filter((user) => {
+      const skillId = user.skillCanTeach?.id;
+
+      return skillId !== undefined && categoryInfo.includes(skillId) && skillId !== skillData.id;
+    });
+  }, [allUsers, categoryInfo, skillData]);
   //console.log('Similar users data:', similarUsersData);
 
   const ownerData = useMemo<UserWithSkill | undefined>(() => {
     if (!skillData || !allUsers) return undefined;
-    
-    return allUsers.find(user=> {
+
+    return allUsers.find((user) => {
       const skill = user.skillCanTeach as unknown as Skill | number;
 
-      return typeof skill === "object" &&
-           skill !== null &&
-           skill.id === skillData.id;
+      return typeof skill === 'object' && skill !== null && skill.id === skillData.id;
     }) as UserWithSkill | undefined;
   }, [allUsers, skillData]);
   //console.log('Derived owner data:', ownerData);
