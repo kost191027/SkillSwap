@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { TextInput } from '../textinput/TextInput';
 import { TextArea } from '../textarea';
-import { Multiselect } from '../multiselect';
+import { Dropdown } from '../dropdown';
 import { Button } from '../button';
 import { Upload } from '../upload';
 import styles from './CardThreeStepRegistration.module.css';
@@ -37,23 +37,22 @@ export const CardThreeStepRegistration: React.FC<CardThreeStepRegistrationProps>
   onBack,
   onNext,
 }) => {
-  // Состояние для хранения выбранных категорий (массив ID)
-  const [selectedCategories, setSelectedCategories] = useState<number[]>(
-    data.categoryId ? [data.categoryId] : []
+  // Состояние для хранения выбранной категории ID
+  const [selectedCategories, setSelectedCategories] = useState<string>(
+    data.categoryId != null ? data.categoryId.toString() : ''
   );
 
-  // Состояние для хранения выбранных подкатегорий (массив ID)
-  const [selectedSubcategories, setSelectedSubcategories] = useState<number[]>(
-    data.subcategoryId ? [data.subcategoryId] : []
+  // Состояние для хранения выбранной подкатегории ID
+  const [selectedSubcategories, setSelectedSubcategories] = useState<string>(
+    data.subcategoryId != null ? data.subcategoryId.toString() : ''
   );
 
   // Обработчик изменения выбранных категорий
   // При изменении сбрасывает подкатегорию, т.к. она зависит от выбранной категории
-  const handleCategoryChange = (ids: number[]) => {
+  const handleCategoryChange = (ids: string) => {
     setSelectedCategories(ids);
-
-    // Сохраняем ID категории, только если выбрана ровно одна категория
-    const categoryId = ids.length === 1 ? ids[0] : undefined;
+    
+    const categoryId: number = Number(ids);
 
     onChange({
       ...data,
@@ -63,11 +62,11 @@ export const CardThreeStepRegistration: React.FC<CardThreeStepRegistrationProps>
   };
 
   // Обработчик изменения выбранных подкатегорий
-  const handleSubcategoryChange = (ids: number[]) => {
+  const handleSubcategoryChange = (ids: string) => {
     setSelectedSubcategories(ids);
 
-    // Сохраняем ID подкатегории, только если выбрана ровно одна
-    const subcategoryId = ids.length === 1 ? ids[0] : undefined;
+    // Сохраняем ID подкатегории, только если выбрана ровно одна    
+    const subcategoryId: number = Number(ids);
 
     onChange({ ...data, subcategoryId });
   };
@@ -134,24 +133,26 @@ export const CardThreeStepRegistration: React.FC<CardThreeStepRegistrationProps>
 
       {/* Выборка категории навыка */}
       <div className={styles.inputGroup}>
-        <Multiselect
+        <Dropdown
           label='Категория навыка'
           placeholder='Выберите категорию навыка'
-          categoriesUrl='/db/category.json'
-          selectedIds={selectedCategories}
-          onSelectionChange={handleCategoryChange}
+          optionsFromJSON='category'       
+          value={selectedCategories || ''}   
+          onChange={handleCategoryChange}          
         />
       </div>
 
       {/* Выборка подкатегории навыка (доступна только при выбранной одной категории) */}
       <div className={styles.inputGroup}>
-        <Multiselect
+        <Dropdown
           label='Подкатегория навыка'
-          placeholder='Выберите подкатегорию навыка'
-          subcategoriesUrl='/db/subcategories.json'
-          selectedIds={selectedSubcategories}
-          onSelectionChange={handleSubcategoryChange}
-          disabled={selectedCategories.length !== 1} // блокируем, если не выбрана ровно одна категория
+          placeholder={selectedCategories ? 'Выберите подкатегорию' : 'Сначала выберите категорию'}         
+          optionsFromJSON='subcategory'
+          optionsFromJSONFilterId={selectedCategories ? Number(selectedCategories) : undefined}
+          value={selectedSubcategories || ''}
+          onChange={handleSubcategoryChange}
+          disabled={!selectedCategories}          
+
         />
       </div>
 
@@ -172,7 +173,12 @@ export const CardThreeStepRegistration: React.FC<CardThreeStepRegistrationProps>
 
       {/* Загрузка изображения навыка */}
       <div className={styles.inputGroup}>
-        <Upload mode='image' onChange={handleUploadChange} />
+        <div className={styles.uploadContainer}>
+          <Upload
+            mode='image'
+            onChange={handleUploadChange}
+          />
+        </div>
       </div>
 
       {/* Контейнер с кнопками навигации (Назад/Далее) */}

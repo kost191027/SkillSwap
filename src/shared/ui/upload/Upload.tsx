@@ -75,6 +75,9 @@ const Upload: React.FC<UploadProps> = ({
   const handleRemove = (e: React.MouseEvent) => {
     e.stopPropagation();
     handleFile(null);
+    if (fileInputRef.current) {
+      fileInputRef.current.value = '';
+    }
   };
 
   const renderContent = () => {

@@ -9,10 +9,11 @@ import Avatar from '../../shared/ui/avatar/Avatar';
 import avatarPlaceholder from '/src/shared/assets/user-circle.png';
 import { getFirstName } from '../../shared/helpers/getFirstName';
 import { getAgeFromBirthDate } from '../../shared/helpers/getAgeFromBirthData';
-
+import type { UserWithSkill } from '../../pages/SkillPage';
 
 interface CardSkillProps {
-  user: User;
+  // user: User;
+  user: UserWithSkill;
   variant?: 'compact' | 'detailed';
   isLiked?: boolean;
   likesCount?: number;
@@ -24,10 +25,11 @@ export const CardSkill: React.FC<CardSkillProps> = ({
   user,
   variant = 'compact',
   isLiked = false,
-  likesCount = 0,
+  likesCount,
   onLikeClick,
   onDetailClick,
 }) => {
+  
   const isCompact = variant === 'compact';
 
   const cardClass = isCompact
@@ -52,7 +54,8 @@ export const CardSkill: React.FC<CardSkillProps> = ({
               type='button'
               className={`${styles.likeButton} ${isLiked ? styles.iconActive : ''}`}
             >
-              <Icon name='like' />
+              {/* <Icon name='like' /> */}
+              <Icon name='like' className={`${isLiked ? styles.iconActive : ''}`} isFilled={isLiked} />
               <span className={styles.likeCount}>{likesCount}</span>
             </button>
           )}
@@ -85,10 +88,10 @@ export const CardSkill: React.FC<CardSkillProps> = ({
             {isCompact ? 'Хочет научиться:' : 'Хочет научиться'}
           </Text>
           <div className={styles.userSkills}>
-            {user.subcategoriesWantToLearn.slice(0, 1).map((skill) => (
+            {user.subcategoriesWantToLearn?.slice(0, 1).map((skill) => (
               <Tag key={skill.id} type='home' children={skill.name} />
             ))}
-            {user.subcategoriesWantToLearn.length > 1 && (
+            {user.subcategoriesWantToLearn && user.subcategoriesWantToLearn.length > 1 && (
               <Tag type='home' children={`+${user.subcategoriesWantToLearn.length - 1}`} />
             )}
           </div>

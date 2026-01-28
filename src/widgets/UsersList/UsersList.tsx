@@ -3,12 +3,24 @@ import { CardSkill } from '../CardSkill/CardSkill';
 import styles from './UsersList.module.scss';
 import { Button } from '../../shared/ui/button/';
 import { Icon } from '../../shared/ui/icons';
-import type { User } from '../../api/types';
+import type { User, Skill } from '../../api/types';
+import { useAppSelector } from '../../app/providers/store';
+import { selectCurrentUser } from '../../entities/user/model/selectors';
 
 type Mode = 'all' | 'likes' | 'popular' | 'created' | 'recommended';
 
 // то, что формируется в MainPage: User + поля для карточки
-type CardUser = User & {
+// type CardUser = User & {
+//   isLiked?: boolean;
+//   likesCount?: number;
+// };
+type CardUser = Omit<User, 'skillCanTeach' | 'subcategoriesWantToLearn'> & {
+  skillCanTeach: Skill;
+  subcategoriesWantToLearn: {
+    id: number;
+    name: string;
+  }[];
+  location: { id: number; name: string };
   isLiked?: boolean;
   likesCount?: number;
 };
@@ -28,6 +40,8 @@ export default function UsersList({
   onUserClick,
   onLikeClick,
 }: Props): JSX.Element {
+  const authUser = useAppSelector(selectCurrentUser);
+
   const config = {
     all: {
       actionLabel: 'Сначала новые',
@@ -111,8 +125,7 @@ export default function UsersList({
   const shouldShowNavigation = isCarouselMode && users.length > limit;
   const isFirstCardActive = currentPosition === 0;
   const isLastCardActive =
-    (currentPosition + limit) % users.length === 0 ||
-    currentPosition + limit >= users.length;
+    (currentPosition + limit) % users.length === 0 || currentPosition + limit >= users.length;
 
   const handleActionClick = () => {
     console.log(`Action click: ${mode}`);
@@ -146,7 +159,7 @@ export default function UsersList({
           {showActionButton && actionLabel && (
             <div className={styles.actionWrapper}>
               <Button
-                variant="tertiary"
+                variant='tertiary'
                 onClick={handleActionClick}
                 hasIcon
                 iconName={isSortMode ? 'sort' : 'chevronRight'}
@@ -166,9 +179,10 @@ export default function UsersList({
             <CardSkill
               user={user}
               variant="compact"
-              isLiked={Boolean(user.isLiked)}
-              likesCount={user.likesCount ?? user.liked}
-              onDetailClick={() => handleCardClick(user.id)}
+              //isLiked={Boolean(user.isLiked)}
+              isLiked={authUser?.likedUserIds?.includes(user.id) ?? false}
+              //likesCount={user.likesCount ?? user.liked}
+              onDetailClick={() => handleCardClick(user.skillCanTeach.id)}
               onLikeClick={() => handleLikeClick(user.id)}
             />
 
@@ -176,7 +190,7 @@ export default function UsersList({
               <button
                 className={`${styles.navButton} ${styles.navButtonLeft}`}
                 onClick={handlePrev}
-                aria-label="Предыдущие карточки"
+                aria-label='Предыдущие карточки'
               >
                 <Icon name="chevronRight" style={{ transform: 'rotate(180deg)' }} />
               </button>
@@ -186,9 +200,9 @@ export default function UsersList({
               <button
                 className={`${styles.navButton} ${styles.navButtonRight}`}
                 onClick={handleNext}
-                aria-label="Следующие карточки"
+                aria-label='Следующие карточки'
               >
-                <Icon name="chevronRight" />
+                <Icon name='chevronRight' />
               </button>
             )}
           </div>

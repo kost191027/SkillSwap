@@ -1,5 +1,6 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useEffect } from 'react';
 import { MainPageView } from './MainPage/MainPageView';
+import { RegistrationStep3Modal } from '../pages/modals/RegistrationStep3Modal';
 
 import { useAppDispatch, useAppSelector } from '../app/providers/store';
 import { toggleLike } from '../entities/user/model/userSlice';
@@ -49,6 +50,9 @@ const MainPage = () => {
   // UI state
   const [searchValue, setSearchValue] = useState('');
   const [filters, setFilters] = useState<FiltersValue>(defaultFilters);
+  
+  // State для модалки регистрации
+  const [isRegistrationModalOpen, setIsRegistrationModalOpen] = useState(false);
 
   // redux state
   const allUsers = useAppSelector((state) => state.users.users);
@@ -76,20 +80,13 @@ const MainPage = () => {
   }, [searchValue, filters]);
 
   // основной фильтр: поиск ТОЛЬКО по навыку + фильтры слева
+  // основной фильтр: поиск ТОЛЬКО по навыку + фильтры слева
   const matchedUsers = useMemo(() => {
     const q = searchValue.trim().toLowerCase();
 
     // выбранные подкатегории (из FilterTree навыков)
-    const selectedSubcategoryIds = filters.selectedSkills.map((s) => s.id);
-    const selectedCityIds = filters.selectedCities.map((c) => c.id);
-
-    console.log('selected ids:', filters.selectedSkills.map(s => s.id));
-    console.log('example user teach:', {
-      skillId: allUsers[0]?.skillCanTeach?.id,
-      subcategoryId: allUsers[0]?.skillCanTeach?.subcategoryId,
-      want: allUsers[0]?.subcategoriesWantToLearn?.map(sc => sc.id),
-    });
-
+    const selectedSubcategoryIds = filters.selectedSkills.map((s) => Number(s.id));
+    const selectedCityIds = filters.selectedCities.map((c) => Number(c.id));
 
     return allUsers.filter((u) => {
       // не показываем самого себя
@@ -103,36 +100,40 @@ const MainPage = () => {
 
       // 2) Город
       if (selectedCityIds.length > 0) {
-        // защита, если location вдруг пустой
-        const cityId = u.location?.id;
-        if (!cityId || !selectedCityIds.includes(cityId)) return false;
+        const cityId = typeof u.location === 'number' ? u.location : u.location?.id;
+
+        // если cityId undefined или не в выбранных городах — фильтруем
+        if (!cityId || !selectedCityIds.includes(cityId)) {
+          return false;
+        }
       }
 
       // 3) Поиск по навыку (только skillCanTeach.name)
       if (q) {
-        const teachSkillName = u.skillCanTeach?.name?.toLowerCase?.() ?? '';
+        const teachSkillName = u.skillCanTeach?.name?.toLowerCase() ?? '';
         if (!teachSkillName.includes(q)) return false;
       }
 
       // 4) Фильтр по выбранным подкатегориям + режим (learn/teach/all)
       if (selectedSubcategoryIds.length > 0) {
-        // может научить выбранной подкатегории
-        const canTeachSelected = selectedSubcategoryIds.includes(
-          u.skillCanTeach?.subcategoryId
-        );
+        const canTeach = u.skillCanTeach
+          ? selectedSubcategoryIds.includes(Number(u.skillCanTeach.subcategoryId))
+          : false;
 
-        // хочет научиться выбранной подкатегории
         const wantsLearnSelected = (u.subcategoriesWantToLearn ?? []).some((sc) =>
-          selectedSubcategoryIds.includes(sc.id)
+          selectedSubcategoryIds.includes(Number(sc.id))
         );
 
-        if (filters.skillType === 'teach') {
-          if (!canTeachSelected) return false;
-        } else if (filters.skillType === 'learn') {
-          if (!wantsLearnSelected) return false;
-        } else {
-          // all
-          if (!canTeachSelected && !wantsLearnSelected) return false;
+        switch (filters.skillType) {
+          case 'teach':
+            if (!canTeach) return false;
+            break;
+          case 'learn':
+            if (!wantsLearnSelected) return false;
+            break;
+          case 'all':
+            if (!canTeach && !wantsLearnSelected) return false;
+            break;
         }
       }
 
@@ -160,7 +161,7 @@ const MainPage = () => {
   // обычные секции (когда нет поиска/фильтров)
   const popularUsers = useMemo(() => {
     if (isMatchMode) return [];
-    return toCardUsers([...allUsers].sort((a, b) => b.liked - a.liked)).slice(0, 3);
+    return toCardUsers([...allUsers].sort((a, b) => (b.liked ?? 0) - (a.liked ?? 0))).slice(0, 10);
   }, [isMatchMode, allUsers, toCardUsers]);
 
   const newUsers = useMemo(() => {
@@ -172,11 +173,24 @@ const MainPage = () => {
     if (isMatchMode) return [];
 
     const base = currentUser
-      ? allUsers.filter((u) => !currentUser.likedUserIds.includes(u.id))
+      ? allUsers.filter((u) => !(currentUser.likedUserIds ?? []).includes(u.id))
       : allUsers;
 
     return toCardUsers(base);
   }, [isMatchMode, allUsers, currentUser, toCardUsers]);
+
+  // Демо: показываем модалку через 1.5 секунды после загрузки
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      // В реальном приложении здесь будет проверка,
+      // нужно ли показывать модалку регистраци
+      
+      // Для демонстрации раскомментируйте следующую строку:
+      // setIsRegistrationModalOpen(true);
+    }, 1500);
+    
+    return () => clearTimeout(timer);
+  }, []);
 
   // лайки
   const handleLikeClick = (targetUserId: number) => {
@@ -188,22 +202,50 @@ const MainPage = () => {
     setSearchValue(value);
   };
 
+  // Функция для открытия модалки (можно вызывать из других компонентов)
+  const handleOpenRegistrationModal = () => {
+    setIsRegistrationModalOpen(true);
+  };
+
   return (
-    <MainPageView
-      popularUsers={popularUsers}
-      newUsers={newUsers}
-      recommendedUsers={recommendedUsers}
-      isMatchMode={isMatchMode}
-      matchUsers={matchUsers}
-      isAuth={isAuth}
-      searchValue={searchValue}
-      onSearchChange={handleSearchChange}
-      filters={filters}
-      onFiltersChange={setFilters}
-      isLoading={isLoading}
-      error={error ?? undefined}
-      onLikeClick={handleLikeClick}
-    />
+    <>
+      <MainPageView
+        popularUsers={popularUsers}
+        newUsers={newUsers}
+        recommendedUsers={recommendedUsers}
+        isMatchMode={isMatchMode}
+        matchUsers={matchUsers}
+        isAuth={isAuth}
+        searchValue={searchValue}
+        onSearchChange={handleSearchChange}
+        filters={filters}
+        onFiltersChange={setFilters}
+        isLoading={isLoading}
+        error={error ?? undefined}
+        onLikeClick={handleLikeClick}
+        // Передаем функцию открытия модалки, если нужно
+        // onOpenRegistrationModal={handleOpenRegistrationModal}
+      />
+
+      {/* Модалка регистрации (шаг 3) */}
+      <RegistrationStep3Modal
+        isOpen={isRegistrationModalOpen}
+        onClose={() => setIsRegistrationModalOpen(false)}
+        onConfirm={() => {
+          console.log('Регистрация завершена');
+          setIsRegistrationModalOpen(false);
+          // Дополнительная логика после подтверждения
+        }}
+        onEdit={() => {
+          console.log('Переход к редактированию');
+          setIsRegistrationModalOpen(false);
+          // Навигация к шагу редактирования
+        }}
+        skillTitle="Игра на барабанах"
+        skillCategory="Творчество и искусство / Музыка и звук"
+        skillDescription="Привет! Я играю на барабанах уже больше 10 лет — от репетиций в гараже до выступлений на сцене с живыми группами. Научу основам техники (и как не отбить себе пальцы), играть любимые ритмы и разбирать песни, импровизировать и звучать уверенно даже без партитуры"
+      />
+    </>
   );
 };
 
