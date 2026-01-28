@@ -7,11 +7,16 @@ import Footer from '../../widgets/Footer/Footer';
 import type { User, Skill } from '../../api/types';
 import styles from './SkillPage.module.scss';
 
+import type { UserWithSkill } from '../SkillPage';
+
 export interface SkillPageUIProps {
   skill: Skill | null;
-  skillOwner: User | null;
-  similarUsers: User[];
+  // skillOwner: User | null;
+  skillOwner: UserWithSkill | null;
+  // similarUsers: User[];
+  similarUsers: UserWithSkill[];
   isLoading: boolean;
+  isLiked: boolean;
   error: boolean;
 
   onLikeClick: (skillId: number) => void;
@@ -26,6 +31,7 @@ export const SkillPageUI: React.FC<SkillPageUIProps> = ({
   skillOwner,
   similarUsers,
   isLoading,
+  isLiked,
   error,
 
   onLikeClick,
@@ -37,7 +43,11 @@ export const SkillPageUI: React.FC<SkillPageUIProps> = ({
   if (isLoading) {
     return <div className={styles.loading}>Загрузка...</div>;
   }
-
+  // console.log('skillOwner:', skillOwner);
+  // console.log('skill:', skill);
+  // console.log('error',error);
+  // console.log('similarUsers:', similarUsers);
+  
   if (error || !skill || !skillOwner) {
     return <div className={styles.error}>Навык не найден</div>;
   }
@@ -53,9 +63,11 @@ export const SkillPageUI: React.FC<SkillPageUIProps> = ({
           {/* Карточка пользователя в detailed варианте */}
           <div className={styles.userCardContainer}>
             <CardSkill
+              key={skillOwner?.avatarUrl} // чтобы перерисовалась при смене пользователя
               user={{
                 ...skillOwner,
-                location: skillOwner.location.name,
+                // location: skillOwner.location.name,
+                location: skillOwner.location,
               }}
               variant='detailed'
             />
@@ -71,7 +83,7 @@ export const SkillPageUI: React.FC<SkillPageUIProps> = ({
                 userId: skillOwner.id,
                 images: skillOwner.images,
               }}
-              isLiked={false}
+              isLiked={isLiked}
               onLike={onLikeClick}
               onShare={onShareClick}
               onMoreDetails={onMoreDetailsClick}
@@ -86,19 +98,29 @@ export const SkillPageUI: React.FC<SkillPageUIProps> = ({
         <div className={styles.similarSection}>
           <UsersList
             title='Похожие предложения'
-            mode='likes'
+            //mode='likes'
+            mode='likes' //'all' | 'likes' | 'popular' | 'created' | 'recommended'
             users={similarUsers.map((user) => ({
               id: user.id,
               avatarUrl: user.avatarUrl,
               name: user.name,
-              location: typeof user.location === 'string' ? user.location : user.location.name,
-              age: user.age,
+              //location: typeof user.location === 'string' ? user.location : user.location.name,
+              location:
+                typeof user.location === 'string'
+                  ? { id: 0, name: user.location }
+                  : user.location,
+              // age: user.age,
+              dateOfBirth: user.dateOfBirth, //getAgeFromBirthDate(user.dateOfBirth)
+              gender: user.gender,
+              about: user.about,
               greeting: user.greeting || user.about,
-              skillCanTeach: {
-                id: user.skillCanTeach.id,
-                name: user.skillCanTeach.name,
-              },
-              subcategoriesWantToLearn: user.subcategoriesWantToLearn.map((subcat) => ({
+              skillCanTeach: user.skillCanTeach as Skill, 
+              // skillCanTeach: {
+              //   id: user.skillCanTeach.id,
+              //   name: user.skillCanTeach.name,
+              // },
+              //skillCanTeach: user.skillCanTeach.id,
+              subcategoriesWantToLearn: (user.subcategoriesWantToLearn ?? []).map((subcat) => ({
                 id: subcat.id,
                 name: subcat.name,
               })),
