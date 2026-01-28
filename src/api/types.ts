@@ -38,7 +38,7 @@ export interface User {
   createdAt?: string;
   liked?: number;
   likedUserIds?: number[];
-  skillCanTeach?: number;
-  subcategoriesWantToLearn?: number[];
+  skillCanTeach?: Skill;
+  subcategoriesWantToLearn?: Subcategory[];
   images?: string[];
 }
