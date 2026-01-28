@@ -49,9 +49,9 @@ export default function UsersList({
       showButton: true,
     },
     likes: {
-      actionLabel: undefined,
-      limit: 4, // 4 карточки
-      showButton: false,
+      actionLabel: 'Смотреть все',
+      limit: 3, // 3 карточки
+      showButton: true,
     },
     popular: {
       actionLabel: 'Смотреть все',
@@ -65,7 +65,7 @@ export default function UsersList({
     },
     recommended: {
       actionLabel: undefined,
-      limit: 3, // 3 карточки
+      limit: 0,
       showButton: false,
     },
   } as const;
@@ -85,9 +85,13 @@ export default function UsersList({
   // карусель работает только в 'likes' и НЕ в match-секции
   const isCarouselMode = mode === 'likes' && !isMatchSection;
 
+  const isRecommendedMode = mode === 'recommended';
+
   const getVisibleUsers = () => {
     // в match-секции показываем всех, без лимита
     if (isMatchSection) return users;
+
+    if (isRecommendedMode) return users;
 
     // обычные режимы
     if (!isCarouselMode || users.length <= limit) {

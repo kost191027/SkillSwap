@@ -166,7 +166,7 @@ const MainPage = () => {
 
   const newUsers = useMemo(() => {
     if (isMatchMode) return [];
-    return toCardUsers([...allUsers].sort((a, b) => b.id - a.id)).slice(0, 10);
+    return toCardUsers([...allUsers].sort((a, b) => b.id - a.id)).slice(0, 3);
   }, [isMatchMode, allUsers, toCardUsers]);
 
   const recommendedUsers = useMemo(() => {
@@ -176,7 +176,7 @@ const MainPage = () => {
       ? allUsers.filter((u) => !(currentUser.likedUserIds ?? []).includes(u.id))
       : allUsers;
 
-    return toCardUsers(base).slice(0, 10);
+    return toCardUsers(base);
   }, [isMatchMode, allUsers, currentUser, toCardUsers]);
 
   // Демо: показываем модалку через 1.5 секунды после загрузки

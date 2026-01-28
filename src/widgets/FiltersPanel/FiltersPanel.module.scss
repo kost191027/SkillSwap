@@ -1,8 +1,13 @@
 .filters {
-  max-inline-size: 284px;
-  padding: 20px;
+  min-width: 324px;
+  padding: 1.25rem;
   border-radius: 12px;
   background-color: var(--color-card);
+  position: sticky;
+  top: 110px;
+  max-height: calc(100vh - 110px);
+  display: flex;
+  flex-direction: column;
 }
 
 .filtersHeaderRow {
@@ -94,6 +99,26 @@
   flex-direction: column;
   gap: 9px;
   margin-block-start: 16px;
+  overflow-y: auto;
+  flex: 1;
+
+  &::-webkit-scrollbar {
+    width: 0.15rem;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: var(--color-disabled);
+    border-radius: 0.5rem;
+    min-height: 2.5rem;
+  }
+
+  &::-webkit-scrollbar-button {
+    display: none;
+  }
 }
 
 .filtersSection {
