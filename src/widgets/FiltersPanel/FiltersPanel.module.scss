@@ -1,6 +1,6 @@
 .filters {
   min-width: 324px;
-  padding: 20px 0 20px 20px;
+  padding: 1.25rem;
   border-radius: 12px;
   background-color: var(--color-card);
   position: sticky;
@@ -101,6 +101,24 @@
   margin-block-start: 16px;
   overflow-y: auto;
   flex: 1;
+
+  &::-webkit-scrollbar {
+    width: 0.15rem;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: var(--color-disabled);
+    border-radius: 0.5rem;
+    min-height: 2.5rem;
+  }
+
+  &::-webkit-scrollbar-button {
+    display: none;
+  }
 }
 
 .filtersSection {
