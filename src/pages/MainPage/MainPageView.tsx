@@ -6,6 +6,7 @@ import UsersList from '../../widgets/UsersList';
 import styles from './MainPageView.module.scss';
 import type { User } from '../../api/types';
 import type { FiltersValue } from './types';
+import { useNavigate } from 'react-router-dom';
 
 export type UserCardProps = {
   isLiked?: boolean;
@@ -60,6 +61,12 @@ export const MainPageView: React.FC<MainPageViewProps> = ({
   onFiltersChange,
   onLikeClick,
 }) => {
+  const navigate = useNavigate();
+  const handleUserClick = (userId: number) => {
+    console.log('Переход к пользователю:', userId);
+
+    navigate(`/skill/${userId}`);
+  };
   return (
     <div className={styles.page}>
       <Header isAuth={isAuth} searchValue={searchValue} onSearchChange={onSearchChange} />
@@ -76,38 +83,42 @@ export const MainPageView: React.FC<MainPageViewProps> = ({
           {isMatchMode ? (
             <div className={styles.usersList}>
               <UsersList
-                title="Подходящие предложения"
-                mode="all"
+                title='Подходящие предложения'
+                mode='all'
                 users={matchUsers}
                 onLikeClick={onLikeClick}
+                onUserClick={handleUserClick}
               />
             </div>
           ) : (
             <>
               <div className={styles.usersList}>
                 <UsersList
-                  title="Популярное"
-                  mode="likes"
+                  title='Популярное'
+                  mode='likes'
                   users={popularUsers}
                   onLikeClick={onLikeClick}
+                  onUserClick={handleUserClick}
                 />
               </div>
 
               <div className={styles.usersList}>
                 <UsersList
-                  title="Новое"
-                  mode="created"
+                  title='Новое'
+                  mode='created'
                   users={newUsers}
                   onLikeClick={onLikeClick}
+                  onUserClick={handleUserClick}
                 />
               </div>
 
               <div className={styles.usersList}>
                 <UsersList
-                  title="Рекомендуем"
-                  mode="recommended"
+                  title='Рекомендуем'
+                  mode='recommended'
                   users={recommendedUsers}
                   onLikeClick={onLikeClick}
+                  onUserClick={handleUserClick}
                 />
               </div>
               {/*<UsersList title='Точное совпадение' mode='likes' users={popularUsers} />*/}
