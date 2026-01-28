@@ -14,3 +14,13 @@ export interface Skill {
   subcategoryId: number;
   name: string;
 }
+
+export interface City {
+  id: number;
+  name: string;
+}
+
+export interface Gender {
+  id: string;
+  name: string;
+}
