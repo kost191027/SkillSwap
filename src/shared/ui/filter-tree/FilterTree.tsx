@@ -135,20 +135,18 @@ const FilterTree: React.FC<FilterTreeProps> = ({
 
       setIndeterminateMap(newIndeterminate);
 
-      const selected: { categoryId?: number; subcategoryId?: number }[] = [];
+      const selected: { id: number; name: string }[] = [];
+
       Object.entries(newChecked).forEach(([id, checked]) => {
         if (checked) {
           const n = findNodeById(treeData, id);
-          if (n) {
-            if (n.subcategoryId) {
-              selected.push({ categoryId: n.categoryId, subcategoryId: n.subcategoryId });
-            } else {
-              selected.push({ categoryId: n.categoryId });
-            }
+          if (n && n.subcategoryId) {
+            selected.push({ id: n.subcategoryId, name: n.label });
           }
         }
       });
-      onSelectionChange?.(selected as never);
+
+      onSelectionChange?.(selected);
 
       return newChecked;
     });
@@ -157,12 +155,16 @@ const FilterTree: React.FC<FilterTreeProps> = ({
   const handleCheckboxChangeFlat = (id: number, newState: CheckboxState) => {
     const isChecked = newState === 'checked';
     const key = String(id);
-    setCheckedMap((prev) => ({ ...prev, [key]: isChecked }));
 
-    const selected = flatData.filter(
-      (item) => checkedMap[String(item.id)] || (item.id === id && isChecked)
-    );
-    onSelectionChange?.(selected);
+    setCheckedMap((prev) => {
+      const newCheckedMap = { ...prev, [key]: isChecked };
+
+      // формируем selected уже на основе нового checkedMap
+      const selected = flatData.filter((item) => newCheckedMap[String(item.id)]);
+      onSelectionChange?.(selected);
+
+      return newCheckedMap;
+    });
   };
 
   const toggleExpand = (id: string) => {

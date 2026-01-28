@@ -15,7 +15,7 @@ const meta: Meta<typeof Upload> = {
   },
   decorators: [
     (Story) => (
-      <div style={{ padding: '20px', maxWidth: '440px' }}>
+      <div style={{ padding: '20px', maxWidth: '476px' }}>
         <Story />
       </div>
     ),
