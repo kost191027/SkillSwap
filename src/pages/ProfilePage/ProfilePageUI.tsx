@@ -3,6 +3,7 @@ import { Header } from '../../widgets/Header';
 import { Profile } from '../../widgets/Profile';
 import { Footer } from '../../widgets/Footer';
 import type { User } from '../../api/types';
+import styles from './ProfilePageUI.module.scss';
 
 export interface ProfilePageUIProps {
   headerOnSearchChange: (value: string) => void;
@@ -15,89 +16,38 @@ export interface ProfilePageUIProps {
 
 export const ProfilePageUI: React.FC<ProfilePageUIProps> = ({
   headerOnSearchChange,
-  headerOnCompactActionClick,
   headerOnLogout,
   userData,
   isLoading = false,
   error = null,
 }) => {
-  if (isLoading) {
-    return (
-      <>
-        <Header
-          isAuth
-          showSearch
-          showMenu
-          pushToLeft
-          compactActions={false}
-          searchValue=''
-          onSearchChange={headerOnSearchChange}
-          onCompactActionClick={headerOnCompactActionClick}
-          onLogout={headerOnLogout}
-        />
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'center',
-            alignItems: 'center',
-            height: '400px',
-          }}
-        >
-          Загрузка профиля...
-        </div>
-        <Footer />
-      </>
-    );
-  }
-
-  if (error) {
-    return (
-      <>
-        <Header
-          isAuth
-          showSearch
-          showMenu
-          pushToLeft
-          compactActions={false}
-          searchValue=''
-          onSearchChange={headerOnSearchChange}
-          onCompactActionClick={headerOnCompactActionClick}
-          onLogout={headerOnLogout}
-        />
-        <div
-          style={{
-            color: 'red',
-            padding: '40px',
-            textAlign: 'center',
-            fontSize: '18px',
-          }}
-        >
-          Ошибка: {error}
-        </div>
-        <Footer />
-      </>
-    );
-  }
-
-  // Просто рендерим компоненты профиля - они сами управляют данными
   return (
-    <>
-      <Header
-        isAuth
-        showSearch
-        showMenu
-        pushToLeft
-        compactActions={false}
-        searchValue=''
-        onSearchChange={headerOnSearchChange}
-        onCompactActionClick={headerOnCompactActionClick}
-        onLogout={headerOnLogout}
-      />
+    <div className={styles.page}>
+      <Header isAuth searchValue='' onSearchChange={headerOnSearchChange} onLogout={headerOnLogout} />
 
-      {/* Profile будет использовать Outlet для рендеринга дочерних компонентов */}
-      <Profile userData={userData} />
+      <div className={styles.mainContainer}>
+        {isLoading ? (
+          <div
+            style={{
+              width: '100%',
+              height: '400px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
+            Загрузка профиля...
+          </div>
+        ) : error ? (
+          <div style={{ width: '100%', padding: '40px', textAlign: 'center', color: 'red' }}>
+            Ошибка: {error}
+          </div>
+        ) : (
+          <Profile userData={userData} />
+        )}
+      </div>
 
       <Footer />
-    </>
+    </div>
   );
 };
