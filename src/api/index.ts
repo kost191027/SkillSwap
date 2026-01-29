@@ -21,7 +21,7 @@ export const getSubcategories = async (): Promise<Subcategory[]> => {
 };
 
 export const getCities = async (): Promise<City[]> => {
-  const data = await get<any>('/city.json');
+  const data = await get<City[] | { cities: City[] }>('/city.json');
 
   if (Array.isArray(data)) return data as City[];
   if (data && Array.isArray(data.cities)) return data.cities as City[];

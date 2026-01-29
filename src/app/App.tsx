@@ -13,7 +13,7 @@ const AppContent = () => {
   const didInit = useRef(false);
   const dispatch = useAppDispatch();
 
-  const usersCount = useAppSelector(s => s.users.users.length);
+  const usersCount = useAppSelector((s) => s.users.users.length);
 
   useEffect(() => {
     if (didInit.current) return;

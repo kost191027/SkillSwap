@@ -12,6 +12,4 @@ export const selectSubcategoryById =
 export const selectSubcategoryIdsByCategoryId =
   (id: number) =>
   (state: RootState): number[] =>
-    state.subcategory.subcategories
-      .filter((item) => item.categoryId === id)
-      .map((item) => item.id);
+    state.subcategory.subcategories.filter((item) => item.categoryId === id).map((item) => item.id);
