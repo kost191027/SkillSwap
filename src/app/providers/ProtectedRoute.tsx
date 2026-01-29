@@ -17,7 +17,11 @@ export const ProtectedRoute = ({ onlyUnAuth = false, children }: ProtectedRouteP
 
   useEffect(() => {
     dispatch(hydrateAuthFromStorage());
-    setIsCheckingAuth(false);
+    const timer = setTimeout(() => {
+      setIsCheckingAuth(false);
+    }, 0);
+
+    return () => clearTimeout(timer);
   }, [dispatch]);
 
   if (isCheckingAuth) {
