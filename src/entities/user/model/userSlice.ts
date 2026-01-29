@@ -256,9 +256,14 @@ export const userSlice = createSlice({
       .addCase(getUsersThunk.fulfilled, (state, action) => {
         state.isLoading = false;
 
-        // 1) users: кладём профиль без email/password
         const loaded = action.payload;
-        state.users = loaded.map(({ email: _email, password: _password, ...user }) => user);
+
+        state.users = loaded.map((u) => {
+          const { email, password, ...user } = u;
+          void email;
+          void password;
+          return user;
+        });
 
         // 2) credentialsByEmail: строим из загруженных данных
         state.credentialsByEmail = {};

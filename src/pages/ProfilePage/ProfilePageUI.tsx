@@ -23,7 +23,12 @@ export const ProfilePageUI: React.FC<ProfilePageUIProps> = ({
 }) => {
   return (
     <div className={styles.page}>
-      <Header isAuth searchValue='' onSearchChange={headerOnSearchChange} onLogout={headerOnLogout} />
+      <Header
+        isAuth
+        searchValue=''
+        onSearchChange={headerOnSearchChange}
+        onLogout={headerOnLogout}
+      />
 
       <div className={styles.mainContainer}>
         {isLoading ? (

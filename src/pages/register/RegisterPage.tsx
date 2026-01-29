@@ -6,7 +6,7 @@ import { useNavigate } from 'react-router-dom';
 import styles from './RegisterPage.module.css';
 
 import { addUser, clearUsersError } from '../../entities/user/model';
-import type { User, City, Skill, Subcategory } from '../../api/types';
+import type { City, Skill, Subcategory } from '../../api/types';
 
 export interface RegisterPageProps {
   onLogoClick?: () => void;
