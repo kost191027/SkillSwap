@@ -22,7 +22,7 @@ const AppRouter = () => (
       <Route path='/register' element={<RegisterPage />} />
 
       {/* Все защищённые маршруты */}
-      <Route element={<ProtectedRoute />}>
+      {/* <Route element={<ProtectedRoute />}> */}
         <Route path='/profile' element={<ProfilePage />}>
           <Route index element={<Navigate to='personal' replace />} />
           <Route path='personal' element={<PersonalData />} />
@@ -33,7 +33,7 @@ const AppRouter = () => (
         </Route>
         <Route path='/favorites' element={<FavoritesPage />} />
         <Route path='/skill/:id' element={<SkillPage />} />
-      </Route>
+      {/* </Route> */}
 
       <Route path='/error' element={<Error404Page />} />
     </Routes>
