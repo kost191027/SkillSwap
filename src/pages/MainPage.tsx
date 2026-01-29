@@ -7,6 +7,7 @@ import { toggleLike } from '../entities/user/model/userSlice';
 import { selectIsAuthenticated, selectCurrentUserId } from '../features/auth/index';
 import { normalizeGender } from '../shared/helpers/normalizeGender';
 import type { User } from '../api/types';
+import { useFrozenIds } from '../shared/lib/hooks/useFrozenIds';
 
 type SkillType = 'all' | 'learn' | 'teach';
 type Gender = 'all' | 'male' | 'female';
@@ -60,31 +61,6 @@ const MainPage = () => {
 
     return hasSearch || hasFilters;
   }, [searchValue, filters]);
-
-  // Инициализация "снимка" popularIds
-  const popularIds = useMemo(() => {
-    if (isMatchMode) return [];
-    if (!allUsers.length) return [];
-
-    // сортируем по liked и фиксируем порядок
-    return [...allUsers]
-      .sort((a, b) => (b.liked ?? 0) - (a.liked ?? 0))
-      .slice(0, 10) // сколько нужно карточек в "Популярное"
-      .map((u) => u.id);
-  }, [isMatchMode, allUsers]);
-
-  // Инициализация "снимка" recommendedIds
-  const recommendedIds = useMemo(() => {
-    if (isMatchMode) return [];
-    if (!allUsers.length) return [];
-
-    const likedSet = new Set(currentUser?.likedUserIds ?? []);
-    const base = currentUser
-      ? allUsers.filter((u) => !likedSet.has(u.id) && u.id !== currentUserId)
-      : allUsers;
-
-    return base.map((u) => u.id);
-  }, [isMatchMode, allUsers, currentUser, currentUserId]);
 
   // основной фильтр: поиск ТОЛЬКО по навыку + фильтры слева
   const matchedUsers = useMemo(() => {
@@ -162,6 +138,43 @@ const MainPage = () => {
     if (!isMatchMode) return [];
     return toCardUsers(matchedUsers);
   }, [isMatchMode, matchedUsers, toCardUsers]);
+
+  // POPULAR: фиксируем топ-10 по liked при заходе на страницу
+  const popularIds = useFrozenIds(
+    allUsers,
+    (items) =>
+      [...items]
+        .sort((a, b) => (b.liked ?? 0) - (a.liked ?? 0))
+        .slice(0, 10)
+        .map((u) => u.id),
+    {
+      enabled: !isMatchMode,
+      resetKey: `${currentUserId ?? 'guest'}:${isMatchMode ? 'match' : 'main'}`,
+    }
+  );
+
+  // RECOMMENDED: фиксируем “не лайкнутых” только при заходе
+  const buildRecommendedIds = useMemo(() => {
+    // замыкаем likedSet один раз для текущего захода
+    const likedSet = new Set(currentUser?.likedUserIds ?? []);
+
+    return (items: User[]) => {
+      const base = currentUserId
+        ? items.filter((u) => !likedSet.has(u.id) && u.id !== currentUserId)
+        : items;
+
+      return base.map((u) => u.id);
+    };
+  }, [currentUserId]);
+
+  const recommendedIds = useFrozenIds(
+    allUsers,
+    buildRecommendedIds,
+    {
+      enabled: !isMatchMode,
+      resetKey: `${currentUserId ?? 'guest'}:${isMatchMode ? 'match' : 'main'}`,
+    }
+  );
 
   // обычные секции (когда нет поиска/фильтров)
   const popularUsers = useMemo(() => {
