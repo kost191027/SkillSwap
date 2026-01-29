@@ -17,7 +17,6 @@ export interface UserWithSkill extends Omit<User, 'skillCanTeach' | 'subcategori
   skillCanTeach: Skill;
   location: { id: number; name: string };
   subcategoriesWantToLearn?: {
-    [x: string]: any;
     id: number;
     name: string;
   }[];
