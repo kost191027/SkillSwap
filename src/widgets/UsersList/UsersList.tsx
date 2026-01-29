@@ -178,7 +178,7 @@ export default function UsersList({
           <div key={user.id} className={styles.cardWrapper} style={{ position: 'relative' }}>
             <CardSkill
               user={user}
-              variant="compact"
+              variant='compact'
               isLiked={authUser?.likedUserIds?.includes(user.id) ?? false}
               likesCount={user.likesCount ?? user.liked}
               onDetailClick={() => handleCardClick(user.skillCanTeach.id)}
@@ -191,7 +191,7 @@ export default function UsersList({
                 onClick={handlePrev}
                 aria-label='Предыдущие карточки'
               >
-                <Icon name="chevronRight" style={{ transform: 'rotate(180deg)' }} />
+                <Icon name='chevronRight' style={{ transform: 'rotate(180deg)' }} />
               </button>
             )}
 

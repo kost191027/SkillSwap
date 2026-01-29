@@ -56,16 +56,18 @@ const ModalWithButtonDemo = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div style={{ 
-      padding: '40px', 
-      backgroundColor: '#f5f5f5',
-      minHeight: '100vh',
-      display: 'flex',
-      flexDirection: 'column',
-      alignItems: 'center',
-      gap: '20px'
-    }}>
-      <button 
+    <div
+      style={{
+        padding: '40px',
+        backgroundColor: '#f5f5f5',
+        minHeight: '100vh',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        gap: '20px',
+      }}
+    >
+      <button
         onClick={() => setIsOpen(true)}
         style={{
           padding: '12px 24px',
@@ -80,18 +82,22 @@ const ModalWithButtonDemo = () => {
       >
         Открыть модалку регистрации (шаг 3)
       </button>
-      
-      <div style={{ 
-        maxWidth: '800px',
-        padding: '30px', 
-        backgroundColor: 'white', 
-        borderRadius: '12px',
-        border: '1px solid #e0e0e0',
-        boxShadow: '0 2px 12px rgba(0,0,0,0.1)',
-      }}>
+
+      <div
+        style={{
+          maxWidth: '800px',
+          padding: '30px',
+          backgroundColor: 'white',
+          borderRadius: '12px',
+          border: '1px solid #e0e0e0',
+          boxShadow: '0 2px 12px rgba(0,0,0,0.1)',
+        }}
+      >
         <h3 style={{ marginTop: 0 }}>Контент основной страницы</h3>
-        <p>Это демонстрация основного контента страницы. Когда вы нажмете кнопку выше, 
-          модальное окно откроется поверх этого контента через React Portal.</p>
+        <p>
+          Это демонстрация основного контента страницы. Когда вы нажмете кнопку выше, модальное окно
+          откроется поверх этого контента через React Portal.
+        </p>
       </div>
 
       <RegistrationStep3Modal
@@ -105,9 +111,9 @@ const ModalWithButtonDemo = () => {
           console.log('Переход к редактированию');
           setIsOpen(false);
         }}
-        skillTitle="Игра на барабанах"
-        skillCategory="Творчество и искусство / Музыка и звук"
-        skillDescription="Привет! Я играю на барабанах уже больше 10 лет — от репетиций в гараже до выступлений на сцене с живыми группами. Научу основам техники (и как не отбить себе пальцы), играть любимые ритмы и разбирать песни, импровизировать и звучать уверенно даже без партитуры"
+        skillTitle='Игра на барабанах'
+        skillCategory='Творчество и искусство / Музыка и звук'
+        skillDescription='Привет! Я играю на барабанах уже больше 10 лет — от репетиций в гараже до выступлений на сцене с живыми группами. Научу основам техники (и как не отбить себе пальцы), играть любимые ритмы и разбирать песни, импровизировать и звучать уверенно даже без партитуры'
       />
     </div>
   );
@@ -125,7 +131,8 @@ export const Default: Story = {
     isOpen: true,
     skillTitle: 'Игра на барабанах',
     skillCategory: 'Творчество и искусство / Музыка и звук',
-    skillDescription: 'Привет! Я играю на барабанах уже больше 10 лет — от репетиций в гараже до выступлений на сцене с живыми группами. Научу основам техники (и как не отбить себе пальцы), играть любимые ритмы и разбирать песни, импровизировать и звучать уверенно даже без партитуры',
+    skillDescription:
+      'Привет! Я играю на барабанах уже больше 10 лет — от репетиций в гараже до выступлений на сцене с живыми группами. Научу основам техники (и как не отбить себе пальцы), играть любимые ритмы и разбирать песни, импровизировать и звучать уверенно даже без партитуры',
   },
   name: 'Открытая модалка',
 };
@@ -136,7 +143,8 @@ export const ProgrammingSkill: Story = {
     isOpen: true,
     skillTitle: 'Веб-разработка на React',
     skillCategory: 'Технологии / Программирование',
-    skillDescription: 'Full-stack разработчик с 8-летним опытом. Научу создавать современные веб-приложения на React, работать с API, использовать TypeScript и лучшие практики разработки.',
+    skillDescription:
+      'Full-stack разработчик с 8-летним опытом. Научу создавать современные веб-приложения на React, работать с API, использовать TypeScript и лучшие практики разработки.',
   },
   name: 'Навык программирования',
 };

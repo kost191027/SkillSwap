@@ -47,7 +47,7 @@ export const Subcategories: Story = {
       />
     );
   },
-}
+};
 
 export const SubcategoriesFromMulticategories: Story = {
   render: () => {

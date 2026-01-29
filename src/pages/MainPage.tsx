@@ -195,9 +195,7 @@ const MainPage = () => {
     if (isMatchMode) return [];
 
     const byId = new Map(allUsers.map((u) => [u.id, u]));
-    const snapshot = popularIds
-      .map((id) => byId.get(id))
-      .filter((u): u is User => Boolean(u));
+    const snapshot = popularIds.map((id) => byId.get(id)).filter((u): u is User => Boolean(u));
 
     return toCardUsers(snapshot);
   }, [isMatchMode, allUsers, popularIds, toCardUsers]);
@@ -220,10 +218,8 @@ const MainPage = () => {
   const recommendedUsers = useMemo(() => {
     if (isMatchMode) return [];
 
-    const byId = new Map(allUsers.map(u => [u.id, u]));
-    const snapshot = recommendedIds
-      .map(id => byId.get(id))
-      .filter((u): u is User => Boolean(u));
+    const byId = new Map(allUsers.map((u) => [u.id, u]));
+    const snapshot = recommendedIds.map((id) => byId.get(id)).filter((u): u is User => Boolean(u));
 
     return toCardUsers(snapshot);
   }, [isMatchMode, allUsers, recommendedIds, toCardUsers]);
@@ -233,7 +229,6 @@ const MainPage = () => {
     const timer = setTimeout(() => {
       // В реальном приложении здесь будет проверка,
       // нужно ли показывать модалку регистраци
-
       // Для демонстрации раскомментируйте следующую строку:
       // setIsRegistrationModalOpen(true);
     }, 1500);
@@ -293,9 +288,9 @@ const MainPage = () => {
           setIsRegistrationModalOpen(false);
           // Навигация к шагу редактирования
         }}
-        skillTitle="Игра на барабанах"
-        skillCategory="Творчество и искусство / Музыка и звук"
-        skillDescription="Привет! Я играю на барабанах уже больше 10 лет — от репетиций в гараже до выступлений на сцене с живыми группами. Научу основам техники (и как не отбить себе пальцы), играть любимые ритмы и разбирать песни, импровизировать и звучать уверенно даже без партитуры"
+        skillTitle='Игра на барабанах'
+        skillCategory='Творчество и искусство / Музыка и звук'
+        skillDescription='Привет! Я играю на барабанах уже больше 10 лет — от репетиций в гараже до выступлений на сцене с живыми группами. Научу основам техники (и как не отбить себе пальцы), играть любимые ритмы и разбирать песни, импровизировать и звучать уверенно даже без партитуры'
       />
     </>
   );

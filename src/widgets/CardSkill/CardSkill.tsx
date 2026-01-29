@@ -29,7 +29,6 @@ export const CardSkill: React.FC<CardSkillProps> = ({
   onLikeClick,
   onDetailClick,
 }) => {
-  
   const isCompact = variant === 'compact';
 
   const cardClass = isCompact
@@ -55,7 +54,11 @@ export const CardSkill: React.FC<CardSkillProps> = ({
               className={`${styles.likeButton} ${isLiked ? styles.iconActive : ''}`}
             >
               {/* <Icon name='like' /> */}
-              <Icon name='like' className={`${isLiked ? styles.iconActive : ''}`} isFilled={isLiked} />
+              <Icon
+                name='like'
+                className={`${isLiked ? styles.iconActive : ''}`}
+                isFilled={isLiked}
+              />
               <span className={styles.likeCount}>{likesCount}</span>
             </button>
           )}

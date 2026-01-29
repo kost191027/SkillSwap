@@ -74,7 +74,7 @@
 }
 
 .stepCircle.active {
-  background: #007AFF;
+  background: #007aff;
   color: white;
 }
 
@@ -149,8 +149,8 @@
 }
 
 .editButton {
-  border: 1px solid #007AFF;
-  color: #007AFF;
+  border: 1px solid #007aff;
+  color: #007aff;
 }
 
 .editButton:hover {
@@ -158,7 +158,7 @@
 }
 
 .confirmButton {
-  background: #007AFF;
+  background: #007aff;
   color: white;
 }
 

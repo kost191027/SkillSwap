@@ -68,7 +68,9 @@ const NavMenu: React.FC<NavMenuProps> = ({
       <ul className={styles.list}>
         {/* Простая ссылка */}
         <li className={styles.item}>
-          <Link to='/about' className={styles.link}>О проекте </Link>
+          <Link to='/about' className={styles.link}>
+            О проекте{' '}
+          </Link>
         </li>
 
         {/* Выпадающий пункт */}

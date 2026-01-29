@@ -44,10 +44,7 @@ export const PersonalDataContainer = () => {
   React.useEffect(() => {
     if (!user) return;
 
-    const cityId =
-      typeof user.location === 'number'
-        ? user.location
-        : (user.location as any)?.id;
+    const cityId = typeof user.location === 'number' ? user.location : (user.location as any)?.id;
 
     setValues({
       name: user.name ?? '',

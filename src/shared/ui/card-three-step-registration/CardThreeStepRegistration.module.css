@@ -6,7 +6,7 @@
   font-size: var(--font-size-text, 16px);
   color: var(--text-color);
   width: 100%;
-  max-width: 400px; 
+  max-width: 400px;
 }
 
 .inputGroup {
@@ -15,15 +15,15 @@
   gap: 8px;
   font-weight: var(--font-weight-regular);
   color: var(--text-color);
-  width: 100%; 
+  width: 100%;
 }
 
 .actions {
   display: flex;
   justify-content: space-between;
   margin-top: 10px;
-  width: 100%; 
-  max-width: 400px; 
+  width: 100%;
+  max-width: 400px;
 }
 
 .errorMessage {
@@ -56,5 +56,5 @@
 .uploadContainer {
   max-height: 112px;
   overflow: hidden;
-  width: 100%; 
+  width: 100%;
 }
