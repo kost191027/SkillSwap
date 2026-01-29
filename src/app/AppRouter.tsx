@@ -35,8 +35,8 @@ const AppRouter = () => (
       />
       <Route path='/skill/:id' element={<SkillPage />} />
       <Route path='/error' element={<Error404Page />} />
-      {/* Все защищённые маршруты */}
-      {/* Профиль ( если не авторизован то отправляет на /login )*/}
+
+      {/* Защищённые маршруты */}
       <Route
         path='/profile'
         element={
