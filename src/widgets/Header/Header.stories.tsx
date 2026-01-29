@@ -2,16 +2,51 @@ import type { Meta, StoryObj } from '@storybook/react';
 import Header from './Header';
 import { MemoryRouter } from 'react-router-dom';
 import { useState } from 'react';
+import { Provider } from 'react-redux';
+import { configureStore } from '@reduxjs/toolkit';
+import { authReducer } from '../../features/auth';
+import { userReducer } from '../../entities/user/model';
+
+const mockStore = configureStore({
+  reducer: {
+    auth: authReducer,
+    users: userReducer,
+  },
+  preloadedState: {
+    auth: {
+      currentUserId: null,
+      isAuthenticated: false,
+      status: 'idle' as const,
+      error: null,
+      redirectTo: null,
+    },
+    users: {
+      users: [],
+      currentUser: null,
+      credentialsByEmail: {},
+      nextUserId: 1,
+      isLoading: false,
+      error: null,
+    },
+  },
+});
 
 const meta: Meta<typeof Header> = {
   title: 'Widgets/Header',
   component: Header,
   decorators: [
     (Story) => (
-      <MemoryRouter>
-        <div style={{ background: 'var(--color-background)' }}>
-          <Story />
-        </div>
+      <MemoryRouter
+        future={{
+          v7_startTransition: true,
+          v7_relativeSplatPath: true,
+        }}
+      >
+        <Provider store={mockStore}>
+          <div style={{ background: 'var(--color-background)' }}>
+            <Story />
+          </div>
+        </Provider>
       </MemoryRouter>
     ),
   ],
