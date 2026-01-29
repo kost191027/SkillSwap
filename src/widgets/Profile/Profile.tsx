@@ -3,6 +3,7 @@ import { NavLink, Outlet } from 'react-router-dom';
 import { Icon, type IconName } from '../../shared/ui/icons';
 import styles from './Profile.module.scss';
 import clsx from 'clsx';
+import type { User } from '../../api/types';
 
 interface MenuItem {
   id: string;
@@ -18,8 +19,6 @@ const menuItems: MenuItem[] = [
   { id: 'skills', label: 'Мои навыки', icon: 'idea', path: 'skills' },
   { id: 'personal', label: 'Личные данные', icon: 'user', path: 'personal' },
 ];
-
-import type { User } from '../../api/types';
 
 interface ProfileProps {
   userData: User | null;
@@ -49,6 +48,7 @@ const Profile: React.FC<ProfileProps> = ({ userData }) => {
           </ul>
         </nav>
       </aside>
+
       <main className={styles.content}>
         <Outlet context={userData} />
       </main>
@@ -57,3 +57,4 @@ const Profile: React.FC<ProfileProps> = ({ userData }) => {
 };
 
 export default Profile;
+export { Profile };

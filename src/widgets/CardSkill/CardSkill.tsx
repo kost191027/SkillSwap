@@ -4,7 +4,6 @@ import { Icon } from '../../shared/ui/icons';
 import { Tag } from '../../shared/ui/tag';
 import { Button } from '../../shared/ui/button';
 import { Text } from '../../shared/ui/text';
-import type { User } from '../../api/types';
 import Avatar from '../../shared/ui/avatar/Avatar';
 import avatarPlaceholder from '/src/shared/assets/user-circle.png';
 import { getFirstName } from '../../shared/helpers/getFirstName';

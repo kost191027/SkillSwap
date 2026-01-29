@@ -3,15 +3,17 @@ import { Checkbox, type CheckboxState } from '../checkbox';
 import { Icon } from '../icons';
 import styles from './Multiselect.module.scss';
 
+type CategoryDto = { id: number; name: string };
+type SubcategoryDto = { id: number; name: string; categoryId: number };
+
 export interface MultiselectProps {
   label?: string;
   placeholder?: string;
   selectedIds?: number[];
   onSelectionChange?: (ids: number[]) => void;
-  categoriesUrl?: string; // /db/category.json
-
-  subcategoriesUrl?: string; // /db/subcategories.json
-  categoryId?: number | number[]; // Фильтр для подкатегорий
+  categoriesUrl?: string;
+  subcategoriesUrl?: string;
+  categoryId?: number | number[];
   className?: string;
   disabled?: boolean;
 }
@@ -36,16 +38,12 @@ const Multiselect: React.FC<MultiselectProps> = ({
       let data: { id: number; label: string }[] = [];
 
       if (categoriesUrl) {
-        const res = await fetch(categoriesUrl).then((r) => r.json());
-        data = Array.isArray(res)
-          ? res.map((cat: any) => ({
-              id: cat.id,
-              label: cat.name,
-            }))
-          : [];
+        const res: unknown = await fetch(categoriesUrl).then((r) => r.json());
+        const list: CategoryDto[] = Array.isArray(res) ? (res as CategoryDto[]) : [];
+        data = list.map((cat) => ({ id: cat.id, label: cat.name }));
       } else if (subcategoriesUrl) {
-        const res = await fetch(subcategoriesUrl).then((r) => r.json());
-        const all = Array.isArray(res) ? res : [];
+        const res: unknown = await fetch(subcategoriesUrl).then((r) => r.json());
+        const all: SubcategoryDto[] = Array.isArray(res) ? (res as SubcategoryDto[]) : [];
 
         const categoryIds = Array.isArray(categoryId)
           ? categoryId
@@ -53,15 +51,9 @@ const Multiselect: React.FC<MultiselectProps> = ({
             ? [categoryId]
             : null;
 
-        const filtered = categoryIds
-          ? all.filter((s: any) => categoryIds.includes(s.categoryId))
-          : all;
+        const filtered = categoryIds ? all.filter((s) => categoryIds.includes(s.categoryId)) : all;
 
-        data = filtered.map((subcat: any) => ({
-          id: subcat.id,
-          cat_id: subcat.categoryId,
-          label: subcat.name,
-        }));
+        data = filtered.map((subcat) => ({ id: subcat.id, label: subcat.name }));
       }
 
       setItems(data);
@@ -85,11 +77,8 @@ const Multiselect: React.FC<MultiselectProps> = ({
   };
 
   const handleCheckboxChange = (id: number, newState: CheckboxState) => {
-    if (newState === 'checked') {
-      onSelectionChange?.([...selectedIds, id]);
-    } else {
-      onSelectionChange?.(selectedIds.filter((i) => i !== id));
-    }
+    if (newState === 'checked') onSelectionChange?.([...selectedIds, id]);
+    else onSelectionChange?.(selectedIds.filter((i) => i !== id));
   };
 
   const displayText = selectedIds.length > 0 ? `Выбрано: ${selectedIds.length}` : placeholder;
@@ -98,6 +87,7 @@ const Multiselect: React.FC<MultiselectProps> = ({
   return (
     <div className={`${styles.container} ${className}`} ref={containerRef}>
       {label && <div className={styles.label}>{label}</div>}
+
       <div
         className={`${styles.control} ${hasValue ? styles.hasValue : ''} ${disabled ? styles.disabled : ''} ${isOpen ? styles.isOpen : ''}`}
         onClick={toggleOpen}
@@ -125,6 +115,5 @@ const Multiselect: React.FC<MultiselectProps> = ({
   );
 };
 
-export { Multiselect };
 export default Multiselect;
-export class MultiselectOption {}
+export { Multiselect };

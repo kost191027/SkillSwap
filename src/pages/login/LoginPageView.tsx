@@ -24,7 +24,6 @@ interface LoginPageViewProps {
   formData: LoginFormData;
   errors?: LoginErrors;
 
-  isValid?: boolean;
   onBlur?: (name: keyof LoginFormData) => void;
 
   onLogoClick?: () => void;
@@ -38,7 +37,6 @@ interface LoginPageViewProps {
 export const LoginPageView: React.FC<LoginPageViewProps> = ({
   formData,
   errors,
-  isValid,
   onBlur,
   onLogoClick,
   onClose,
