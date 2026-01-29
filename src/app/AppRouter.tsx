@@ -1,6 +1,5 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import Error404Page from '../pages/Error404Page';
-import FavoritesPage from '../pages/FavoritesPage';
 import LoginPage from '../pages/LoginPage';
 import MainPage from '../pages/MainPage';
 import ProfilePage from '../pages/ProfilePage';
@@ -53,14 +52,6 @@ const AppRouter = () => (
         <Route path='favorites' element={<UserFavorites />} />
         <Route path='skills' element={<UserSkills />} />
       </Route>
-      <Route
-        path='/favorites'
-        element={
-          <ProtectedRoute>
-            <FavoritesPage />
-          </ProtectedRoute>
-        }
-      />
     </Routes>
   </BrowserRouter>
 );
