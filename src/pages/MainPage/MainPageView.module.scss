@@ -1,17 +1,17 @@
-.page{
+.page {
   width: 1440px;
   margin: 0 auto;
 }
 .mainContainer {
   display: flex;
-  gap: 64px;
+  gap: 24px;
   padding: 32px 36px 0px 36px;
-  background-color: #F9FAF7;
- 
+  background-color: #f9faf7;
 }
 
 .usersListContainer {
   display: flex;
   flex-direction: column;
   gap: 40px;
+  padding-bottom: 3.75rem;
 }

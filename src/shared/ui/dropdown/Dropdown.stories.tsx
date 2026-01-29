@@ -105,6 +105,8 @@ export const MultipleDropdownsFromJSON: Story = {
     const [value1, setValue1] = useState<string>('');
     const [value2, setValue2] = useState<string>('');
     const [value3, setValue3] = useState<string>('');
+    const [value4, setValue4] = useState<string>('');
+    const [value5, setValue5] = useState<string>('');
 
     return (
       <>
@@ -138,6 +140,20 @@ export const MultipleDropdownsFromJSON: Story = {
             value={value3}
             onChange={setValue3}
             placeholder='Выберите умение'
+          />
+          <Dropdown
+            label='Города'
+            optionsFromJSON='city'
+            value={value4}
+            onChange={setValue4}
+            placeholder='Выберите город'
+          />
+          <Dropdown
+            label='Пол'
+            optionsFromJSON='gender'
+            value={value5}
+            onChange={setValue5}
+            placeholder='Выберите пол'
           />
         </div>
       </>

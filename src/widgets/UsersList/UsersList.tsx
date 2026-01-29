@@ -49,9 +49,9 @@ export default function UsersList({
       showButton: true,
     },
     likes: {
-      actionLabel: undefined,
-      limit: 4, // 4 карточки
-      showButton: false,
+      actionLabel: 'Смотреть все',
+      limit: 3, // 3 карточки
+      showButton: true,
     },
     popular: {
       actionLabel: 'Смотреть все',
@@ -65,7 +65,7 @@ export default function UsersList({
     },
     recommended: {
       actionLabel: undefined,
-      limit: 3, // 3 карточки
+      limit: 0,
       showButton: false,
     },
   } as const;
@@ -79,15 +79,23 @@ export default function UsersList({
 
   // если список/режим поменялись — сбрасываем карусель
   useEffect(() => {
-    setCurrentPosition(0);
+    const timer = setTimeout(() => {
+      setCurrentPosition(0);
+    }, 0);
+
+    return () => clearTimeout(timer);
   }, [mode, users.length]);
 
   // карусель работает только в 'likes' и НЕ в match-секции
   const isCarouselMode = mode === 'likes' && !isMatchSection;
 
+  const isRecommendedMode = mode === 'recommended';
+
   const getVisibleUsers = () => {
     // в match-секции показываем всех, без лимита
     if (isMatchSection) return users;
+
+    if (isRecommendedMode) return users;
 
     // обычные режимы
     if (!isCarouselMode || users.length <= limit) {
@@ -121,8 +129,7 @@ export default function UsersList({
   const shouldShowNavigation = isCarouselMode && users.length > limit;
   const isFirstCardActive = currentPosition === 0;
   const isLastCardActive =
-    (currentPosition + limit) % users.length === 0 ||
-    currentPosition + limit >= users.length;
+    (currentPosition + limit) % users.length === 0 || currentPosition + limit >= users.length;
 
   const handleActionClick = () => {
     console.log(`Action click: ${mode}`);
@@ -156,7 +163,7 @@ export default function UsersList({
           {showActionButton && actionLabel && (
             <div className={styles.actionWrapper}>
               <Button
-                variant="tertiary"
+                variant='tertiary'
                 onClick={handleActionClick}
                 hasIcon
                 iconName={isSortMode ? 'sort' : 'chevronRight'}
@@ -175,10 +182,9 @@ export default function UsersList({
           <div key={user.id} className={styles.cardWrapper} style={{ position: 'relative' }}>
             <CardSkill
               user={user}
-              variant="compact"
-              //isLiked={Boolean(user.isLiked)}
+              variant='compact'
               isLiked={authUser?.likedUserIds?.includes(user.id) ?? false}
-              //likesCount={user.likesCount ?? user.liked}
+              likesCount={user.likesCount ?? user.liked}
               onDetailClick={() => handleCardClick(user.skillCanTeach.id)}
               onLikeClick={() => handleLikeClick(user.id)}
             />
@@ -187,9 +193,9 @@ export default function UsersList({
               <button
                 className={`${styles.navButton} ${styles.navButtonLeft}`}
                 onClick={handlePrev}
-                aria-label="Предыдущие карточки"
+                aria-label='Предыдущие карточки'
               >
-                <Icon name="chevronRight" style={{ transform: 'rotate(180deg)' }} />
+                <Icon name='chevronRight' style={{ transform: 'rotate(180deg)' }} />
               </button>
             )}
 
@@ -197,9 +203,9 @@ export default function UsersList({
               <button
                 className={`${styles.navButton} ${styles.navButtonRight}`}
                 onClick={handleNext}
-                aria-label="Следующие карточки"
+                aria-label='Следующие карточки'
               >
-                <Icon name="chevronRight" />
+                <Icon name='chevronRight' />
               </button>
             )}
           </div>

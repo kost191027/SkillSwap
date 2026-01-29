@@ -8,7 +8,7 @@
     "gender": "Мужской",
     "email": "alexander.ivanov@example.com",
     "password": "test1234",
-    "createdAt": "2023-01-10T08:30:00Z",
+    "createdAt": "2025-01-10T08:30:00Z",
     "liked": 42,
     "skillCanTeach": 1,
     "subcategoriesWantToLearn": [9, 25],
@@ -18,7 +18,7 @@
       "https://example.com/agile-planning.jpg"
     ],
     "about": "Руководитель IT-проектов с 8-летним опытом. Помогу внедрить процессы, которые не будут грузить команду.",
-    "likedUserIds": []
+    "likedUserIds": [2, 3, 4, 5, 6, 50, 49, 16, 46, 48]
   },
   {
     "id": 2,
@@ -29,7 +29,7 @@
     "gender": "Женский",
     "email": "maria.petrova@example.com",
     "password": "test1234",
-    "createdAt": "2023-02-15T14:20:00Z",
+    "createdAt": "2026-01-15T14:20:00Z",
     "liked": 37,
     "skillCanTeach": 4,
     "subcategoriesWantToLearn": [7, 30, 42],

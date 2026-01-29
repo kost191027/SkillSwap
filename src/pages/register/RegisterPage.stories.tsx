@@ -77,8 +77,8 @@ export const WithSubmitHandler: Story = {
       console.log('Данные регистрации (из Storybook):', data);
       alert(
         `Регистрация завершена!\n` +
-        `Email: ${data.email || 'не указан'}\n` +
-        `Имя: ${data.name || 'не указано'}`
+          `Email: ${data.email || 'не указан'}\n` +
+          `Имя: ${data.name || 'не указано'}`
       );
     },
   },

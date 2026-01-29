@@ -45,24 +45,21 @@ export const loginThunk = createAsyncThunk<
   LoginResult,
   LoginPayload,
   { state: RootState; rejectValue: string }
->(
-  'auth/login',
-  async ({ email, password, redirectTo }, { getState, rejectWithValue }) => {
-    const creds = getState().users.credentialsByEmail[email];
+>('auth/login', async ({ email, password, redirectTo }, { getState, rejectWithValue }) => {
+  const creds = getState().users.credentialsByEmail[email];
 
-    if (!creds || creds.password !== password) {
-      return rejectWithValue('Неверный email или пароль');
-    }
-
-    // создаем mock-JWT токен (по ТЗ)
-    const token = 'token123';
-
-    localStorage.setItem(AUTH_TOKEN_KEY, token);
-    localStorage.setItem(AUTH_USER_ID_KEY, String(creds.id));
-
-    return { token, userId: creds.id, redirectTo: redirectTo || '/' };
+  if (!creds || creds.password !== password) {
+    return rejectWithValue('Неверный email или пароль');
   }
-);
+
+  // создаем mock-JWT токен (по ТЗ)
+  const token = 'token123';
+
+  localStorage.setItem(AUTH_TOKEN_KEY, token);
+  localStorage.setItem(AUTH_USER_ID_KEY, String(creds.id));
+
+  return { token, userId: creds.id, redirectTo: redirectTo || '/' };
+});
 
 export const authSlice = createSlice({
   name: 'auth',
@@ -115,19 +112,11 @@ export const authSlice = createSlice({
         state.currentUserId = null;
         state.redirectTo = null;
 
-        state.error =
-          action.payload ||
-          action.error.message ||
-          'Ошибка авторизации';
+        state.error = action.payload || action.error.message || 'Ошибка авторизации';
       });
   },
 });
 
-export const {
-  logout,
-  clearRedirect,
-  clearAuthError,
-  hydrateAuthFromStorage,
-} = authSlice.actions;
+export const { logout, clearRedirect, clearAuthError, hydrateAuthFromStorage } = authSlice.actions;
 
 export default authSlice.reducer;

@@ -8,18 +8,13 @@ import styles from './RegisterPage.module.css';
 import { addUser, clearUsersError } from '../../entities/user/model';
 import type { User, City, Skill, Subcategory } from '../../api/types';
 
-
 export interface RegisterPageProps {
   onLogoClick?: () => void;
   onClose?: () => void;
   isOpen?: boolean;
 }
 
-const RegisterPage: React.FC<RegisterPageProps> = ({
-  onLogoClick,
-  onClose,
-  isOpen = true,
-}) => {
+const RegisterPage: React.FC<RegisterPageProps> = ({ onLogoClick, onClose, isOpen = true }) => {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
   const modalRef = useRef<HTMLDivElement>(null);
@@ -92,7 +87,7 @@ const RegisterPage: React.FC<RegisterPageProps> = ({
           description: data.description || '',
         } as Skill,
         images: data.imagesBase64 ? [data.imagesBase64] : [],
-        subcategoriesWantToLearn: (data.wantToLearn || []).map(item => ({
+        subcategoriesWantToLearn: (data.wantToLearn || []).map((item) => ({
           id: 0, // Временный ID
           name: item.name || '',
           categoryId: item.categoryId || 0,
@@ -106,7 +101,6 @@ const RegisterPage: React.FC<RegisterPageProps> = ({
 
     // Отправляем действие в Redux
     dispatch(addUser(newUserPayload));
-
 
     // Если ошибки нет — считаем регистрацию успешной
     if (!error) {
@@ -128,15 +122,12 @@ const RegisterPage: React.FC<RegisterPageProps> = ({
   return (
     <div
       className={styles.registerPageModal}
-      role="dialog"
-      aria-modal="true"
+      role='dialog'
+      aria-modal='true'
       ref={modalRef}
       tabIndex={-1}
     >
-      <div
-        className={styles.modalOverlay}
-        onClick={handleOverlayClick}
-      />
+      <div className={styles.modalOverlay} onClick={handleOverlayClick} />
       <div className={styles.modalContent}>
         <RegistrationWizard
           onLogoClick={handleLogoClick}
@@ -145,11 +136,7 @@ const RegisterPage: React.FC<RegisterPageProps> = ({
         />
       </div>
       {/* Показываем ошибку, если есть */}
-      {error && (
-        <div className={styles.errorMessage}>
-          Ошибка: {error}
-        </div>
-      )}
+      {error && <div className={styles.errorMessage}>Ошибка: {error}</div>}
     </div>
   );
 };

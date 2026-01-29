@@ -59,16 +59,17 @@
   display: flex;
   flex-direction: row;
   align-items: flex-start;
-  padding: 0px;
+  padding: 0;
   gap: 24px;
   width: 100%;
   height: auto;
   position: relative;
+  flex-wrap: wrap;
 }
 
 .cardWrapper {
   position: relative;
-  flex: 1;
+  //flex: 1;
 }
 
 .navButton {

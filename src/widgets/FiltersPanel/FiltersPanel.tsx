@@ -66,7 +66,7 @@ function FiltersPanel({ value, onChange }: Props) {
         </h2>
 
         <button
-          type="button"
+          type='button'
           className={`${styles['filtersResetBtn']} ${
             hasActiveFilters ? styles['filtersResetBtnVisible'] : ''
           }`}
@@ -88,9 +88,7 @@ function FiltersPanel({ value, onChange }: Props) {
               value={option.value}
               label={option.label}
               checked={value.skillType === option.value}
-              onChange={(v) =>
-                onChange({ ...value, skillType: v as SkillType })
-              }
+              onChange={(v) => onChange({ ...value, skillType: v as SkillType })}
             />
           ))}
         </section>
@@ -101,11 +99,11 @@ function FiltersPanel({ value, onChange }: Props) {
 
           <FilterTree
             resetKey={resetCounter}
-            categoryUrl="/db/category.json"
-            subcategoriesUrl="/db/subcategories.json"
+            categoryUrl='/db/category.json'
+            subcategoriesUrl='/db/subcategories.json'
             maxVisible={6}
-            showAllText="Все категории"
-            collapseText="Скрыть"
+            showAllText='Все категории'
+            collapseText='Скрыть'
             onSelectionChange={(selected: SelectedItem[]) => {
               onChange({ ...value, selectedSkills: selected });
             }}
@@ -122,9 +120,7 @@ function FiltersPanel({ value, onChange }: Props) {
               value={option.value}
               label={option.label}
               checked={value.gender === option.value}
-              onChange={(v) =>
-                onChange({ ...value, gender: v as Gender })
-              }
+              onChange={(v) => onChange({ ...value, gender: v as Gender })}
             />
           ))}
         </section>
@@ -135,10 +131,10 @@ function FiltersPanel({ value, onChange }: Props) {
 
           <FilterTree
             resetKey={resetCounter}
-            url="/db/city.json"
+            url='/db/city.json'
             maxVisible={5}
-            showAllText="Все города"
-            collapseText="Скрыть"
+            showAllText='Все города'
+            collapseText='Скрыть'
             onSelectionChange={(selected: SelectedItem[]) => {
               onChange({ ...value, selectedCities: selected });
             }}

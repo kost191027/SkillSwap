@@ -51,7 +51,7 @@ export const CardThreeStepRegistration: React.FC<CardThreeStepRegistrationProps>
   // При изменении сбрасывает подкатегорию, т.к. она зависит от выбранной категории
   const handleCategoryChange = (ids: string) => {
     setSelectedCategories(ids);
-    
+
     const categoryId: number = Number(ids);
 
     onChange({
@@ -65,7 +65,7 @@ export const CardThreeStepRegistration: React.FC<CardThreeStepRegistrationProps>
   const handleSubcategoryChange = (ids: string) => {
     setSelectedSubcategories(ids);
 
-    // Сохраняем ID подкатегории, только если выбрана ровно одна    
+    // Сохраняем ID подкатегории, только если выбрана ровно одна
     const subcategoryId: number = Number(ids);
 
     onChange({ ...data, subcategoryId });
@@ -136,9 +136,9 @@ export const CardThreeStepRegistration: React.FC<CardThreeStepRegistrationProps>
         <Dropdown
           label='Категория навыка'
           placeholder='Выберите категорию навыка'
-          optionsFromJSON='category'       
-          value={selectedCategories || ''}   
-          onChange={handleCategoryChange}          
+          optionsFromJSON='category'
+          value={selectedCategories || ''}
+          onChange={handleCategoryChange}
         />
       </div>
 
@@ -146,13 +146,12 @@ export const CardThreeStepRegistration: React.FC<CardThreeStepRegistrationProps>
       <div className={styles.inputGroup}>
         <Dropdown
           label='Подкатегория навыка'
-          placeholder={selectedCategories ? 'Выберите подкатегорию' : 'Сначала выберите категорию'}         
+          placeholder={selectedCategories ? 'Выберите подкатегорию' : 'Сначала выберите категорию'}
           optionsFromJSON='subcategory'
           optionsFromJSONFilterId={selectedCategories ? Number(selectedCategories) : undefined}
           value={selectedSubcategories || ''}
           onChange={handleSubcategoryChange}
-          disabled={!selectedCategories}          
-
+          disabled={!selectedCategories}
         />
       </div>
 
@@ -174,10 +173,7 @@ export const CardThreeStepRegistration: React.FC<CardThreeStepRegistrationProps>
       {/* Загрузка изображения навыка */}
       <div className={styles.inputGroup}>
         <div className={styles.uploadContainer}>
-          <Upload
-            mode='image'
-            onChange={handleUploadChange}
-          />
+          <Upload mode='image' onChange={handleUploadChange} />
         </div>
       </div>
 

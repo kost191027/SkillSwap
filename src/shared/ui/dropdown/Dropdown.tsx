@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Icon } from '../icons';
 import styles from './Dropdown.module.scss';
-import type { Category, Subcategory, Skill } from './types';
+import type { Category, Subcategory, Skill, City, Gender } from './types';
 
 export interface DropdownOption {
   value: string;
@@ -11,7 +11,7 @@ export interface DropdownOption {
 export interface DropdownProps {
   label?: string;
   options?: DropdownOption[];
-  optionsFromJSON?: 'category' | 'subcategory' | 'skill';
+  optionsFromJSON?: 'category' | 'subcategory' | 'skill' | 'city' | 'gender';
   optionsFromJSONFilterId?: number;
   value?: string;
   onChange?: (value: string) => void;
@@ -69,6 +69,12 @@ const Dropdown: React.FC<DropdownProps> = ({
           case 'skill':
             url = '/db/skills.json';
             break;
+          case 'city':
+            url = '/db/city.json';
+            break;
+          case 'gender':
+            url = '/db/genders.json';
+            break;
           default:
             setInternalOptions([]);
             return;
@@ -77,7 +83,7 @@ const Dropdown: React.FC<DropdownProps> = ({
         const res = await fetch(url);
         const data = await res.json();
 
-        let filtered: (Category | Subcategory | Skill)[] = [];
+        let filtered: (Category | Subcategory | Skill | City | Gender)[] = [];
 
         if (optionsFromJSON === 'category') {
           filtered = data as Category[];
@@ -93,6 +99,10 @@ const Dropdown: React.FC<DropdownProps> = ({
             optionsFromJSONFilterId !== undefined
               ? skills.filter((item) => item.subcategoryId === optionsFromJSONFilterId)
               : [];
+        } else if (optionsFromJSON === 'city') {
+          filtered = Array.isArray(data) ? data : data.cities || [];
+        } else if (optionsFromJSON === 'gender') {
+          filtered = Array.isArray(data) ? data : [];
         }
 
         if (!isCancelled) {
