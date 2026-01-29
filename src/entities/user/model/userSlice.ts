@@ -211,7 +211,9 @@ export const userSlice = createSlice({
     // лайки + счетчик liked у targetUser
     toggleLike: (state, action: PayloadAction<ToggleLikePayload>) => {
       const { currentUserId, targetUserId } = action.payload;
-      if (currentUserId === targetUserId) return;
+
+      // запрет лайкать самого себя:
+      // if (currentUserId === targetUserId) return;
 
       const currentUser = state.users.find((u) => u.id === currentUserId);
       const targetUser = state.users.find((u) => u.id === targetUserId);

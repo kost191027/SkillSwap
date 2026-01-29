@@ -1,7 +1,7 @@
 import { Provider } from 'react-redux';
 import { useEffect, useRef } from 'react';
 import AppRouter from './AppRouter';
-import store, { useAppDispatch } from './providers/store';
+import store, { useAppDispatch, useAppSelector } from './providers/store';
 import { fetchCategories } from '../entities/category/model';
 import { getUsersThunk } from '../entities/user/model';
 import { hydrateAuthFromStorage } from '../features/auth';
@@ -13,9 +13,12 @@ const AppContent = () => {
   const didInit = useRef(false);
   const dispatch = useAppDispatch();
 
+  const usersCount = useAppSelector(s => s.users.users.length);
+
   useEffect(() => {
     if (didInit.current) return;
     didInit.current = true;
+    if (usersCount > 0) return;
 
     Promise.all([
       dispatch(fetchSkills()).unwrap(),

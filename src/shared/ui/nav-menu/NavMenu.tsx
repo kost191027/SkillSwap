@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { Icon, type IconName } from '../icons';
 import styles from './NavMenu.module.scss';
 
@@ -67,9 +68,7 @@ const NavMenu: React.FC<NavMenuProps> = ({
       <ul className={styles.list}>
         {/* Простая ссылка */}
         <li className={styles.item}>
-          <a href='/about' className={styles.link}>
-            О проекте
-          </a>
+          <Link to='/about' className={styles.link}>О проекте </Link>
         </li>
 
         {/* Выпадающий пункт */}

@@ -179,9 +179,8 @@ export default function UsersList({
             <CardSkill
               user={user}
               variant="compact"
-              //isLiked={Boolean(user.isLiked)}
               isLiked={authUser?.likedUserIds?.includes(user.id) ?? false}
-              //likesCount={user.likesCount ?? user.liked}
+              likesCount={user.likesCount ?? user.liked}
               onDetailClick={() => handleCardClick(user.skillCanTeach.id)}
               onLikeClick={() => handleLikeClick(user.id)}
             />
