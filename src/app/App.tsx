@@ -33,7 +33,7 @@ const AppContent = () => {
       .catch((e) => {
         console.error('Ошибка инициализации приложения', e);
       });
-  }, [dispatch]);
+  }, [dispatch, usersCount]);
 
   return <AppRouter />;
 };

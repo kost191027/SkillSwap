@@ -1,8 +1,6 @@
-import { useMemo, useState, useEffect, useRef } from 'react';
+import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { MainPageView } from './MainPage/MainPageView';
-import { RegistrationStep3Modal } from '../pages/modals/RegistrationStep3Modal';
-
 import { useAppDispatch, useAppSelector } from '../app/providers/store';
 import { toggleLike } from '../entities/user/model/userSlice';
 
@@ -10,7 +8,6 @@ import { selectIsAuthenticated, selectCurrentUserId } from '../features/auth/ind
 import { normalizeGender } from '../shared/helpers/normalizeGender';
 import type { User } from '../api/types';
 
-// ---- типы фильтров ----
 type SkillType = 'all' | 'learn' | 'teach';
 type Gender = 'all' | 'male' | 'female';
 
@@ -36,13 +33,6 @@ const MainPage = () => {
   // UI state
   const [searchValue, setSearchValue] = useState('');
   const [filters, setFilters] = useState<FiltersValue>(defaultFilters);
-  const [recommendedIds, setRecommendedIds] = useState<number[]>([]);
-  const [popularIds, setPopularIds] = useState<number[]>([]);
-  const didInitRecommended = useRef(false);
-  const didInitPopular = useRef(false);
-
-  // State для модалки регистрации
-  const [isRegistrationModalOpen, setIsRegistrationModalOpen] = useState(false);
 
   // redux state
   const allUsers = useAppSelector((state) => state.users.users);
@@ -71,47 +61,31 @@ const MainPage = () => {
     return hasSearch || hasFilters;
   }, [searchValue, filters]);
 
-  // Сброс флага при смене пользователя/режима/первичной загрузке
-  useEffect(() => {
-    if (isMatchMode) return;
-    if (!allUsers.length) return;
-
-    didInitRecommended.current = false;
-    didInitPopular.current = false;
-  }, [isMatchMode, allUsers.length, currentUserId]);
-
-  //Инициализация “снимка” popularIds один раз
-  useEffect(() => {
-    if (isMatchMode) return;
-    if (!allUsers.length) return;
-    if (didInitPopular.current) return;
+  // Инициализация "снимка" popularIds
+  const popularIds = useMemo(() => {
+    if (isMatchMode) return [];
+    if (!allUsers.length) return [];
 
     // сортируем по liked и фиксируем порядок
-    const ids = [...allUsers]
+    return [...allUsers]
       .sort((a, b) => (b.liked ?? 0) - (a.liked ?? 0))
       .slice(0, 10) // сколько нужно карточек в "Популярное"
       .map((u) => u.id);
+  }, [isMatchMode, allUsers]);
 
-    setPopularIds(ids);
-    didInitPopular.current = true;
-  }, [isMatchMode, allUsers, currentUserId]);
-
-  // Инициализация “снимка” recommendedIds один раз
-  useEffect(() => {
-    if (isMatchMode) return;
-    if (!allUsers.length) return;
-    if (didInitRecommended.current) return;
+  // Инициализация "снимка" recommendedIds
+  const recommendedIds = useMemo(() => {
+    if (isMatchMode) return [];
+    if (!allUsers.length) return [];
 
     const likedSet = new Set(currentUser?.likedUserIds ?? []);
     const base = currentUser
       ? allUsers.filter((u) => !likedSet.has(u.id) && u.id !== currentUserId)
       : allUsers;
 
-    setRecommendedIds(base.map((u) => u.id));
-    didInitRecommended.current = true;
-  }, [isMatchMode, allUsers, currentUserId]);
+    return base.map((u) => u.id);
+  }, [isMatchMode, allUsers, currentUser, currentUserId]);
 
-  // основной фильтр: поиск ТОЛЬКО по навыку + фильтры слева
   // основной фильтр: поиск ТОЛЬКО по навыку + фильтры слева
   const matchedUsers = useMemo(() => {
     const q = searchValue.trim().toLowerCase();
@@ -184,7 +158,6 @@ const MainPage = () => {
       }));
   }, [currentUser]);
 
-  // секция "Подходящие предложения" — ✅ НЕ режем список
   const matchUsers = useMemo(() => {
     if (!isMatchMode) return [];
     return toCardUsers(matchedUsers);
@@ -224,18 +197,6 @@ const MainPage = () => {
     return toCardUsers(snapshot);
   }, [isMatchMode, allUsers, recommendedIds, toCardUsers]);
 
-  // Демо: показываем модалку через 1.5 секунды после загрузки
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      // В реальном приложении здесь будет проверка,
-      // нужно ли показывать модалку регистраци
-      // Для демонстрации раскомментируйте следующую строку:
-      // setIsRegistrationModalOpen(true);
-    }, 1500);
-
-    return () => clearTimeout(timer);
-  }, []);
-
   // лайки
   const handleLikeClick = (targetUserId: number) => {
     if (!isAuth || !currentUserId) {
@@ -247,11 +208,6 @@ const MainPage = () => {
 
   const handleSearchChange = (value: string) => {
     setSearchValue(value);
-  };
-
-  // Функция для открытия модалки (можно вызывать из других компонентов)
-  const handleOpenRegistrationModal = () => {
-    setIsRegistrationModalOpen(true);
   };
 
   return (
@@ -270,27 +226,6 @@ const MainPage = () => {
         isLoading={isLoading}
         error={error ?? undefined}
         onLikeClick={handleLikeClick}
-        // Передаем функцию открытия модалки, если нужно
-        // onOpenRegistrationModal={handleOpenRegistrationModal}
-      />
-
-      {/* Модалка регистрации (шаг 3) */}
-      <RegistrationStep3Modal
-        isOpen={isRegistrationModalOpen}
-        onClose={() => setIsRegistrationModalOpen(false)}
-        onConfirm={() => {
-          console.log('Регистрация завершена');
-          setIsRegistrationModalOpen(false);
-          // Дополнительная логика после подтверждения
-        }}
-        onEdit={() => {
-          console.log('Переход к редактированию');
-          setIsRegistrationModalOpen(false);
-          // Навигация к шагу редактирования
-        }}
-        skillTitle='Игра на барабанах'
-        skillCategory='Творчество и искусство / Музыка и звук'
-        skillDescription='Привет! Я играю на барабанах уже больше 10 лет — от репетиций в гараже до выступлений на сцене с живыми группами. Научу основам техники (и как не отбить себе пальцы), играть любимые ритмы и разбирать песни, импровизировать и звучать уверенно даже без партитуры'
       />
     </>
   );
