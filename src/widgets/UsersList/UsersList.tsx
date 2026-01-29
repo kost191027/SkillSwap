@@ -79,7 +79,11 @@ export default function UsersList({
 
   // если список/режим поменялись — сбрасываем карусель
   useEffect(() => {
-    setCurrentPosition(0);
+    const timer = setTimeout(() => {
+      setCurrentPosition(0);
+    }, 0);
+
+    return () => clearTimeout(timer);
   }, [mode, users.length]);
 
   // карусель работает только в 'likes' и НЕ в match-секции
