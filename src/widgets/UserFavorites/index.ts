@@ -1,1 +1,1 @@
-export { UserFavoritesContainer as UserFavorites } from './ui/UserFavoritesContainer';
+export { UserFavoritesContainer as UserFavorites } from './UserFavoritesContainer';
