@@ -1,7 +1,7 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import RegistrationWizard from './RegistrationWizard';
-import type { RegistrationData } from './RegistrationWizard'; 
+import type { RegistrationData } from './RegistrationWizard';
 
 // Метаданные компонента
 const meta: Meta<typeof RegistrationWizard> = {
@@ -18,7 +18,6 @@ const meta: Meta<typeof RegistrationWizard> = {
 export default meta;
 
 type Story = StoryObj<typeof RegistrationWizard>;
-
 
 // Вспомогательные данные для стори
 const mockData: RegistrationData = {
@@ -90,7 +89,6 @@ export const Step2: Story = {
     const [step, setStep] = React.useState(2);
     const [data, setData] = React.useState<RegistrationData>({});
 
-    
     return (
       <div style={{ width: '1440px', height: '1024px' }}>
         <RegistrationWizard
@@ -119,7 +117,7 @@ export const Step3: Story = {
   render: (args) => {
     const [step] = React.useState(3);
     const [data, setData] = React.useState<RegistrationData>({});
-    
+
     return (
       <div style={{ width: '1440px', height: '1024px' }}>
         <RegistrationWizard
@@ -147,7 +145,7 @@ export const WithValidationErrors: Story = {
       wantToLearn: 'Выберите навык, которому хотите научиться',
       canTeach: 'Название навыка и описание обязательны',
     });
-    
+
     return (
       <div style={{ width: '1440px', height: '1024px' }}>
         <RegistrationWizard

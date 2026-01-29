@@ -5,9 +5,7 @@ import starIcon from '../../assets/Star 6.png';
 
 const Logo: React.FC = () => {
   return (
-    <NavLink 
-      to='/'
-      className={styles.logo}>
+    <NavLink to='/' className={styles.logo}>
       <div className={styles.logopic}>
         <img
           src={starIcon}

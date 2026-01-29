@@ -44,13 +44,7 @@ type Story = StoryObj<typeof Error404PageUI>;
 // История с управлением поиском
 const Error404PageUIWithSearch = (args: any) => {
   const [searchValue, setSearchValue] = useState('');
-  return (
-    <Error404PageUI
-      {...args}
-      searchValue={searchValue}
-      onSearchChange={setSearchValue}
-    />
-  );
+  return <Error404PageUI {...args} searchValue={searchValue} onSearchChange={setSearchValue} />;
 };
 
 // 404 ошибка

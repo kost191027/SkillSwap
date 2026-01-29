@@ -79,7 +79,11 @@ export default function UsersList({
 
   // если список/режим поменялись — сбрасываем карусель
   useEffect(() => {
-    setCurrentPosition(0);
+    const timer = setTimeout(() => {
+      setCurrentPosition(0);
+    }, 0);
+
+    return () => clearTimeout(timer);
   }, [mode, users.length]);
 
   // карусель работает только в 'likes' и НЕ в match-секции
@@ -178,10 +182,9 @@ export default function UsersList({
           <div key={user.id} className={styles.cardWrapper} style={{ position: 'relative' }}>
             <CardSkill
               user={user}
-              variant="compact"
-              //isLiked={Boolean(user.isLiked)}
+              variant='compact'
               isLiked={authUser?.likedUserIds?.includes(user.id) ?? false}
-              //likesCount={user.likesCount ?? user.liked}
+              likesCount={user.likesCount ?? user.liked}
               onDetailClick={() => handleCardClick(user.skillCanTeach.id)}
               onLikeClick={() => handleLikeClick(user.id)}
             />
@@ -192,7 +195,7 @@ export default function UsersList({
                 onClick={handlePrev}
                 aria-label='Предыдущие карточки'
               >
-                <Icon name="chevronRight" style={{ transform: 'rotate(180deg)' }} />
+                <Icon name='chevronRight' style={{ transform: 'rotate(180deg)' }} />
               </button>
             )}
 

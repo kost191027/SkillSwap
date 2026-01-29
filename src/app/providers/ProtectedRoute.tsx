@@ -5,10 +5,11 @@ import { useAppSelector, useAppDispatch } from './store';
 import { hydrateAuthFromStorage, selectIsAuthenticated } from '../../features/auth';
 
 interface ProtectedRouteProps {
+  onlyUnAuth?: boolean;
   children?: ReactElement;
 }
 
-export const ProtectedRoute = ({ children }: ProtectedRouteProps) => {
+export const ProtectedRoute = ({ onlyUnAuth = false, children }: ProtectedRouteProps) => {
   const dispatch = useAppDispatch();
   const isAuthenticated = useAppSelector(selectIsAuthenticated);
   const location = useLocation();
@@ -16,14 +17,23 @@ export const ProtectedRoute = ({ children }: ProtectedRouteProps) => {
 
   useEffect(() => {
     dispatch(hydrateAuthFromStorage());
-    setIsCheckingAuth(false);
+    const timer = setTimeout(() => {
+      setIsCheckingAuth(false);
+    }, 0);
+
+    return () => clearTimeout(timer);
   }, [dispatch]);
 
   if (isCheckingAuth) {
     return <div>Загрузка...</div>;
   }
 
-  if (!isAuthenticated) {
+  if (onlyUnAuth && isAuthenticated) {
+    const redirect = location.state?.from || { pathname: '/' };
+    return <Navigate to={redirect} replace />;
+  }
+
+  if (!onlyUnAuth && !isAuthenticated) {
     return <Navigate to='/login' state={{ from: location }} replace />;
   }
 

@@ -19,10 +19,19 @@ const citiesSlice = createSlice({
   initialState,
   reducers: {},
   extraReducers: (b) => {
-    b.addCase(fetchCities.pending, (s) => { s.isLoading = true; s.error = null; })
-     .addCase(fetchCities.fulfilled, (s, a) => { s.isLoading = false; s.cities = a.payload; })
-     .addCase(fetchCities.rejected, (s, a) => { s.isLoading = false; s.error = a.error.message ?? 'Ошибка городов'; });
-  }
+    b.addCase(fetchCities.pending, (s) => {
+      s.isLoading = true;
+      s.error = null;
+    })
+      .addCase(fetchCities.fulfilled, (s, a) => {
+        s.isLoading = false;
+        s.cities = a.payload;
+      })
+      .addCase(fetchCities.rejected, (s, a) => {
+        s.isLoading = false;
+        s.error = a.error.message ?? 'Ошибка городов';
+      });
+  },
 });
 
 export default citiesSlice.reducer;

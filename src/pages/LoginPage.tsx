@@ -37,10 +37,7 @@ const LoginPage = () => {
 
     const fallback = '/';
     const from =
-      (fromState?.pathname ?? '') +
-        (fromState?.search ?? '') +
-        (fromState?.hash ?? '') ||
-      fallback;
+      (fromState?.pathname ?? '') + (fromState?.search ?? '') + (fromState?.hash ?? '') || fallback;
 
     navigate(from, { replace: true });
   }, [isAuthenticated, location.state, navigate]);
@@ -73,7 +70,8 @@ const LoginPage = () => {
     if (!password) nextErrors.password = 'Введите пароль';
 
     if (isUsersLoading) {
-      nextErrors.common = 'Данные пользователей ещё загружаются, попробуйте снова через пару секунд';
+      nextErrors.common =
+        'Данные пользователей ещё загружаются, попробуйте снова через пару секунд';
     }
 
     if (Object.keys(nextErrors).length) {
@@ -85,10 +83,7 @@ const LoginPage = () => {
     const fromState = (location.state as any)?.from as any;
 
     const redirectTo =
-      (fromState?.pathname ?? '') +
-        (fromState?.search ?? '') +
-        (fromState?.hash ?? '') ||
-      '/';
+      (fromState?.pathname ?? '') + (fromState?.search ?? '') + (fromState?.hash ?? '') || '/';
 
     try {
       await dispatch(loginThunk({ email, password, redirectTo })).unwrap();
