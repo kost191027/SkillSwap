@@ -8,6 +8,10 @@ export const selectUserById = (state: RootState, userId: number) =>
 
 export const selectUsersLoading = (state: RootState) => state.users.isLoading;
 export const selectUsersError = (state: RootState) => state.users.error;
+export const selectLikedUserIdsById =
+  (userId: number) =>
+  (state: RootState): number[] =>
+    state.users.users.find((u) => u.id === userId)?.likedUserIds ?? [];
 
 const attachEmail = (state: RootState, user: User): User => {
   if (user.email) return user;

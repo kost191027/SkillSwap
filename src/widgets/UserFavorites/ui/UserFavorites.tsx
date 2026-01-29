@@ -1,5 +1,6 @@
 import React from 'react';
-import { CardSkill } from '../../CardSkill/CardSkill';
+// import { CardSkill } from '../../CardSkill/CardSkill';
+import UsersList from '../../UsersList';
 import type { User } from '../../../api/types';
 import { Button } from '../../../shared/ui/button';
 import styles from './UserFavorites.module.scss';
@@ -37,7 +38,14 @@ const UserFavorites: React.FC<UserFavoritesProps> = ({ users, onRemove }) => {
 
   return (
     <div className={styles.favorites}>
-      {users.map((user) => (
+      <UsersList
+        title='Избранное'
+        mode='recommended'
+        users={users}
+        onLikeClick={onRemove}
+        //onUserClick={handleUserClick}
+      />
+      {/* {users.map((user) => (
         <CardSkill
           key={user.id}
           user={user}
@@ -46,7 +54,7 @@ const UserFavorites: React.FC<UserFavoritesProps> = ({ users, onRemove }) => {
           variant='compact'
           onDetailClick={() => {}}
         />
-      ))}
+      ))} */}
     </div>
   );
 };
