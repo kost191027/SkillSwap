@@ -1,4 +1,5 @@
-import { useMemo, useState, useEffect } from 'react';
+import { useMemo, useState, useEffect, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { MainPageView } from './MainPage/MainPageView';
 import { RegistrationStep3Modal } from '../pages/modals/RegistrationStep3Modal';
 
@@ -6,6 +7,8 @@ import { useAppDispatch, useAppSelector } from '../app/providers/store';
 import { toggleLike } from '../entities/user/model/userSlice';
 
 import { selectIsAuthenticated, selectCurrentUserId } from '../features/auth/index';
+import { normalizeGender } from '../shared/helpers/normalizeGender';
+import type { User } from '../api/types';
 
 // ---- типы фильтров ----
 type SkillType = 'all' | 'learn' | 'teach';
@@ -27,30 +30,17 @@ const defaultFilters: FiltersValue = {
   selectedCities: [],
 };
 
-// приводим gender пользователя к 'male' | 'female' | 'unknown'
-const normalizeGender = (g?: string): 'male' | 'female' | 'unknown' => {
-  const s = (g ?? '').trim().toLowerCase();
-
-  if (!s) return 'unknown';
-
-  // варианты на русском
-  if (s.includes('муж')) return 'male';
-  if (s.includes('жен')) return 'female';
-
-  // варианты на англ
-  if (s === 'male' || s === 'm') return 'male';
-  if (s === 'female' || s === 'f') return 'female';
-
-  return 'unknown';
-};
-
 const MainPage = () => {
   const dispatch = useAppDispatch();
 
   // UI state
   const [searchValue, setSearchValue] = useState('');
   const [filters, setFilters] = useState<FiltersValue>(defaultFilters);
-  
+  const [recommendedIds, setRecommendedIds] = useState<number[]>([]);
+  const [popularIds, setPopularIds] = useState<number[]>([]);
+  const didInitRecommended = useRef(false);
+  const didInitPopular = useRef(false);
+
   // State для модалки регистрации
   const [isRegistrationModalOpen, setIsRegistrationModalOpen] = useState(false);
 
@@ -61,6 +51,8 @@ const MainPage = () => {
 
   const isAuth = useAppSelector(selectIsAuthenticated);
   const currentUserId = useAppSelector(selectCurrentUserId);
+
+  const navigate = useNavigate();
 
   const currentUser = useMemo(() => {
     if (!currentUserId) return null;
@@ -78,6 +70,46 @@ const MainPage = () => {
 
     return hasSearch || hasFilters;
   }, [searchValue, filters]);
+
+  // Сброс флага при смене пользователя/режима/первичной загрузке
+  useEffect(() => {
+    if (isMatchMode) return;
+    if (!allUsers.length) return;
+
+    didInitRecommended.current = false;
+    didInitPopular.current = false;
+  }, [isMatchMode, allUsers.length, currentUserId]);
+
+  //Инициализация “снимка” popularIds один раз
+  useEffect(() => {
+    if (isMatchMode) return;
+    if (!allUsers.length) return;
+    if (didInitPopular.current) return;
+
+    // сортируем по liked и фиксируем порядок
+    const ids = [...allUsers]
+      .sort((a, b) => (b.liked ?? 0) - (a.liked ?? 0))
+      .slice(0, 10) // сколько нужно карточек в "Популярное"
+      .map((u) => u.id);
+
+    setPopularIds(ids);
+    didInitPopular.current = true;
+  }, [isMatchMode, allUsers, currentUserId]);
+
+  // Инициализация “снимка” recommendedIds один раз
+  useEffect(() => {
+    if (isMatchMode) return;
+    if (!allUsers.length) return;
+    if (didInitRecommended.current) return;
+
+    const likedSet = new Set(currentUser?.likedUserIds ?? []);
+    const base = currentUser
+      ? allUsers.filter((u) => !likedSet.has(u.id) && u.id !== currentUserId)
+      : allUsers;
+
+    setRecommendedIds(base.map((u) => u.id));
+    didInitRecommended.current = true;
+  }, [isMatchMode, allUsers, currentUserId]);
 
   // основной фильтр: поиск ТОЛЬКО по навыку + фильтры слева
   // основной фильтр: поиск ТОЛЬКО по навыку + фильтры слева
@@ -161,40 +193,60 @@ const MainPage = () => {
   // обычные секции (когда нет поиска/фильтров)
   const popularUsers = useMemo(() => {
     if (isMatchMode) return [];
-    return toCardUsers([...allUsers].sort((a, b) => (b.liked ?? 0) - (a.liked ?? 0))).slice(0, 10);
-  }, [isMatchMode, allUsers, toCardUsers]);
+
+    const byId = new Map(allUsers.map((u) => [u.id, u]));
+    const snapshot = popularIds
+      .map((id) => byId.get(id))
+      .filter((u): u is User => Boolean(u));
+
+    return toCardUsers(snapshot);
+  }, [isMatchMode, allUsers, popularIds, toCardUsers]);
 
   const newUsers = useMemo(() => {
     if (isMatchMode) return [];
-    return toCardUsers([...allUsers].sort((a, b) => b.id - a.id)).slice(0, 3);
+
+    return toCardUsers(
+      [...allUsers]
+        .sort((a, b) => {
+          const dateA = a.createdAt ? Date.parse(a.createdAt) : 0;
+          const dateB = b.createdAt ? Date.parse(b.createdAt) : 0;
+
+          return dateB - dateA;
+        })
+        .slice(0, 3)
+    );
   }, [isMatchMode, allUsers, toCardUsers]);
 
   const recommendedUsers = useMemo(() => {
     if (isMatchMode) return [];
 
-    const base = currentUser
-      ? allUsers.filter((u) => !(currentUser.likedUserIds ?? []).includes(u.id))
-      : allUsers;
+    const byId = new Map(allUsers.map(u => [u.id, u]));
+    const snapshot = recommendedIds
+      .map(id => byId.get(id))
+      .filter((u): u is User => Boolean(u));
 
-    return toCardUsers(base);
-  }, [isMatchMode, allUsers, currentUser, toCardUsers]);
+    return toCardUsers(snapshot);
+  }, [isMatchMode, allUsers, recommendedIds, toCardUsers]);
 
   // Демо: показываем модалку через 1.5 секунды после загрузки
   useEffect(() => {
     const timer = setTimeout(() => {
       // В реальном приложении здесь будет проверка,
       // нужно ли показывать модалку регистраци
-      
+
       // Для демонстрации раскомментируйте следующую строку:
       // setIsRegistrationModalOpen(true);
     }, 1500);
-    
+
     return () => clearTimeout(timer);
   }, []);
 
   // лайки
   const handleLikeClick = (targetUserId: number) => {
-    if (!currentUserId) return;
+    if (!isAuth || !currentUserId) {
+      navigate('/login');
+      return;
+    }
     dispatch(toggleLike({ currentUserId, targetUserId }));
   };
 
