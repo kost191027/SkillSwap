@@ -48,7 +48,7 @@ export const UserFavoritesContainer = () => {
     };
 
     loadFavorites();
-  }, [subcategoriesDeps]);
+  }, [subcategoriesDeps, allUsers]);
 
   const handleRemove = (id: number) => {
     // Мгновенное обновление UI

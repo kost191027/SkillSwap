@@ -4,7 +4,7 @@ import { CardSkill } from '../../widgets/CardSkill/CardSkill';
 import SkillDescription from '../../widgets/SkillDescription/SkillDescription';
 import UsersList from '../../widgets/UsersList/UsersList';
 import Footer from '../../widgets/Footer/Footer';
-import type { User, Skill } from '../../api/types';
+import type { Skill } from '../../api/types';
 import styles from './SkillPage.module.scss';
 
 import type { UserWithSkill } from '../SkillPage';
