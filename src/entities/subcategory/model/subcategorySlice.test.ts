@@ -10,7 +10,7 @@ describe('тесты селекторов', () => {
   const initialSubcategories: Subcategory[] = [
     { id: 1, categoryId: 1, name: 'Управление командой' },
     { id: 2, categoryId: 1, name: 'Маркетинг и реклама' },
-    { id: 9, categoryId: 2, name: 'Английский' },ß
+    { id: 9, categoryId: 2, name: 'Английский' },
     { id: 10, categoryId: 2, name: 'Французский' },
   ];
 
