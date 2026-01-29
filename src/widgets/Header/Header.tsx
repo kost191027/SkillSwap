@@ -8,7 +8,8 @@ import { Icon } from '../../shared/ui/icons';
 import styles from './Header.module.scss';
 import Avatar from '../../shared/ui/avatar/Avatar';
 import avatarPlaceholder from '/src/shared/assets/user-circle.png';
-import { useAppSelector } from '../../app/providers/store';
+import { useAppDispatch, useAppSelector } from '../../app/providers/store';
+import { logout } from '../../features/auth';
 import { selectCurrentUser } from '../../entities/user/model/selectors';
 
 export interface HeaderProps {
@@ -35,10 +36,19 @@ const Header: React.FC<HeaderProps> = ({
   onCompactActionClick,
 }) => {
   const user = useAppSelector(selectCurrentUser);
-
   const avatarSrc = isAuth && user?.avatarUrl ? user.avatarUrl : avatarPlaceholder;
+  const userName = user?.name ?? 'Профиль';
+  const [isMenuOpen, setIsMenuOpen] = React.useState(false);
+  const dispatch = useAppDispatch();
 
-  const userName = user?.name ?? '';
+  const handleLogout = () => {
+    dispatch(logout());
+    setIsMenuOpen(false);
+  };
+
+  const toggleMenu = () => {
+    setIsMenuOpen((prev) => !prev);
+  };
 
   return (
     <header className={styles.header}>
@@ -89,15 +99,36 @@ const Header: React.FC<HeaderProps> = ({
                 <Icon name='notification' className={styles.icon} />
                 <Icon name='like' className={styles.icon} />
               </div>
-              <Link to='/profile' className={styles.profileLink}>
-                <span className={styles.profileText}>Профиль</span>
+              <div
+                onClick={toggleMenu}
+                className={styles.profileWrapper}
+                aria-expanded={isMenuOpen}
+                aria-haspopup='true'
+              >
+                <span className={styles.profileText}>{`${userName}`}</span>
                 <Avatar
                   src={avatarSrc}
                   fallbackSrc={avatarPlaceholder}
                   alt={`Аватар ${userName}`}
                   className={styles.avatar}
                 />
-              </Link>
+
+                {isMenuOpen && (
+                  <div className={styles.dropdownMenu}>
+                    <Link
+                      to='/profile'
+                      className={styles.dropdownItem}
+                      onClick={() => setIsMenuOpen(false)}
+                    >
+                      Личный кабинет
+                    </Link>
+                    <div className={styles.dropdownItem} onClick={handleLogout}>
+                      Выйти из аккаунта
+                      <Icon name='logout' className={styles.logoutIcon} />
+                    </div>
+                  </div>
+                )}
+              </div>
             </>
           )}
         </div>

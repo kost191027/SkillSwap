@@ -2,7 +2,7 @@
   background-color: var(--color-background);
   padding: 2.625rem 2.25rem 1.625rem;
   position: sticky;
-  top: 0px;
+  top: 0;
   z-index: 100;
 }
 
@@ -80,4 +80,41 @@
   height: 3rem;
   border-radius: 50%;
   object-fit: cover;
+}
+
+.profileWrapper {
+  display: flex;
+  flex-direction: row;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+}
+
+.dropdownMenu {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  position: absolute;
+  top: 4.25rem;
+  right: 0;
+  background-color: var(--color-card);
+  border: 1px solid var(--color-toggle);
+  border-radius: 0.75rem;
+  padding: 2.5rem;
+
+  .dropdownItem {
+    font-family: var(--font-roboto), serif;
+    font-size: 1rem;
+    font-variation-settings:
+            'wght' 500,
+            'wdth' 100;
+    white-space: nowrap;
+    color: var(--color-text);
+    text-decoration: none;
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+  }
 }
