@@ -36,8 +36,7 @@ const Header: React.FC<HeaderProps> = ({
 }) => {
   const user = useAppSelector(selectCurrentUser);
 
-  const avatarSrc =
-    isAuth && user?.avatarUrl ? user.avatarUrl : avatarPlaceholder;
+  const avatarSrc = isAuth && user?.avatarUrl ? user.avatarUrl : avatarPlaceholder;
 
   const userName = user?.name ?? '';
 

@@ -6,7 +6,6 @@ import {
   selectSkillById,
   selectSkillsLoading,
   selectSkillsError,
-  fetchSkills,
 } from '.';
 import type { RootState } from '../../../app/providers/store';
 import type { Skill } from '../../../api/types';

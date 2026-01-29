@@ -28,7 +28,8 @@
 }
 
 @keyframes pulse {
-  0%, 100% {
+  0%,
+  100% {
     opacity: 1;
   }
   50% {
@@ -42,10 +43,10 @@
 .tag,
 .button {
   background: linear-gradient(
-                  90deg,
-                  var(--color-skeleton-low) 25%,
-                  var(--color-skeleton-high) 50%,
-                  var(--color-skeleton-low) 75%
+    90deg,
+    var(--color-skeleton-low) 25%,
+    var(--color-skeleton-high) 50%,
+    var(--color-skeleton-low) 75%
   );
   background-size: 200% 100%;
   border-radius: 4px;
@@ -89,8 +90,8 @@
   font-family: var(--font-roboto), serif;
   font-size: 1rem;
   font-variation-settings:
-          'wght' 500,
-          'wdth' 100;
+    'wght' 500,
+    'wdth' 100;
   white-space: nowrap;
 }
 

@@ -7,8 +7,8 @@ import { getUsers } from '../../../api/';
 
 // THUNK загружаем данные из файла и собирает полный объект пользователя
 type UserDto = Omit<User, 'location' | 'skillCanTeach' | 'subcategoriesWantToLearn'> & {
-  location: number;                 // cityId
-  skillCanTeach: number;            // skillId
+  location: number; // cityId
+  skillCanTeach: number; // skillId
   subcategoriesWantToLearn: number[]; // subcategoryIds
 };
 
@@ -37,9 +37,9 @@ export const getUsersThunk = createAsyncThunk<User[], void, { state: RootState }
     const subcategories = state.subcategory.subcategories ?? [];
     const cities = state.cities.cities ?? [];
 
-    const cityById = new Map<number, City>(cities.map(c => [c.id, c]));
-    const skillById = new Map<number, Skill>(skills.map(s => [s.id, s]));
-    const subById = new Map<number, Subcategory>(subcategories.map(s => [s.id, s]));
+    const cityById = new Map<number, City>(cities.map((c) => [c.id, c]));
+    const skillById = new Map<number, Skill>(skills.map((s) => [s.id, s]));
+    const subById = new Map<number, Subcategory>(subcategories.map((s) => [s.id, s]));
 
     const raw = (await getUsers()) as unknown as UserDto[];
 
@@ -47,10 +47,9 @@ export const getUsersThunk = createAsyncThunk<User[], void, { state: RootState }
       const city = cityById.get(u.location) ?? UNKNOWN_CITY;
       const skill = skillById.get(u.skillCanTeach) ?? UNKNOWN_SKILL;
 
-      const resolvedSubcats =
-        Array.isArray(u.subcategoriesWantToLearn)
-          ? u.subcategoriesWantToLearn.map(id => subById.get(id) ?? UNKNOWN_SUBCATEGORY)
-          : [];
+      const resolvedSubcats = Array.isArray(u.subcategoriesWantToLearn)
+        ? u.subcategoriesWantToLearn.map((id) => subById.get(id) ?? UNKNOWN_SUBCATEGORY)
+        : [];
 
       return {
         ...u,
@@ -211,7 +210,9 @@ export const userSlice = createSlice({
     // лайки + счетчик liked у targetUser
     toggleLike: (state, action: PayloadAction<ToggleLikePayload>) => {
       const { currentUserId, targetUserId } = action.payload;
-      if (currentUserId === targetUserId) return;
+
+      // запрет лайкать самого себя:
+      // if (currentUserId === targetUserId) return;
 
       const currentUser = state.users.find((u) => u.id === currentUserId);
       const targetUser = state.users.find((u) => u.id === targetUserId);
@@ -255,10 +256,14 @@ export const userSlice = createSlice({
       .addCase(getUsersThunk.fulfilled, (state, action) => {
         state.isLoading = false;
 
-        // 1) users: кладём профиль без email/password
         const loaded = action.payload;
-        state.users = loaded.map(({ email: _email, password: _password, ...user }) => user);
 
+        state.users = loaded.map((u) => {
+          const { email, password, ...user } = u;
+          void email;
+          void password;
+          return user;
+        });
 
         // 2) credentialsByEmail: строим из загруженных данных
         state.credentialsByEmail = {};

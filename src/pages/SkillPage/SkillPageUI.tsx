@@ -4,7 +4,7 @@ import { CardSkill } from '../../widgets/CardSkill/CardSkill';
 import SkillDescription from '../../widgets/SkillDescription/SkillDescription';
 import UsersList from '../../widgets/UsersList/UsersList';
 import Footer from '../../widgets/Footer/Footer';
-import type { User, Skill } from '../../api/types';
+import type { Skill } from '../../api/types';
 import styles from './SkillPage.module.scss';
 
 import type { UserWithSkill } from '../SkillPage';
@@ -47,7 +47,7 @@ export const SkillPageUI: React.FC<SkillPageUIProps> = ({
   // console.log('skill:', skill);
   // console.log('error',error);
   // console.log('similarUsers:', similarUsers);
-  
+
   if (error || !skill || !skillOwner) {
     return <div className={styles.error}>Навык не найден</div>;
   }
@@ -106,15 +106,13 @@ export const SkillPageUI: React.FC<SkillPageUIProps> = ({
               name: user.name,
               //location: typeof user.location === 'string' ? user.location : user.location.name,
               location:
-                typeof user.location === 'string'
-                  ? { id: 0, name: user.location }
-                  : user.location,
+                typeof user.location === 'string' ? { id: 0, name: user.location } : user.location,
               // age: user.age,
               dateOfBirth: user.dateOfBirth, //getAgeFromBirthDate(user.dateOfBirth)
               gender: user.gender,
               about: user.about,
               greeting: user.greeting || user.about,
-              skillCanTeach: user.skillCanTeach as Skill, 
+              skillCanTeach: user.skillCanTeach as Skill,
               // skillCanTeach: {
               //   id: user.skillCanTeach.id,
               //   name: user.skillCanTeach.name,

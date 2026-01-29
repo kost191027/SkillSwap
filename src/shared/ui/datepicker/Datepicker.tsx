@@ -55,13 +55,6 @@ const Datepicker: React.FC<DatepickerProps> = ({
   );
 
   useEffect(() => {
-    setTempDate(value || null);
-    if (value) {
-      setCurrentMonth(value.getMonth());
-      setCurrentYear(value.getFullYear());
-    }
-  }, [value]);
-  useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (
         pickerRef.current &&
@@ -157,22 +150,32 @@ const Datepicker: React.FC<DatepickerProps> = ({
     setCurrentYear(Number(e.target.value));
   };
 
+  const openPicker = () => {
+    if (disabled) return;
+
+    const baseDate = value ?? new Date();
+    setTempDate(value ?? null);
+    setCurrentMonth(baseDate.getMonth());
+    setCurrentYear(baseDate.getFullYear());
+    setIsOpen(true);
+  };
+
   const handleInputFocus = () => {
-    if (!disabled) {
-      setIsOpen(true);
-    }
+    openPicker();
   };
 
   const handleIconClick = () => {
-    if (!disabled) {
-      if (isOpen) {
-        onBlur?.();
-        inputRef.current?.blur();
-      } else {
-        inputRef.current?.focus();
-      }
-      setIsOpen(!isOpen);
+    if (disabled) return;
+
+    if (isOpen) {
+      onBlur?.();
+      inputRef.current?.blur();
+      setIsOpen(false);
+      return;
     }
+
+    inputRef.current?.focus();
+    openPicker();
   };
 
   const calendarDays = generateCalendarDays();

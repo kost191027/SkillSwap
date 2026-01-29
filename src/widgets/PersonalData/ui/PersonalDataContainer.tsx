@@ -29,11 +29,6 @@ export const PersonalDataContainer = () => {
   );
 
   const [cities, setCities] = React.useState<{ value: string; label: string }[]>([]);
-  const citiesById = React.useMemo(() => {
-    const map = new Map<number, string>();
-    for (const c of cities) map.set(Number(c.value), c.label);
-    return map;
-  }, [cities]);
 
   React.useEffect(() => {
     getCities().then((list) => {
@@ -44,10 +39,7 @@ export const PersonalDataContainer = () => {
   React.useEffect(() => {
     if (!user) return;
 
-    const cityId =
-      typeof user.location === 'number'
-        ? user.location
-        : (user.location as any)?.id;
+    const cityId = typeof user.location === 'number' ? user.location : user.location?.id;
 
     setValues({
       name: user.name ?? '',

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Checkbox, type CheckboxState } from '../checkbox';
 import { Icon } from '../icons';
 import { buildFilterTree } from './utils';
@@ -41,6 +41,14 @@ const FilterTree: React.FC<FilterTreeProps> = ({
   const isFlatMode = !!url;
   const isTreeMode = !!categoryUrl && !!subcategoriesUrl;
 
+  // Чтобы не было бесконечного цикла при resetKey:
+  // держим актуальный onSelectionChange в ref, а reset-effect зависит только от resetKey
+  const onSelectionChangeRef = useRef<FilterTreeProps['onSelectionChange']>(onSelectionChange);
+
+  useEffect(() => {
+    onSelectionChangeRef.current = onSelectionChange;
+  }, [onSelectionChange]);
+
   // Загрузка данных
   useEffect(() => {
     if (isFlatMode) {
@@ -73,6 +81,7 @@ const FilterTree: React.FC<FilterTreeProps> = ({
     }
   }, [url, categoryUrl, subcategoriesUrl, isFlatMode, isTreeMode]);
 
+  // ✅ reset только по resetKey — без зависимости onSelectionChange (иначе будет цикл)
   useEffect(() => {
     if (resetKey === undefined) return;
 
@@ -81,8 +90,8 @@ const FilterTree: React.FC<FilterTreeProps> = ({
     setExpandedMap({});
     setShowAll(false);
 
-    onSelectionChange?.([]);
-  }, [resetKey]); //игнорируем отсутствие onSelectionChange
+    onSelectionChangeRef.current?.([]);
+  }, [resetKey]);
 
   const findNodeById = (nodes: FilterTreeNode[], id: string): FilterTreeNode | null => {
     for (const node of nodes) {
@@ -146,7 +155,7 @@ const FilterTree: React.FC<FilterTreeProps> = ({
         }
       });
 
-      onSelectionChange?.(selected);
+      onSelectionChangeRef.current?.(selected);
 
       return newChecked;
     });
@@ -159,9 +168,8 @@ const FilterTree: React.FC<FilterTreeProps> = ({
     setCheckedMap((prev) => {
       const newCheckedMap = { ...prev, [key]: isChecked };
 
-      // формируем selected уже на основе нового checkedMap
       const selected = flatData.filter((item) => newCheckedMap[String(item.id)]);
-      onSelectionChange?.(selected);
+      onSelectionChangeRef.current?.(selected);
 
       return newCheckedMap;
     });
@@ -171,10 +179,7 @@ const FilterTree: React.FC<FilterTreeProps> = ({
     setExpandedMap((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
-  // const toggleShowAll = () => {
-  //   setShowAll((prev) => !prev);
-  // };
-  //доработка для разворачивания всех узлов
+  // доработка для разворачивания всех узлов
   const buildExpandedMapForAll = (nodes: FilterTreeNode[]) => {
     const map: Record<string, boolean> = {};
 
@@ -196,11 +201,9 @@ const FilterTree: React.FC<FilterTreeProps> = ({
       const next = !prev;
 
       if (next) {
-        // раскрываем всё дерево
         const expanded = buildExpandedMapForAll(treeData);
         setExpandedMap(expanded);
       } else {
-        // сворачиваем всё
         setExpandedMap({});
       }
 
@@ -216,7 +219,12 @@ const FilterTree: React.FC<FilterTreeProps> = ({
     onToggleExpand?: () => void;
     onCheckboxChange: (id: string, state: CheckboxState) => void;
   }> = ({ node, expanded, checked, indeterminate, onToggleExpand, onCheckboxChange }) => {
-    const checkboxState = indeterminate ? 'indeterminate' : checked ? 'checked' : 'empty';
+    const checkboxState: CheckboxState = indeterminate
+      ? 'indeterminate'
+      : checked
+        ? 'checked'
+        : 'empty';
+
     return (
       <div className={styles.node}>
         <Checkbox
@@ -271,6 +279,7 @@ const FilterTree: React.FC<FilterTreeProps> = ({
   }
 
   const visibleRootNodes = showAll ? treeData : treeData.slice(0, maxVisible);
+
   return (
     <div className={styles.filterTree}>
       <div className={styles.tree}>
@@ -285,18 +294,11 @@ const FilterTree: React.FC<FilterTreeProps> = ({
             onCheckboxChange={handleCheckboxChangeTree}
           />
         ))}
-        {/* {treeData.length > maxVisible && (
-          <button type='button' className={styles.toggleButton} onClick={toggleShowAll}>
-            {showAll ? collapseText : showAllText}
-            <Icon name={showAll ? 'chevronUp' : 'chevronDown'} />
-          </button>
-        )} */}
-        {
-          <button type='button' className={styles.toggleButton} onClick={toggleShowAll}>
-            {showAll ? collapseText : showAllText}
-            <Icon name={showAll ? 'chevronUp' : 'chevronDown'} />
-          </button>
-        }
+
+        <button type='button' className={styles.toggleButton} onClick={toggleShowAll}>
+          {showAll ? collapseText : showAllText}
+          <Icon name={showAll ? 'chevronUp' : 'chevronDown'} />
+        </button>
       </div>
     </div>
   );

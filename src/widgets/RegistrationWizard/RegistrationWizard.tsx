@@ -125,12 +125,12 @@ export const RegistrationWizard: React.FC<RegistrationWizardProps> = ({
 
   const goNext = () => {
     if (validateStep(step)) {
-      setStep((s) => (s < 3 ? (s + 1) as 1 | 2 | 3 : s));
+      setStep((s) => (s < 3 ? ((s + 1) as 1 | 2 | 3) : s));
     }
   };
 
   const goBack = () => {
-    setStep((s) => (s > 1 ? (s - 1) as 1 | 2 | 3 : s));
+    setStep((s) => (s > 1 ? ((s - 1) as 1 | 2 | 3) : s));
   };
 
   const currentIllustration = illustrationConfigs[step - 1];

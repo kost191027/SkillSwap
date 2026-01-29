@@ -15,6 +15,16 @@ import { selectUsersLoading } from '../entities/user/model';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+type FromLocation = {
+  pathname?: string;
+  search?: string;
+  hash?: string;
+};
+
+type LocationState = {
+  from?: FromLocation;
+};
+
 const LoginPage = () => {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
@@ -29,23 +39,19 @@ const LoginPage = () => {
   const [formData, setFormData] = useState<LoginFormData>({ email: '', password: '' });
   const [errors, setErrors] = useState<LoginErrors>({});
 
-  // Если уже авторизованы — отправим на главную/предыдущий URL
   useEffect(() => {
     if (!isAuthenticated) return;
 
-    const fromState = (location.state as any)?.from as any;
+    const state = (location.state ?? null) as LocationState | null;
+    const fromState = state?.from;
 
     const fallback = '/';
     const from =
-      (fromState?.pathname ?? '') +
-        (fromState?.search ?? '') +
-        (fromState?.hash ?? '') ||
-      fallback;
+      (fromState?.pathname ?? '') + (fromState?.search ?? '') + (fromState?.hash ?? '') || fallback;
 
     navigate(from, { replace: true });
   }, [isAuthenticated, location.state, navigate]);
 
-  // Редирект после успешного логина (редьюсер auth выставляет redirectTo)
   useEffect(() => {
     if (!authRedirectTo) return;
 
@@ -56,7 +62,6 @@ const LoginPage = () => {
   const handleChange = (data: LoginFormData) => {
     setFormData((prev) => ({ ...prev, ...data }));
 
-    // чистим ошибки формы и auth ошибки при вводе
     if (Object.keys(errors).length) setErrors({});
     if (authError) dispatch(clearAuthError());
   };
@@ -73,7 +78,8 @@ const LoginPage = () => {
     if (!password) nextErrors.password = 'Введите пароль';
 
     if (isUsersLoading) {
-      nextErrors.common = 'Данные пользователей ещё загружаются, попробуйте снова через пару секунд';
+      nextErrors.common =
+        'Данные пользователей ещё загружаются, попробуйте снова через пару секунд';
     }
 
     if (Object.keys(nextErrors).length) {
@@ -81,20 +87,16 @@ const LoginPage = () => {
       return;
     }
 
-    // куда вернуться после успешного входа (ТЗ: "редирект на предыдущий URL")
-    const fromState = (location.state as any)?.from as any;
+    const state = (location.state ?? null) as LocationState | null;
+    const fromState = state?.from;
 
     const redirectTo =
-      (fromState?.pathname ?? '') +
-        (fromState?.search ?? '') +
-        (fromState?.hash ?? '') ||
-      '/';
+      (fromState?.pathname ?? '') + (fromState?.search ?? '') + (fromState?.hash ?? '') || '/';
 
     try {
       await dispatch(loginThunk({ email, password, redirectTo })).unwrap();
-      // навигацию сделает useEffect по authRedirectTo
     } catch {
-      // ошибка уже лежит в auth.error
+      // error already in auth slice
     }
   };
 
