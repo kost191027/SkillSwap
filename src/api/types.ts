@@ -42,3 +42,15 @@ export interface User {
   subcategoriesWantToLearn?: Subcategory[];
   images?: string[];
 }
+
+export type RequestStatus = 'pending' | 'accepted' | 'rejected' | 'inProgress' | 'done';
+
+export interface ExchangeRequest {
+  id: string;
+  skillId: number;
+  fromUserId: number;
+  toUserId: number;
+  status: RequestStatus;
+  createdAt: string;
+  updatedAt: string;
+}

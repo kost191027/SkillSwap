@@ -53,7 +53,7 @@ const AppRouter = () => (
         >
           <Route index element={<Navigate to='personal' replace />} />
           <Route path='personal' element={<PersonalData />} />
-          <Route path='requests' element={<UserRequests items={[]} />} />
+          <Route path='requests' element={<UserRequests />} />
           <Route path='exchanges' element={<UserExchanges />} />
           <Route path='favorites' element={<UserFavorites />} />
           <Route path='skills' element={<UserSkills />} />

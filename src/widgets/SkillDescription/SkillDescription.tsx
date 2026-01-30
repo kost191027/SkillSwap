@@ -1,10 +1,9 @@
-// import { Like } from '../../shared/ui/icons/svg';
-// import { Share } from '../../shared/ui/icons/svg';
-// import { MoreSquare } from '../../shared/ui/icons/svg';
+import React, { useCallback, useMemo, useState } from 'react';
 import { Button } from '../../shared/ui/button';
 import { Icon } from '../../shared/ui/icons';
 import ImageSlider from '../../shared/ui/ImageSlider/ImageSlider';
 import styles from './SkillDescription.module.scss';
+import ExchangeProposedModal from './ExchangeProposedModal';
 
 export interface SkillType {
   name: string;
@@ -27,6 +26,8 @@ export interface SkillDescriptionProps {
   requestSent?: boolean;
 }
 
+type ModalVariant = 'success' | 'self';
+
 function SkillDescription({
   skill,
   isLiked,
@@ -37,7 +38,32 @@ function SkillDescription({
   isOwner = false,
   requestSent = false,
 }: SkillDescriptionProps) {
-  const imageUrls = skill.images || [];
+  const imageUrls = useMemo(() => skill.images || [], [skill.images]);
+
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [modalVariant, setModalVariant] = useState<ModalVariant>('success');
+
+  const closeModal = useCallback(() => setIsModalOpen(false), []);
+
+  const openModal = useCallback((variant: ModalVariant) => {
+    setModalVariant(variant);
+    setIsModalOpen(true);
+  }, []);
+
+  const handleExchangeClick = () => {
+    // 1) Нельзя на себя — показываем другой текст
+    if (isOwner) {
+      openModal('self');
+      return;
+    }
+
+    // 2) Если уже отправлено — ничего не делаем
+    if (requestSent) return;
+
+    // 3) Создаём заявку + показываем "успешно"
+    onMoreDetails(skill.id);
+    openModal('success');
+  };
 
   return (
     <div className={styles.skillCard}>
@@ -48,7 +74,6 @@ function SkillDescription({
           onClick={() => onLike(skill.id)}
           aria-label={isLiked ? 'Убрать из избранного' : 'Добавить в избранное'}
         >
-          {/*<Like className={`${styles.likeIcon} ${isLiked ? styles.likeIconActive : ''}`} />*/}
           <Icon name='like' className={`${isLiked ? styles.iconActive : ''}`} isFilled={isLiked} />
         </button>
 
@@ -58,7 +83,6 @@ function SkillDescription({
           onClick={() => onShare(skill.id)}
           aria-label='Поделиться навыком'
         >
-          {/*<Share className={styles.shareIcon} />*/}
           <Icon name='share' />
         </button>
 
@@ -68,7 +92,6 @@ function SkillDescription({
           onClick={() => onMoreOptions?.(skill.id)}
           aria-label='Дополнительные опции'
         >
-          {/*<MoreSquare className={styles.moreIcon} />*/}
           <Icon name='moreSquare' />
         </button>
       </div>
@@ -77,33 +100,36 @@ function SkillDescription({
         <div className={styles.descriptionWrapper}>
           <div className={styles.skillDescription}>
             <h2 className={styles.skillName}>{skill.name}</h2>
+
             <div className={styles.metaInfo}>
               <span className={styles.category}>{skill.category}</span>
               <span className={styles.divider}> / </span>
               <span className={styles.subcategory}>{skill.subcategory}</span>
             </div>
+
             <p className={styles.description}>{skill.description}</p>
           </div>
 
-          {!isOwner && (
-            <div className={styles.buttonContainer}>
-              <Button
-                disabled={requestSent}
-                onClick={() => onMoreDetails(skill.id)}
-                variant={requestSent ? 'secondary' : 'primary'}
-                hasIcon={!!requestSent}
-                iconPosition='left'
-                iconName='clock'
-                children={requestSent ? 'Обмен предложен' : 'Предложить обмен'}
-                size='full'
-                className={styles.exchangeButton}
-              />
-            </div>
-          )}
+          <div className={styles.buttonContainer}>
+            <Button
+              onClick={handleExchangeClick}
+              disabled={requestSent && !isOwner}
+              variant={requestSent ? 'secondary' : 'primary'}
+              hasIcon={requestSent}
+              iconPosition='left'
+              iconName='clock'
+              size='full'
+              className={styles.exchangeButton}
+            >
+              {isOwner ? 'Предложить обмен' : requestSent ? 'Обмен предложен' : 'Предложить обмен'}
+            </Button>
+          </div>
         </div>
 
         {imageUrls.length > 0 && <ImageSlider images={imageUrls} />}
       </div>
+
+      <ExchangeProposedModal isOpen={isModalOpen} onClose={closeModal} variant={modalVariant} />
     </div>
   );
 }
