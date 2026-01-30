@@ -123,7 +123,7 @@ html {
 
 body {
   color: var(--color-text, #111827);
-  background-color: var(--color-bg, #ffffff);
+  background-color: var(--color-background, #ffffff);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-family: var(--font-roboto), sans-serif;
