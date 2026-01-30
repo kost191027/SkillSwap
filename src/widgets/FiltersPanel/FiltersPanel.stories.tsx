@@ -1,6 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import FiltersPanel from './FiltersPanel';
 
+const DEFAULT_VALUE = {
+  skillType: 'all',
+  gender: 'all',
+  selectedSkills: [],
+  selectedCities: [],
+};
+
 const meta: Meta<typeof FiltersPanel> = {
   title: 'Widgets/FiltersPanel',
   component: FiltersPanel,
@@ -12,5 +19,10 @@ export default meta;
 type Story = StoryObj<typeof FiltersPanel>;
 
 export const Default: Story = {
-  render: () => <FiltersPanel />,
+  args: {
+    value: DEFAULT_VALUE,
+    onChange: (nextValue) => {
+      console.log('Filters changed:', nextValue);      
+    },
+  },
 };
