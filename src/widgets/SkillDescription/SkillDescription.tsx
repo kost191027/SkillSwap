@@ -1,6 +1,4 @@
-// import { Like } from '../../shared/ui/icons/svg';
-// import { Share } from '../../shared/ui/icons/svg';
-// import { MoreSquare } from '../../shared/ui/icons/svg';
+import React, { useMemo } from 'react';
 import { Button } from '../../shared/ui/button';
 import { Icon } from '../../shared/ui/icons';
 import ImageSlider from '../../shared/ui/ImageSlider/ImageSlider';
@@ -37,7 +35,18 @@ function SkillDescription({
   isOwner = false,
   requestSent = false,
 }: SkillDescriptionProps) {
-  const imageUrls = skill.images || [];
+  const imageUrls = useMemo(() => skill.images || [], [skill.images]);
+
+  const handleExchangeClick = () => {
+    // Нельзя предложить обмен самому себе
+    if (isOwner) return;
+
+    if (requestSent) return;
+
+    onMoreDetails(skill.id);
+
+    alert('сделать модалку обмен совершен');
+  };
 
   return (
     <div className={styles.skillCard}>
@@ -48,7 +57,6 @@ function SkillDescription({
           onClick={() => onLike(skill.id)}
           aria-label={isLiked ? 'Убрать из избранного' : 'Добавить в избранное'}
         >
-          {/*<Like className={`${styles.likeIcon} ${isLiked ? styles.likeIconActive : ''}`} />*/}
           <Icon name='like' className={`${isLiked ? styles.iconActive : ''}`} isFilled={isLiked} />
         </button>
 
@@ -58,7 +66,6 @@ function SkillDescription({
           onClick={() => onShare(skill.id)}
           aria-label='Поделиться навыком'
         >
-          {/*<Share className={styles.shareIcon} />*/}
           <Icon name='share' />
         </button>
 
@@ -68,7 +75,6 @@ function SkillDescription({
           onClick={() => onMoreOptions?.(skill.id)}
           aria-label='Дополнительные опции'
         >
-          {/*<MoreSquare className={styles.moreIcon} />*/}
           <Icon name='moreSquare' />
         </button>
       </div>
@@ -77,29 +83,30 @@ function SkillDescription({
         <div className={styles.descriptionWrapper}>
           <div className={styles.skillDescription}>
             <h2 className={styles.skillName}>{skill.name}</h2>
+
             <div className={styles.metaInfo}>
               <span className={styles.category}>{skill.category}</span>
               <span className={styles.divider}> / </span>
               <span className={styles.subcategory}>{skill.subcategory}</span>
             </div>
+
             <p className={styles.description}>{skill.description}</p>
           </div>
 
-          {!isOwner && (
-            <div className={styles.buttonContainer}>
-              <Button
-                disabled={requestSent}
-                onClick={() => onMoreDetails(skill.id)}
-                variant={requestSent ? 'secondary' : 'primary'}
-                hasIcon={!!requestSent}
-                iconPosition='left'
-                iconName='clock'
-                children={requestSent ? 'Обмен предложен' : 'Предложить обмен'}
-                size='full'
-                className={styles.exchangeButton}
-              />
-            </div>
-          )}
+          <div className={styles.buttonContainer}>
+            <Button
+              onClick={handleExchangeClick}
+              disabled={requestSent && !isOwner}
+              variant={requestSent ? 'secondary' : 'primary'}
+              hasIcon={requestSent}
+              iconPosition='left'
+              iconName='clock'
+              size='full'
+              className={styles.exchangeButton}
+            >
+              {isOwner ? 'Предложить обмен' : requestSent ? 'Обмен предложен' : 'Предложить обмен'}
+            </Button>
+          </div>
         </div>
 
         {imageUrls.length > 0 && <ImageSlider images={imageUrls} />}
