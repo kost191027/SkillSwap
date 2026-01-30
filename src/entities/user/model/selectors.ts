@@ -52,6 +52,15 @@ export const selectUsersError = (state: RootState): string | null => {
 };
 
 /**
+ * Селектор списка ID понравившихся пользователей для конкретного пользователя
+ * Возвращает массив ID пользователей, отмеченных как "понравившиеся" указанным пользователем.
+ */
+export const selectLikedUserIdsById =
+  (userId: number) =>
+  (state: RootState): number[] =>
+    state.users.users.find((u) => u.id === userId)?.likedUserIds ?? [];
+
+/**
  * Вспомогательная функция для добавления email к пользователю
  * Защищает от отсутствующих данных.
  */

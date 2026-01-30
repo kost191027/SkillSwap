@@ -1,5 +1,6 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
+import { MemoryRouter } from 'react-router-dom'; // Импортируем MemoryRouter
 import RegistrationWizard from './RegistrationWizard';
 import type { RegistrationData } from './RegistrationWizard';
 
@@ -13,6 +14,13 @@ const meta: Meta<typeof RegistrationWizard> = {
     onClose: { action: 'closed' },
     onSubmit: { action: 'submitted' },
   },
+  decorators: [
+    (Story) => (
+      <MemoryRouter> {/* Обёртываем стори в роутер */}
+        <Story />
+      </MemoryRouter>
+    ),
+  ],
 };
 
 export default meta;
@@ -148,11 +156,7 @@ export const WithValidationErrors: Story = {
 
     return (
       <div style={{ width: '1440px', height: '1024px' }}>
-        <RegistrationWizard
-          {...args}
-          // Здесь нужно было бы модифицировать компонент, чтобы принимать errors извне,
-          // но в текущей реализации errors управляются внутри компонента
-        />
+        <RegistrationWizard {...args} />
       </div>
     );
   },
