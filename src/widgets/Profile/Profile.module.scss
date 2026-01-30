@@ -9,7 +9,7 @@
 .sidebar {
   width: 324px;
   height: 752px;
-  background: #ffffff;
+  background: var(--color-card);
   border-radius: 24px;
   padding: 40px;
   box-sizing: border-box;
@@ -56,17 +56,17 @@
   font-size: 16px;
   line-height: 24px;
   letter-spacing: 0.02em;
-  color: #253017;
+  color: var(--color-text);
 
   transition: background 0.2s ease;
 
   &:hover {
-    background: #deebc5;
+    background: var(--color-button-hover);
   }
 }
 
 .active {
-  background: #deebc5;
+  background: var(--color-button-hover);
 }
 
 .icon {
@@ -83,7 +83,7 @@
   width: 1020px;
   height: 752px;
 
-  background: #ffffff;
+  background: var(--color-card);
   border-radius: 24px 24px 0 0;
 
   box-sizing: border-box;

@@ -59,14 +59,14 @@
 }
 
 .primaryButton {
-  background-color: #abd27a;
-  border-color: #abd27a;
-  color: #253017;
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-text);
 }
 
 .primaryButton:not([disabled]):hover {
-  background-color: #deebc5;
-  border-color: #deebc5;
+  background-color: var(--color-button-hover);
+  border-color: var(--color-button-hover);
 }
 
 .formButton {

@@ -1,7 +1,7 @@
 .page {
   width: 1440px;
   margin: 0 auto;
-  background-color: #f9faf7;
+  background-color: var(--color-background);
 
   min-height: 100vh;
   display: flex;
@@ -14,6 +14,6 @@
 
   /* как на MainPage */
   padding: 32px 36px 0px 36px;
-  background-color: #f9faf7;
+  background-color: var(--color-background);
   box-sizing: border-box;
 }

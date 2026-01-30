@@ -6,7 +6,7 @@
   gap: 20px;
   width: 324px;
   height: 368px;
-  background: #ffffff;
+  background: var(--color-card);
   border-radius: 12px;
   position: relative;
 }
@@ -19,7 +19,7 @@
   gap: 20px;
   width: 324px;
   height: 444px;
-  background: #ffffff;
+  background: var(--color-card);
   border-radius: 12px;
   position: relative;
 }
@@ -63,14 +63,14 @@
   display: flex;
   align-items: center;
   letter-spacing: 0.02em;
-  color: #253017;
+  color: var(--color-text);
 }
 
 .userDescription {
   display: flex;
   align-items: center;
   letter-spacing: 0.02em;
-  color: #253017;
+  color: var(--color-text);
   margin-top: 8px;
   margin-bottom: 0;
 
@@ -96,7 +96,7 @@
 .likeCount {
   font-size: 14px;
   line-height: 1;
-  color: #253017;
+  color: var(--color-text);
   margin-left: 2px;
 
   .iconActive & {
