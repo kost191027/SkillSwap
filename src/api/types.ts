@@ -8,6 +8,7 @@ export interface Subcategory {
   id: number;
   name: string;
   categoryId: number;
+  category?: Category;
 }
 
 export interface City {
@@ -20,6 +21,8 @@ export interface Skill {
   subcategoryId: number;
   name: string;
   description: string;
+  category?: Category;
+  subcategory?: Subcategory;
 }
 
 export type UserLocation = number | City;

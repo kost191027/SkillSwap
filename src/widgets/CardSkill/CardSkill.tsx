@@ -9,9 +9,9 @@ import avatarPlaceholder from '/src/shared/assets/user-circle.png';
 import { getFirstName } from '../../shared/helpers/getFirstName';
 import { getAgeFromBirthDate } from '../../shared/helpers/getAgeFromBirthData';
 import type { UserWithSkill } from '../../pages/SkillPage';
+import { useCategoryTag } from '../../shared/lib/hooks/useCategoryTag';
 
 interface CardSkillProps {
-  // user: User;
   user: UserWithSkill;
   variant?: 'compact' | 'detailed';
   isLiked?: boolean;
@@ -29,6 +29,7 @@ export const CardSkill: React.FC<CardSkillProps> = ({
   onDetailClick,
 }) => {
   const isCompact = variant === 'compact';
+  const getTagType = useCategoryTag(); // Используем хук
 
   const cardClass = isCompact
     ? `${styles.card} ${styles.cardCompact}`
@@ -52,7 +53,6 @@ export const CardSkill: React.FC<CardSkillProps> = ({
               type='button'
               className={`${styles.likeButton} ${isLiked ? styles.iconActive : ''}`}
             >
-              {/* <Icon name='like' /> */}
               <Icon
                 name='like'
                 className={`${isLiked ? styles.iconActive : ''}`}
@@ -81,7 +81,10 @@ export const CardSkill: React.FC<CardSkillProps> = ({
             {isCompact ? 'Может научить:' : 'Может научить'}
           </Text>
           <div className={styles.userSkills}>
-            <Tag type={'home'} children={user.skillCanTeach.name} />
+            <Tag
+              type={getTagType(user.skillCanTeach.category?.id)} // Вызываем функцию
+              children={user.skillCanTeach.name}
+            />
           </div>
         </div>
 
@@ -91,10 +94,14 @@ export const CardSkill: React.FC<CardSkillProps> = ({
           </Text>
           <div className={styles.userSkills}>
             {user.subcategoriesWantToLearn?.slice(0, 1).map((skill) => (
-              <Tag key={skill.id} type='home' children={skill.name} />
+              <Tag
+                key={skill.id}
+                type={getTagType(skill.category?.id)} // Вызываем функцию
+                children={skill.name}
+              />
             ))}
             {user.subcategoriesWantToLearn && user.subcategoriesWantToLearn.length > 1 && (
-              <Tag type='home' children={`+${user.subcategoriesWantToLearn.length - 1}`} />
+              <Tag type='plus' children={`+${user.subcategoriesWantToLearn.length - 1}`} />
             )}
           </div>
         </div>

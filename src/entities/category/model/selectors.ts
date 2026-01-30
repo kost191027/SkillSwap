@@ -1,5 +1,5 @@
 import type { RootState } from '../../../app/providers/store';
-import type { Category } from './categorySlice';
+import type { Category } from '../../../api/types';
 
 export const selectCategories = (state: RootState): Category[] => state.category.categories;
 

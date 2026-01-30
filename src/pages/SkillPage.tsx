@@ -16,7 +16,10 @@ import {
 export interface UserWithSkill extends Omit<User, 'skillCanTeach' | 'subcategoriesWantToLearn'> {
   skillCanTeach: Skill;
   location: { id: number; name: string };
-  subcategoriesWantToLearn?: { id: number; name: string }[];
+  subcategoriesWantToLearn?: {
+    id: number;
+    name: string;
+  }[];
 }
 
 const SkillPage: React.FC = () => {
