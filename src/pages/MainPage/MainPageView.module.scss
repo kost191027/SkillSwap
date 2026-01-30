@@ -1,17 +1,26 @@
 .page {
   width: 1440px;
   margin: 0 auto;
+  height: 100vh;    // ❗ фиксируем высоту
+  display: flex;
+  flex-direction: column;
 }
 .mainContainer {
+  flex: 1;                    // ❗ растягивается
   display: flex;
-  gap: 24px;
-  padding: 32px 36px 0px 36px;
+  gap: 8px;
+  padding: 32px 0px 0px 32px;
   background-color: #f9faf7;
+  overflow: hidden;           // ❗ запрещаем общий скролл
 }
 
 .usersListContainer {
+  flex: 1;                    // ❗ занимает доступную высоту
   display: flex;
   flex-direction: column;
   gap: 40px;
+  overflow-y: auto;           // ✅ вот он, скролл
+  //box-sizing: content-box;
+  padding-left: 16px;
   padding-bottom: 3.75rem;
 }
