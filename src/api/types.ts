@@ -8,6 +8,7 @@ export interface Subcategory {
   id: number;
   name: string;
   categoryId: number;
+  category?: Category;
 }
 
 export interface City {
@@ -20,6 +21,8 @@ export interface Skill {
   subcategoryId: number;
   name: string;
   description: string;
+  category?: Category;
+  subcategory?: Subcategory;
 }
 
 export type UserLocation = number | City;
@@ -41,4 +44,16 @@ export interface User {
   skillCanTeach?: Skill;
   subcategoriesWantToLearn?: Subcategory[];
   images?: string[];
+}
+
+export type RequestStatus = 'pending' | 'accepted' | 'rejected' | 'inProgress' | 'done';
+
+export interface ExchangeRequest {
+  id: string;
+  skillId: number;
+  fromUserId: number;
+  toUserId: number;
+  status: RequestStatus;
+  createdAt: string;
+  updatedAt: string;
 }

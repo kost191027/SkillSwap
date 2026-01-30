@@ -1,23 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { MainPageView } from './MainPageView';
 import { BrowserRouter } from 'react-router-dom';
+import { Provider } from 'react-redux';
+import { configureStore } from '@reduxjs/toolkit';
 
-const meta: Meta<typeof MainPageView> = {
-  title: 'Pages/MainPageView',
-  component: MainPageView,
-  tags: ['autodocs'],
-  decorators: [
-    (Story) => (
-      <BrowserRouter>
-        <Story />
-      </BrowserRouter>
-    ),
-  ],
-};
-
-export default meta;
-type Story = StoryObj<typeof MainPageView>;
-
+// Моковые данные (остаются без изменений)
 const mockUser = {
   id: 1,
   avatarUrl: 'https://i.pravatar.cc/150?img=1',
@@ -30,18 +17,9 @@ const mockUser = {
     name: 'Создание веб-приложений на Vue.js 3',
   },
   subcategoriesWantToLearn: [
-    {
-      id: 1,
-      name: 'Веб-разработка',
-    },
-    {
-      id: 2,
-      name: 'Мобильная разработка',
-    },
-    {
-      id: 3,
-      name: 'Мобильная разработка',
-    },
+    { id: 1, name: 'Веб-разработка' },
+    { id: 2, name: 'Мобильная разработка' },
+    { id: 3, name: 'Мобильная разработка' },
   ],
   isLiked: false,
   likesCount: 42,
@@ -49,7 +27,6 @@ const mockUser = {
   onDetailClick: () => console.log('Подробнее'),
 };
 
-// Создаем массивы пользователей
 const popularUsers = [
   {
     ...mockUser,
@@ -122,6 +99,33 @@ const recommendedUsers = [
   },
 ];
 
+// Создаём фиктивное Redux-хранилище
+const createMockStore = () => {
+  return configureStore({
+    reducer: {}, // Можно добавить редукторы, если нужно
+    preloadedState: {}, // Или заполнить начальное состояние
+  });
+};
+
+const meta: Meta<typeof MainPageView> = {
+  title: 'Pages/MainPageView',
+  component: MainPageView,
+  tags: ['autodocs'],
+  decorators: [
+    (Story) => (
+      <BrowserRouter>
+        <Provider store={createMockStore()}>
+          <Story />
+        </Provider>
+      </BrowserRouter>
+    ),
+  ],
+};
+
+export default meta;
+type Story = StoryObj<typeof MainPageView>;
+
+
 // Базовый стори (не авторизован)
 export const Default: Story = {
   args: {
@@ -130,5 +134,16 @@ export const Default: Story = {
     recommendedUsers,
     isAuth: false,
     searchValue: '',
+    isMatchMode: false,
+    matchUsers: [],
+    filters: {
+      skillType: 'all',           // явно задаём
+      gender: 'all',             // явно задаём
+      selectedSkills: [],         // пустой массив
+      selectedCities: [],        // пустой массив
+    },
+    onFiltersChange: (v) => console.log('Filters changed:', v),
+    onLikeClick: (userId: number) => console.log(`Лайк пользователю ${userId}`),
   },
 };
+

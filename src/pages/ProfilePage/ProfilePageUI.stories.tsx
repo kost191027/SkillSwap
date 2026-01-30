@@ -1,17 +1,20 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { MemoryRouter, Routes, Route } from 'react-router-dom';
+import { Provider } from 'react-redux';
+import { configureStore } from '@reduxjs/toolkit';
+
+
+import { ProfilePageUI } from './ProfilePageUI';
 import Profile from '../../widgets/Profile';
 import { PersonalData } from '../../widgets/PersonalData';
 import type { User } from '../../api/types';
-
 import UserRequests from '../../widgets/UserRequests';
 import { UserExchanges } from '../../widgets/UserExchanges';
 import UserFavorites from '../../widgets/UserFavorites/ui/UserFavorites';
 import { UserSkills } from '../../widgets/UserSkills';
-import { ProfilePageUI } from './ProfilePageUI';
 
-// Данные для демонстрации в Storybook
+// Моковые данные (остаются без изменений)
 const mockUserData: User = {
   id: 1,
   name: 'Иван Иванов',
@@ -29,7 +32,6 @@ const mockUserData: User = {
   likedUserIds: [],
 };
 
-// Моковые данные для UserRequests
 const mockRequestItems = [
   {
     skill: {
@@ -53,7 +55,6 @@ const mockRequestItems = [
   },
 ];
 
-// Моковые данные для UserFavorites
 const mockFavoriteUsers = [
   {
     id: 1,
@@ -78,6 +79,14 @@ const mockFavoriteUsers = [
   },
 ];
 
+// Создаём фиктивное Redux-хранилище
+const createMockStore = () => {
+  return configureStore({
+    reducer: {}, // Можно добавить редукторы, если нужно
+    preloadedState: {}, // Или заполнить начальное состояние
+  });
+};
+
 const meta: Meta<typeof ProfilePageUI> = {
   title: 'Pages/ProfilePageUI',
   component: ProfilePageUI,
@@ -90,25 +99,27 @@ const meta: Meta<typeof ProfilePageUI> = {
   decorators: [
     (Story, context) => (
       <MemoryRouter initialEntries={['/profile/personal']}>
-        <Routes>
-          <Route
-            path='/profile'
-            element={
-              <div style={{ backgroundColor: 'var(--color-background)', minHeight: '100vh' }}>
-                <Story args={{ ...context.args }} />
-              </div>
-            }
-          >
-            <Route path='personal' element={<PersonalData />} />
-            <Route path='requests' element={<UserRequests items={mockRequestItems} />} />
-            <Route path='exchanges' element={<UserExchanges />} />
+        <Provider store={createMockStore()}>
+          <Routes>
             <Route
-              path='favorites'
-              element={<UserFavorites users={mockFavoriteUsers} onRemove={() => {}} />}
-            />
-            <Route path='skills' element={<UserSkills />} />
-          </Route>
-        </Routes>
+              path='/profile'
+              element={
+                <div style={{ backgroundColor: 'var(--color-background)', minHeight: '100vh' }}>
+                  <Story args={{ ...context.args }} />
+                </div>
+              }
+            >
+              <Route path='personal' element={<PersonalData />} />
+              <Route path='requests' element={<UserRequests items={mockRequestItems} />} />
+              <Route path='exchanges' element={<UserExchanges />} />
+              <Route
+                path='favorites'
+                element={<UserFavorites users={mockFavoriteUsers} onRemove={() => {}} />}
+              />
+              <Route path='skills' element={<UserSkills />} />
+            </Route>
+          </Routes>
+        </Provider>
       </MemoryRouter>
     ),
   ],
@@ -116,10 +127,12 @@ const meta: Meta<typeof ProfilePageUI> = {
 
 export default meta;
 
-type Story = StoryObj<typeof Profile>;
+type Story = StoryObj<typeof ProfilePageUI>;
 
 export const Default: Story = {
   args: {
     userData: mockUserData,
+    headerOnSearchChange: () => {},
+    headerOnLogout: () => {},
   },
 };

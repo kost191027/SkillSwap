@@ -1,12 +1,24 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { Meta, StoryObj, Decorator } from '@storybook/react-vite';
 import { LoginPageView } from './LoginPageView';
+import { BrowserRouter } from 'react-router-dom';
 
 type Story = StoryObj<typeof LoginPageView>;
+
+
+// Декоратор с явными типами параметров
+const withRouter: Decorator = (storyFn, context) => {
+  return (
+    <BrowserRouter>
+      {storyFn(context)}
+    </BrowserRouter>
+  );
+};
 
 const meta: Meta<typeof LoginPageView> = {
   title: 'Pages/LoginPageView',
   component: LoginPageView,
   tags: ['autodocs'],
+  decorators: [withRouter],
   argTypes: {
     formData: { control: 'object' },
     errors: { control: 'object' },

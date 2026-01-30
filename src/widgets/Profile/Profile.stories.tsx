@@ -1,8 +1,10 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { MemoryRouter, Routes, Route } from 'react-router-dom';
-import Profile from './Profile';
+import { Provider } from 'react-redux';
+import { configureStore } from '@reduxjs/toolkit';
 
+import Profile from './Profile';
 import { PersonalData } from '../PersonalData';
 import type { User } from '../../api/types';
 import UserRequests from '../UserRequests';
@@ -10,7 +12,7 @@ import { UserExchanges } from '../UserExchanges';
 import UserFavorites from '../UserFavorites/ui/UserFavorites';
 import { UserSkills } from '../UserSkills';
 
-// Данные для демонстрации в Storybook
+// Моковые данные пользователя
 const mockUserData: User = {
   id: 1,
   name: 'Иван Иванов',
@@ -21,7 +23,12 @@ const mockUserData: User = {
   about: 'Frontend разработчик с 5-летним стажем.',
   age: '33',
   liked: 10,
-  skillCanTeach: { id: 1, name: 'React', description: '', subcategoryId: 1 },
+  skillCanTeach: { 
+    id: 1,
+    name: 'React',
+    description: '',
+    subcategoryId: 1,
+  },
   images: [],
   subcategoriesWantToLearn: [],
   greeting: 'Привет, я Иван!',
@@ -52,6 +59,12 @@ const mockRequestItems = [
   },
 ];
 
+// Создание mock-store (пустой, т.к. в стори не нужны реальные редукторы)
+const mockStore = configureStore({
+  reducer: {},
+  preloadedState: {},
+});
+
 const meta: Meta<typeof Profile> = {
   title: 'Widgets/Profile',
   component: Profile,
@@ -63,34 +76,45 @@ const meta: Meta<typeof Profile> = {
   },
   decorators: [
     (Story, context) => (
-      <MemoryRouter initialEntries={['/profile/personal']}>
-        <Routes>
-          <Route
-            path='/profile'
-            element={
-              <div style={{ backgroundColor: 'var(--color-background)', minHeight: '100vh' }}>
-                <Story args={{ ...context.args }} />
-              </div>
-            }
-          >
-            <Route path='personal' element={<PersonalData />} />
-            <Route path='requests' element={<UserRequests items={mockRequestItems} />} />
-            <Route path='exchanges' element={<UserExchanges />} />
+      <Provider store={mockStore}>
+        <MemoryRouter initialEntries={['/profile/personal']}>
+          <Routes>
             <Route
-              path='favorites'
+              path='/profile'
               element={
-                <UserFavorites
-                  users={[]}
-                  onRemove={function (_id: number): void {
-                    throw new Error('Function not implemented.');
+                <div
+                  style={{
+                    backgroundColor: 'var(--color-background)',
+                    minHeight: '100vh',
                   }}
-                />
+                >
+                  <Story args={{ ...context.args }} />
+                </div>
               }
-            />
-            <Route path='skills' element={<UserSkills />} />
-          </Route>
-        </Routes>
-      </MemoryRouter>
+            >
+              <Route path='personal' element={<PersonalData />} />
+              <Route
+                path='requests'
+                element={<UserRequests items={mockRequestItems} />}
+              />
+              <Route path='exchanges' element={<UserExchanges />} />
+              <Route
+                path='favorites'
+                element={
+                  <UserFavorites
+                    users={[]}
+                    onRemove={(id: number) => {
+                      // заглушка для обработчика
+                      console.log('Remove user:', id);
+                    }}
+                  />
+                }
+              />
+              <Route path='skills' element={<UserSkills />} />
+            </Route>
+          </Routes>
+        </MemoryRouter>
+      </Provider>
     ),
   ],
 };

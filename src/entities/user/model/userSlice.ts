@@ -2,7 +2,7 @@ import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import type { PayloadAction } from '@reduxjs/toolkit';
 
 import type { RootState } from '../../../app/providers/store';
-import type { User, City, Skill, Subcategory } from '../../../api/types';
+import type { User, City, Skill, Subcategory, Category } from '../../../api/types';
 import { getUsers } from '../../../api/';
 
 // THUNK загружаем данные из файла и собирает полный объект пользователя
@@ -36,10 +36,12 @@ export const getUsersThunk = createAsyncThunk<User[], void, { state: RootState }
     const skills = state.skills.skills ?? [];
     const subcategories = state.subcategory.subcategories ?? [];
     const cities = state.cities.cities ?? [];
+    const categories = state.category.categories ?? [];
 
     const cityById = new Map<number, City>(cities.map((c) => [c.id, c]));
     const skillById = new Map<number, Skill>(skills.map((s) => [s.id, s]));
     const subById = new Map<number, Subcategory>(subcategories.map((s) => [s.id, s]));
+    const categoryById = new Map<number, Category>(categories.map((c) => [c.id, c]));
 
     const raw = (await getUsers()) as unknown as UserDto[];
 
@@ -47,14 +49,32 @@ export const getUsersThunk = createAsyncThunk<User[], void, { state: RootState }
       const city = cityById.get(u.location) ?? UNKNOWN_CITY;
       const skill = skillById.get(u.skillCanTeach) ?? UNKNOWN_SKILL;
 
+      // Находим подкатегорию для навыка
+      const subcategoryForSkill = subById.get(skill.subcategoryId) ?? UNKNOWN_SUBCATEGORY;
+
+      // Находим категорию для подкатегории
+      const categoryForSubcategory = categories.find(
+        (cat) => cat.id === subcategoryForSkill.categoryId
+      );
+
       const resolvedSubcats = Array.isArray(u.subcategoriesWantToLearn)
-        ? u.subcategoriesWantToLearn.map((id) => subById.get(id) ?? UNKNOWN_SUBCATEGORY)
+        ? u.subcategoriesWantToLearn.map((id) => {
+            const subcat = subById.get(id) ?? UNKNOWN_SUBCATEGORY;
+            return {
+              ...subcat,
+              category: categoryById.get(subcat.categoryId),
+            };
+          })
         : [];
 
       return {
         ...u,
         location: city,
-        skillCanTeach: skill,
+        skillCanTeach: {
+          ...skill,
+          subcategory: subcategoryForSkill,
+          category: categoryForSubcategory,
+        },
         subcategoriesWantToLearn: resolvedSubcats,
       };
     });
