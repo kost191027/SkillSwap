@@ -25,7 +25,7 @@ export interface PersonalDataProps {
   aboutValue: string;
   aboutOnChange: (value: string) => void;
   saveDisabled?: boolean;
-  saveOnClick: () => void;
+  saveOnClick: (newPassword?: string) => void;
   foto: string;
   iconOnClick: () => void;
   errors?: {
@@ -56,6 +56,8 @@ const PersonalData: React.FC<PersonalDataProps> = ({
   errors,
   onBlur,
 }) => {
+  const [showPasswordField, setShowPasswordField] = React.useState(false);
+  const [newPassword, setNewPassword] = React.useState('');
   const gender: DropdownOption[] = [
     { value: 'male', label: 'мужской' },
     { value: 'female', label: 'женский' },
@@ -71,7 +73,17 @@ const PersonalData: React.FC<PersonalDataProps> = ({
             onBlur={() => onBlur?.('email')}
             error={errors?.email}
           />
-          <p className={styles.passChange}>Изменить пароль</p>
+          <p className={styles.passChange} onClick={() => setShowPasswordField((prev) => !prev)}>
+            Изменить пароль
+          </p>
+          {showPasswordField && (
+            <TextInput
+            label='Новый пароль'
+            value={newPassword}
+            type="password"
+            onChange={(v) => setNewPassword(v)}
+            />
+          )}
         </div>
         <TextInput
           label='Имя'
@@ -117,7 +129,7 @@ const PersonalData: React.FC<PersonalDataProps> = ({
         <Button
           variant='primary'
           size='full'
-          onClick={saveOnClick}
+          onClick={() => saveOnClick(newPassword)}
           children='Сохранить'
           disabled={saveDisabled}
         />
