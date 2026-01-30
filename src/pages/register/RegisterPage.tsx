@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useAppDispatch, useAppSelector } from '../../app/providers/store';
 import RegistrationWizard from '../../widgets/RegistrationWizard/RegistrationWizard';
 import type { RegistrationData } from '../../widgets/RegistrationWizard/RegistrationWizard';
@@ -7,6 +7,8 @@ import styles from './RegisterPage.module.css';
 
 import { addUser, clearUsersError } from '../../entities/user/model';
 import type { City, Skill, Subcategory } from '../../api/types';
+import { RegistrationStep3Modal } from '../modals/RegistrationStep3Modal';
+import { loginThunk } from '../../features/auth/authSlice'; 
 
 export interface RegisterPageProps {
   onLogoClick?: () => void;
@@ -20,6 +22,11 @@ const RegisterPage: React.FC<RegisterPageProps> = ({
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
 
+  // Состояние для управления модальным окном
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  // Состояние для хранения данных регистрации
+  const [registrationData, setRegistrationData] = useState<RegistrationData | null>(null);
+
   // Получаем ошибку из Redux
   const error = useAppSelector((state) => state.users.error);
 
@@ -27,6 +34,9 @@ const RegisterPage: React.FC<RegisterPageProps> = ({
   const handleClose = onClose || (() => navigate('/'));
 
   const handleRegistrationSubmit = (data: RegistrationData) => {
+    // Сохраняем данные регистрации в состояние
+    setRegistrationData(data);
+
     const newUserPayload = {
       profile: {
         avatarUrl: data.avatarBase64 || '',
@@ -65,8 +75,51 @@ const RegisterPage: React.FC<RegisterPageProps> = ({
 
     if (!error) {
       console.log('Регистрация успешна:', data);
-      navigate('/');
+      // Открываем модальное окно
+      setIsModalOpen(true);
     }
+  };
+
+  // Обработчики для модального окна
+  const handleModalClose = () => {
+    setIsModalOpen(false);
+    navigate('/'); // Переход на главный экран
+  };
+
+  const handleModalConfirm = async () => {
+    setIsModalOpen(false);
+
+    if (!registrationData) {
+      console.error('Нет данных регистрации');
+      navigate('/');
+      return;
+    }
+
+    const email = registrationData.email;
+    const password = registrationData.password;
+
+    if (!email || !password) {
+      console.error('Недостаточно данных для авторизации');
+      navigate('/login');
+      return;
+    }
+
+    try {
+      const result = await dispatch(loginThunk({
+        email,
+        password,
+        redirectTo: '/'
+      })).unwrap();
+
+      navigate(result.redirectTo);
+    } catch (error) {
+      console.error('Ошибка авторизации:', error);
+      navigate('/login');
+    }
+  };
+
+  const handleModalEdit = () => {
+    setIsModalOpen(false);
   };
 
   useEffect(() => {
@@ -89,6 +142,15 @@ const RegisterPage: React.FC<RegisterPageProps> = ({
           Ошибка: {error}
         </div>
       )}
+      <RegistrationStep3Modal
+        isOpen={isModalOpen}
+        onClose={handleModalClose}
+        onConfirm={handleModalConfirm}
+        onEdit={handleModalEdit}
+        skillTitle={registrationData?.skillName || ''}
+        skillCategory={registrationData?.categoryId ? registrationData.categoryId.toString() : ''}
+        skillDescription={registrationData?.description || ''}
+      />
     </div>
   );
 };
