@@ -1,9 +1,8 @@
-import React, { useCallback, useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
 import { Button } from '../../shared/ui/button';
 import { Icon } from '../../shared/ui/icons';
 import ImageSlider from '../../shared/ui/ImageSlider/ImageSlider';
 import styles from './SkillDescription.module.scss';
-import ExchangeProposedModal from './ExchangeProposedModal';
 
 export interface SkillType {
   name: string;
@@ -26,8 +25,6 @@ export interface SkillDescriptionProps {
   requestSent?: boolean;
 }
 
-type ModalVariant = 'success' | 'self';
-
 function SkillDescription({
   skill,
   isLiked,
@@ -40,29 +37,15 @@ function SkillDescription({
 }: SkillDescriptionProps) {
   const imageUrls = useMemo(() => skill.images || [], [skill.images]);
 
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [modalVariant, setModalVariant] = useState<ModalVariant>('success');
-
-  const closeModal = useCallback(() => setIsModalOpen(false), []);
-
-  const openModal = useCallback((variant: ModalVariant) => {
-    setModalVariant(variant);
-    setIsModalOpen(true);
-  }, []);
-
   const handleExchangeClick = () => {
-    // 1) Нельзя на себя — показываем другой текст
-    if (isOwner) {
-      openModal('self');
-      return;
-    }
+    // Нельзя предложить обмен самому себе
+    if (isOwner) return;
 
-    // 2) Если уже отправлено — ничего не делаем
     if (requestSent) return;
 
-    // 3) Создаём заявку + показываем "успешно"
     onMoreDetails(skill.id);
-    openModal('success');
+
+    alert('сделать модалку обмен совершен');
   };
 
   return (
@@ -128,8 +111,6 @@ function SkillDescription({
 
         {imageUrls.length > 0 && <ImageSlider images={imageUrls} />}
       </div>
-
-      <ExchangeProposedModal isOpen={isModalOpen} onClose={closeModal} variant={modalVariant} />
     </div>
   );
 }
