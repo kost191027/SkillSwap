@@ -39,6 +39,7 @@ describe('authSlice', () => {
     status: 'idle',
     error: null,
     redirectTo: null,
+    authChecked: false,
   };
 
   test('должен возвращать начальное состояние', () => {
@@ -102,13 +103,15 @@ describe('authSlice', () => {
       ...initialState,
       isAuthenticated: true,
       currentUserId: 1,
+      authChecked: true,
     };
 
     const state = authReducer(loggedInState, logout());
 
     expect(state.isAuthenticated).toBe(false);
     expect(state.currentUserId).toBeNull();
-    expect(state.redirectTo).toBe('/login');
+    expect(state.redirectTo).toBe(null);
+    expect(state.authChecked).toBe(true);
 
     expect(localStorage.removeItem).toHaveBeenCalledWith('token');
     expect(localStorage.removeItem).toHaveBeenCalledWith('currentUserId');
@@ -137,5 +140,6 @@ describe('authSlice', () => {
 
     expect(state.isAuthenticated).toBe(true);
     expect(state.currentUserId).toBe(99);
+    expect(state.authChecked).toBe(true);
   });
 });

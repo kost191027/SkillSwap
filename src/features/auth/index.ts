@@ -14,4 +14,5 @@ export {
   selectAuthStatus,
   selectAuthError,
   selectAuthRedirectTo,
+  selectAuthChecked,
 } from './selectors';
