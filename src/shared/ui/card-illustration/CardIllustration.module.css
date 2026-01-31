@@ -42,11 +42,11 @@
 }
 
 .title {
-  color: #253017;
+  color: var(--color-text);
   font-weight: 500;
 }
 
 .description {
-  color: #253017;
+  color: var(--color-text);
   font-weight: 400;
 }

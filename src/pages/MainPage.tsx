@@ -160,7 +160,9 @@ const MainPage = () => {
     pageSize: PAGE_SIZE,
   });
 
+  const resetKey = `${currentUserId ?? 'guest'}:${isMatchMode ? 'match' : 'main'}`;
   // POPULAR: фиксируем топ-10 по liked при заходе на страницу
+
   const popularIds = useFrozenIds(
     allUsers,
     (items) =>
@@ -168,18 +170,14 @@ const MainPage = () => {
         .sort((a, b) => (b.liked ?? 0) - (a.liked ?? 0))
         .slice(0, 10)
         .map((u) => u.id),
-    {
-      enabled: !isMatchMode,
-      resetKey: `${currentUserId ?? 'guest'}:${isMatchMode ? 'match' : 'main'}`,
-    }
+    { enabled: !isMatchMode, resetKey }
   );
 
-  // RECOMMENDED: фиксируем “не лайкнутых” только при заходе
-  const buildRecommendedIds = useMemo(() => {
-    // замыкаем likedSet один раз для текущего захода
-    const likedSet = new Set(currentUser?.likedUserIds ?? []);
-
-    return (items: User[]) => {
+  const recommendedIds = useFrozenIds(
+    allUsers,
+    (items) => {
+      // “снимок” likedUserIds на момент захода на страницу
+      const likedSet = new Set(currentUser?.likedUserIds ?? []);
       const base = currentUserId
         ? items.filter((u) => !likedSet.has(u.id) && u.id !== currentUserId)
         : items;
@@ -192,6 +190,9 @@ const MainPage = () => {
     enabled: !isMatchMode,
     resetKey: `${currentUserId ?? 'guest'}:${isMatchMode ? 'match' : 'main'}`,
   });
+    },
+    { enabled: !isMatchMode, resetKey }
+  );
 
   // обычные секции (когда нет поиска/фильтров)
   const popularUsers = useMemo(() => {

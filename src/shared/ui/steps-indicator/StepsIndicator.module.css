@@ -1,7 +1,7 @@
 :root {
-  --color-text-primary: #253017;
-  --progress-fill-active: #abd27a;
-  --progress-fill-inactive: #e4e8df;
+  --color-text-primary: var(--color-text);
+  --progress-fill-active: var(--color-accent);
+  --progress-fill-inactive: var(--color-disabled);
   --step-height: 4px;
   --step-radius: 8px;
   --step-gap: 16px;

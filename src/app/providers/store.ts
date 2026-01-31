@@ -5,6 +5,7 @@ import {
   useSelector as selectorHook,
 } from 'react-redux';
 import { authReducer } from '../../features/auth';
+import { requestsReducer } from '../../features/requests';
 import { categoryReducer } from '../../entities/category/model';
 import { userReducer } from '../../entities/user/model';
 import { skillReducer } from '../../entities/skills/model';
@@ -19,6 +20,7 @@ const store = configureStore({
     users: userReducer,
     skills: skillReducer,
     auth: authReducer,
+    requests: requestsReducer,
   },
 });
 

@@ -3,8 +3,9 @@ import { getCities } from '../../../api';
 import PersonalData from '../PersonalData';
 import { useForm } from '../../../shared/lib/hooks/useForm';
 import { personalDataValidation } from '../../../shared/lib/validation/login';
-import { useAppSelector } from '../../../app/providers/store';
+import { useAppDispatch, useAppSelector } from '../../../app/providers/store';
 import { selectCurrentUser } from '../../../entities/user/model/selectors';
+import { updateUser } from '../../../entities/user/model';
 
 const mapGender = (g: unknown) => {
   const s = String(g ?? '').toLowerCase();
@@ -14,6 +15,7 @@ const mapGender = (g: unknown) => {
 };
 
 export const PersonalDataContainer = () => {
+  const dispatch = useAppDispatch();
   const user = useAppSelector(selectCurrentUser);
 
   const { values, handleChange, setValues } = useForm(
@@ -29,6 +31,7 @@ export const PersonalDataContainer = () => {
   );
 
   const [cities, setCities] = React.useState<{ value: string; label: string }[]>([]);
+  const [newPassword, setNewPassword] = React.useState('');
 
   React.useEffect(() => {
     getCities().then((list) => {
@@ -51,6 +54,30 @@ export const PersonalDataContainer = () => {
     });
   }, [user, setValues]);
 
+  const handleSave = (password?: string) => {
+    if (!user) return;
+
+    const selectedCity = cities.find((c) => c.value === values.city);
+
+    const updatedUserPayload = {
+      id: user.id,
+      changes: {
+        name: values.name,
+        email: values.email,
+        about: values.about,
+        gender: values.gender,
+        dateOfBirth: values.date ? values.date.toISOString().split('T')[0] : undefined,
+        location: selectedCity
+          ? { id: Number(selectedCity.value), name: selectedCity.label }
+          : user.location,
+        ...(password ? { password } : {}),
+      },
+    };
+
+    dispatch(updateUser(updatedUserPayload));
+    setNewPassword('');
+  };
+
   if (!user) return <div>Загрузка...</div>;
 
   return (
@@ -68,7 +95,7 @@ export const PersonalDataContainer = () => {
       cityOnChange={(v) => handleChange('city', v)}
       aboutValue={values.about}
       aboutOnChange={(v) => handleChange('about', v)}
-      saveOnClick={() => {}}
+      saveOnClick={handleSave}
       foto={user.avatarUrl}
       iconOnClick={() => {}}
       saveDisabled={false}

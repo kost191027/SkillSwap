@@ -5,6 +5,17 @@ import type { RootState } from '../../../app/providers/store';
 import type { User, City, Skill, Subcategory, Category } from '../../../api/types';
 import { getUsers } from '../../../api/';
 
+const USERS_KEY = 'users';
+
+const getStoredUsers = (): User[] => {
+  const data = localStorage.getItem(USERS_KEY);
+  return data ? JSON.parse(data) : [];
+};
+
+const setStoredUsers = (users: User[]) => {
+  localStorage.setItem(USERS_KEY, JSON.stringify(users));
+};
+
 // THUNK загружаем данные из файла и собирает полный объект пользователя
 type UserDto = Omit<User, 'location' | 'skillCanTeach' | 'subcategoriesWantToLearn'> & {
   location: number; // cityId
@@ -124,7 +135,7 @@ const getStoredUser = (): User | null => {
 };
 
 const initialState: UserState = {
-  users: [],
+  users: getStoredUsers(),
   currentUser: getStoredUser(),
   credentialsByEmail: {},
   nextUserId: 51,
@@ -181,46 +192,46 @@ export const userSlice = createSlice({
       const user = state.users.find((u) => u.id === id);
       if (!user) return;
 
-      // --- 1) обновляем профиль
       const { email, password, ...profileChanges } = changes;
+
+      // Приведение даты
+      if (profileChanges.location && typeof profileChanges.location !== 'object') {
+        profileChanges.location = { id: Number(profileChanges.location), name: '' };
+      }
+
       Object.assign(user, profileChanges);
 
-      // --- 2) обновляем креденшалы
+      if (email !== undefined) {
+        user.email = email;
+      }
+      setStoredUsers(state.users);
+
+      // обновление email/password
       if (email !== undefined || password !== undefined) {
-        // найдём текущие креды по userId
         const currentEntry = Object.values(state.credentialsByEmail).find((c) => c.id === id);
 
-        // если кредов ещё нет — создадим запись, но email обязателен
-        if (!currentEntry) {
-          if (!email) return; // без email некуда класть
-          if (state.credentialsByEmail[email]) {
-            state.error = 'Пользователь с таким email уже существует';
-            return;
-          }
+        if (!currentEntry && email) {
           state.credentialsByEmail[email] = { id, email, password: password ?? '' };
-        } else {
+        } else if (currentEntry) {
           const oldEmail = currentEntry.email;
           const nextEmail = email ?? oldEmail;
           const nextPassword = password ?? currentEntry.password;
 
-          // если меняем email — проверим уникальность
           if (nextEmail !== oldEmail && state.credentialsByEmail[nextEmail]) {
             state.error = 'Пользователь с таким email уже существует';
             return;
           }
 
-          // если email поменялся — переносим запись в новый ключ
           if (nextEmail !== oldEmail) {
             delete state.credentialsByEmail[oldEmail];
             state.credentialsByEmail[nextEmail] = { id, email: nextEmail, password: nextPassword };
           } else {
-            // иначе просто обновим пароль (и email оставим)
             state.credentialsByEmail[oldEmail] = { id, email: oldEmail, password: nextPassword };
           }
         }
       }
 
-      // Если обновили текущего юзера, обновляем его и в currentUser
+      // обновление currentUser и localStorage
       if (state.currentUser?.id === id) {
         state.currentUser = { ...user };
         localStorage.setItem('currentUser', JSON.stringify(state.currentUser));

@@ -2,16 +2,18 @@ import React, { useMemo } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { SkillPageUI } from './SkillPage/SkillPageUI';
 import type { User, Skill } from '../api/types';
-// Импортируем API-функции, когда они будут готовы
-// import { getSkillById, getSkillOwner, getSimilarUsers } from '../../api/skills';
-import { useAppSelector } from '../app/providers/store';
+import { useAppDispatch, useAppSelector } from '../app/providers/store';
+
 import { selectSkillById } from '../entities/skills/model';
 import { selectAllUsers } from '../entities/user/model';
 import { selectCurrentUser } from '../entities/user/model/selectors';
+
 import {
   selectSubcategoryById,
   selectSubcategoryIdsByCategoryId,
 } from '../entities/subcategory/model/selectors';
+
+import { createRequest, selectHasPendingRequest } from '../features/requests';
 
 export interface UserWithSkill extends Omit<User, 'skillCanTeach' | 'subcategoriesWantToLearn'> {
   skillCanTeach: Skill;
@@ -25,79 +27,75 @@ export interface UserWithSkill extends Omit<User, 'skillCanTeach' | 'subcategori
 const SkillPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const dispatch = useAppDispatch();
 
   const authUser = useAppSelector(selectCurrentUser);
-  //console.log('authUser:', authUser);
 
   const skillData = useAppSelector(selectSkillById(Number(id)));
-  //console.log('Skill data:', skillData);
 
   const subcategoryInfo = useAppSelector(selectSubcategoryById(skillData?.subcategoryId ?? -1));
-  //console.log('Subcategory data:', subcategoryInfo);
 
   const categoryInfo = useAppSelector(
     selectSubcategoryIdsByCategoryId(subcategoryInfo?.categoryId ?? -1)
   );
-  //console.log('Category data:', categoryInfo);
 
   const allUsers = useAppSelector(selectAllUsers) as unknown as UserWithSkill[];
-  //console.log('All users from store:', allUsers);
 
-  //в первом вариант в походие мог попасть и текущий пользователь
-  // const similarUsersData = useMemo(() => {
-  //   if (!categoryInfo?.length) return [];
-  //   return allUsers.filter((user) => categoryInfo.includes(user.skillCanTeach?.id ?? -1));
-  // }, [allUsers, categoryInfo]);
-  //во втором варианте исключаем текущего пользователя из похожих
   const similarUsersData = useMemo(() => {
     if (!categoryInfo?.length || !skillData?.id) return [];
 
     return allUsers.filter((user) => {
       const skillId = user.skillCanTeach?.id;
-
       return skillId !== undefined && categoryInfo.includes(skillId) && skillId !== skillData.id;
     });
   }, [allUsers, categoryInfo, skillData]);
-  //console.log('Similar users data:', similarUsersData);
 
   const ownerData = useMemo<UserWithSkill | undefined>(() => {
     if (!skillData || !allUsers) return undefined;
 
     return allUsers.find((user) => {
-      const skill = user.skillCanTeach as unknown as Skill | number;
-
-      return typeof skill === 'object' && skill !== null && skill.id === skillData.id;
-    }) as UserWithSkill | undefined;
+      return user.skillCanTeach?.id === skillData.id;
+    });
   }, [allUsers, skillData]);
-  //console.log('Derived owner data:', ownerData);
 
   const isLiked = authUser?.likedUserIds?.includes(ownerData?.id ?? -1) ?? false;
-  //console.log('isLiked?:', isLiked);
+
+  const requestSent = useAppSelector(
+    selectHasPendingRequest({
+      skillId: ownerData?.skillCanTeach?.id ?? -1,
+      fromUserId: authUser?.id ?? -1,
+      toUserId: ownerData?.id ?? -1,
+    })
+  );
+
+  const isOwner = (authUser?.id ?? -1) === (ownerData?.id ?? -2);
 
   const handleLikeClick = (skillId: number) => {
     console.log('Лайк для навыка:', skillId);
-    // TODO: Реализовать API-запрос для лайка
-    // await likeSkill(skillId);
   };
 
   const handleShareClick = (skillId: number) => {
     console.log('Поделиться навыком:', skillId);
-    // TODO: Реализовать логику шаринга
   };
 
   const handleMoreDetailsClick = (skillId: number) => {
-    console.log('Подробнее о навыке:', skillId);
-    // TODO: Реализовать навигацию или модальное окно
+    if (!authUser || !ownerData) return;
+    if (authUser.id === ownerData.id) return;
+
+    dispatch(
+      createRequest({
+        skillId,
+        fromUserId: authUser.id,
+        toUserId: ownerData.id,
+      })
+    );
   };
 
   const handleMoreOptionsClick = (skillId: number) => {
-    console.log('Дополнительные опции для:', skillId);
-    // TODO: Реализовать меню дополнительных опций
+    console.log('Доп опции:', skillId);
   };
 
   const handleUserClick = (userId: number) => {
-    console.log('Переход к пользователю:', userId);
-
     navigate(`/skill/${userId}`);
   };
 
@@ -108,6 +106,8 @@ const SkillPage: React.FC = () => {
       similarUsers={similarUsersData}
       isLoading={!ownerData}
       isLiked={isLiked}
+      requestSent={requestSent}
+      isOwner={isOwner}
       error={!ownerData}
       onLikeClick={handleLikeClick}
       onShareClick={handleShareClick}

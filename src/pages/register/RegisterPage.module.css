@@ -1,7 +1,7 @@
 .registerPage {
   width: 100%;
   min-height: 100vh;
-  background-color: #F9FAF7; /* Новый цвет фона */
+  background-color: var(--color-background); /* Новый цвет фона */
   display: flex;
   justify-content: center; /* Горизонтальное центрирование */
   align-items: flex-start; /* Прижатие к верху */
@@ -37,7 +37,6 @@
     margin: 0;
     /* Уже нет border-radius и box-shadow — они убраны глобально */
   }
-
 
   .content > .registrationWizard {
     padding: 0 16px;

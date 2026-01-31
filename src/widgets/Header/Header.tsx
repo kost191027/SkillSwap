@@ -11,6 +11,7 @@ import avatarPlaceholder from '/src/shared/assets/user-circle.png';
 import { useAppDispatch, useAppSelector } from '../../app/providers/store';
 import { logout } from '../../features/auth';
 import { selectCurrentUser } from '../../entities/user/model/selectors';
+import { useState, useEffect } from 'react';
 
 export interface HeaderProps {
   isAuth?: boolean;
@@ -50,6 +51,25 @@ const Header: React.FC<HeaderProps> = ({
     setIsMenuOpen((prev) => !prev);
   };
 
+  const getInitialTheme = (): 'light' | 'dark' => {
+    const saved = localStorage.getItem('theme');
+    if (saved === 'light' || saved === 'dark') {
+      return saved;
+    }
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  };
+
+  const [theme, setTheme] = useState<'light' | 'dark'>(getInitialTheme());
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
+  };
+
   return (
     <header className={styles.header}>
       <div className={`${styles.container} ${!pushToLeft ? styles.isWide : ''}`}>
@@ -81,7 +101,14 @@ const Header: React.FC<HeaderProps> = ({
           ) : !isAuth ? (
             <>
               <div className={styles.iconGroup}>
-                <Icon name='moon' className={styles.icon} />
+                <button
+                  type='button'
+                  onClick={toggleTheme}
+                  aria-label={`Переключить на ${theme === 'light' ? 'тёмную' : 'светлую'} тему`}
+                  style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}
+                >
+                  <Icon name={theme === 'light' ? 'moon' : 'sun'} className={styles.icon} />
+                </button>
               </div>
               <div className={styles.buttonGroup}>
                 <Link to='/login'>
@@ -95,7 +122,14 @@ const Header: React.FC<HeaderProps> = ({
           ) : (
             <>
               <div className={styles.iconGroup}>
-                <Icon name='moon' className={styles.icon} />
+                <button
+                  type='button'
+                  onClick={toggleTheme}
+                  aria-label={`Переключить на ${theme === 'light' ? 'тёмную' : 'светлую'} тему`}
+                  style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}
+                >
+                  <Icon name={theme === 'light' ? 'moon' : 'sun'} className={styles.icon} />
+                </button>
                 <Icon name='notification' className={styles.icon} />
                 <Icon name='like' className={styles.icon} />
               </div>

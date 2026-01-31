@@ -71,12 +71,12 @@
   font-size: 16px;
   line-height: 24px;
   letter-spacing: 0.02em;
-  color: #253017;
+  color: var(--color-text);
   display: inline-block;
   white-space: nowrap;
 
   &:hover {
-    color: #69735d;
+    color: var(--color-caption);
     text-decoration: none;
   }
 
@@ -94,6 +94,6 @@
   font-size: 12px;
   line-height: 16px;
   letter-spacing: 0.01em;
-  color: #69735d;
+  color: var(--color-caption);
   white-space: nowrap;
 }

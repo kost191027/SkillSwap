@@ -40,8 +40,8 @@ function FiltersPanel({ value, onChange }: Props) {
   const activeFiltersCount = useMemo(() => {
     let count = 0;
 
-    count += value.selectedSkills.length;
-    count += value.selectedCities.length;
+    count += (value.selectedSkills ?? []).length;
+    count += (value.selectedCities ?? []).length;
 
     if (value.skillType !== 'all') count += 1;
     if (value.gender !== 'all') count += 1;

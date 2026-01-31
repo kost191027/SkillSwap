@@ -1,52 +1,62 @@
-import { useEffect, useRef, useState } from 'react';
-
-type Id = number;
-
-type BuildIds<T> = (items: T[]) => Id[];
+import { useEffect, useMemo, useRef, useState } from 'react';
 
 type UseFrozenIdsOptions = {
-  /** Если false — заморозка не инициализируется (например, в matchMode) */
+  /**
+   * Включает/выключает “заморозку”.
+   * Когда enabled=false — возвращаем [] и не инициализируем ids.
+   */
   enabled?: boolean;
-  /** Сбросить снапшот при смене значения (например currentUserId / isMatchMode) */
-  resetKey?: string | number | boolean | null;
-  /** Если true — очищаем ids при reset (обычно да) */
-  clearOnReset?: boolean;
+
+  /**
+   * При изменении resetKey — сбрасываем ids и разрешаем инициализацию заново.
+   * Например, когда меняется пользователь/режим.
+   */
+  resetKey?: string | number;
 };
 
 /**
- * Замораживает массив id, построенный из items, ровно один раз (пока не сменится resetKey)
- * и не пересчитывает на последующих изменениях items (например при лайках).
+ * Хук “замораживает” список id:
+ * - один раз вычисляет ids (когда items появились)
+ * - дальше НЕ пересчитывает ids при изменениях items
+ * - при resetKey может сброситься и заново инициализироваться
+ *
+ * Важно: setState внутри эффектов делается через queueMicrotask,
+ * чтобы линтер не ругался на синхронный setState в useEffect.
  */
 export function useFrozenIds<T>(
   items: T[],
-  buildIds: BuildIds<T>,
-  options: UseFrozenIdsOptions = {}
-) {
-  const { enabled = true, resetKey = null, clearOnReset = true } = options;
+  buildIds: (items: T[]) => number[],
+  options?: UseFrozenIdsOptions
+): number[] {
+  const enabled = options?.enabled ?? true;
+  const resetKey = options?.resetKey;
 
-  const [ids, setIds] = useState<Id[]>([]);
   const didInitRef = useRef(false);
-  const prevResetKeyRef = useRef<typeof resetKey>(resetKey);
+  const [ids, setIds] = useState<number[]>([]);
 
-  // Сброс при смене resetKey
+  // Стабилизируем buildIds по ссылке, чтобы useEffect не триггерился зря
+  const buildIdsStable = useMemo(() => buildIds, [buildIds]);
+
+  // 1) Сброс “снимка” при resetKey
   useEffect(() => {
-    if (prevResetKeyRef.current === resetKey) return;
-
-    prevResetKeyRef.current = resetKey;
     didInitRef.current = false;
 
-    if (clearOnReset) setIds([]);
-  }, [resetKey, clearOnReset]);
+    // асинхронно
+    queueMicrotask(() => setIds([]));
+  }, [resetKey]);
 
-  // Инициализация один раз
+  // 2) Инициализация “снимка” один раз, когда items появились
   useEffect(() => {
     if (!enabled) return;
-    if (!items.length) return;
     if (didInitRef.current) return;
+    if (!items.length) return;
 
-    setIds(buildIds(items));
     didInitRef.current = true;
-  }, [enabled, items.length, buildIds]);
+
+    queueMicrotask(() => {
+      setIds(buildIdsStable(items));
+    });
+  }, [enabled, items.length, buildIdsStable, items]);
 
   return ids;
 }

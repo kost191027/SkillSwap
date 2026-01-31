@@ -1,37 +1,147 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj, Decorator } from '@storybook/react';
 import UserSkills from './UserSkills';
-import React from 'react';
+import { MemoryRouter } from 'react-router-dom';
+import { Provider } from 'react-redux';
+import { configureStore } from '@reduxjs/toolkit';
+
+// Импорты из вашего приложения
+import { userSlice } from '../../entities/user/model/userSlice';
+import type { User, City, Skill, Subcategory } from '../../api/types';
+
+// Заглушки для отсутствующих данных
+const UNKNOWN_CITY: City = { id: -1, name: 'Неизвестный город' };
+const UNKNOWN_SKILL: Skill = {
+  id: -1,
+  subcategoryId: -1,
+  name: 'Неизвестный навык',
+  description: '',
+};
+const UNKNOWN_SUBCATEGORY: Subcategory = {
+  id: -1,
+  name: 'Неизвестная подкатегория',
+  categoryId: -1,
+};
+
+// Тип состояния auth
+type AuthState = {
+  currentUserId: number | null;
+};
+
+// Полное состояние Redux для стори
+type RootState = {
+  users: ReturnType<typeof userSlice.reducer>;
+  auth: AuthState;
+};
+
+const createMockStore = (preloadedState: Partial<RootState> = {}) => {
+  return configureStore({
+    reducer: {
+      users: userSlice.reducer,
+      auth: (state = { currentUserId: null }) => state,
+    },
+    preloadedState: {
+      users: {
+        users: [],
+        currentUser: null,
+        credentialsByEmail: {},
+        nextUserId: 51,
+        isLoading: false,
+        error: null,
+      },
+      auth: { currentUserId: null },
+      ...preloadedState,
+    },
+  });
+};
+
+const withProviders: Decorator = (Story, context) => (
+  <Provider store={createMockStore()}>
+    <MemoryRouter>
+      <Story {...context} />
+    </MemoryRouter>
+  </Provider>
+);
 
 const meta: Meta<typeof UserSkills> = {
   title: 'Widgets/UserSkills',
   component: UserSkills,
-  parameters: {
-    layout: 'fullscreen',
-  },
+  parameters: { layout: 'fullscreen' },
   tags: ['autodocs'],
+  decorators: [withProviders],
 };
 
 export default meta;
 type Story = StoryObj<typeof UserSkills>;
 
+// Стори 1: С навыками (авторизованный пользователь)
 export const Default: Story = {
   name: 'С навыками',
-  render: () => (
-    <div
-      style={{ padding: '2rem', backgroundColor: 'var(--color-background)', minHeight: '100vh' }}
-    >
-      <UserSkills />
-    </div>
-  ),
+  render: () => {
+    const mockUser: User = {
+      id: 1,
+      avatarUrl: 'https://via.placeholder.com/150/336699/FFFFFF?text=User+Avatar',
+      name: 'Анна Иванова',
+      location: UNKNOWN_CITY,
+      dateOfBirth: '1990-01-01',
+      gender: 'female',
+      email: 'anna@example.com',
+      password: 'secret',
+      about: 'Люблю учить и учиться!',
+      liked: 3,
+      likedUserIds: [2, 3],
+      skillCanTeach: UNKNOWN_SKILL,
+      subcategoriesWantToLearn: [UNKNOWN_SUBCATEGORY],
+      images: ['https://via.placeholder.com/150/336699/FFFFFF?text=User+Avatar'],
+    };
+
+    const store = createMockStore({
+      users: {
+        users: [mockUser],
+        currentUser: mockUser,
+        credentialsByEmail: {
+          'anna@example.com': { id: 1, email: 'anna@example.com', password: 'secret' },
+        },
+        nextUserId: 52,
+        isLoading: false,
+        error: null,
+      },
+      auth: { currentUserId: 1 },
+    });
+
+    return (
+      <Provider store={store}>
+        <div
+          style={{
+            padding: '2rem',
+            backgroundColor: 'var(--color-background)',
+            minHeight: '100vh',
+          }}
+        >
+          <UserSkills />
+        </div>
+      </Provider>
+    );
+  },
 };
 
+// Стори 2: Пустое состояние
 export const EmptyState: Story = {
   name: 'Пустое состояние',
   render: () => {
-    const EmptyUserSkills = () => {
-      const [skills] = React.useState<any[]>([]);
+    const emptyStore = createMockStore({
+      users: {
+        users: [],
+        currentUser: null,
+        credentialsByEmail: {},
+        nextUserId: 51,
+        isLoading: false,
+        error: null,
+      },
+      auth: { currentUserId: null },
+    });
 
-      return (
+    return (
+      <Provider store={emptyStore}>
         <div
           style={{
             padding: '2rem',
@@ -41,218 +151,79 @@ export const EmptyState: Story = {
             margin: '0 auto',
           }}
         >
-          <div
-            style={{
-              width: '100%',
-              padding: '2rem',
-              background: 'var(--color-card)',
-              borderRadius: '1.5rem',
-            }}
-          >
-            <header
-              style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                marginBottom: '2rem',
-              }}
-            >
-              <h2
-                style={{
-                  fontSize: '1.75rem',
-                  fontWeight: 600,
-                  color: 'var(--color-text)',
-                  margin: 0,
-                }}
-              >
-                Мои навыки
-              </h2>
-
-              <button
-                style={{
-                  padding: '0.75rem 1.5rem',
-                  background: 'var(--color-accent)',
-                  color: 'var(--color-text)',
-                  border: 'none',
-                  borderRadius: '0.75rem',
-                  cursor: 'pointer',
-                }}
-              >
-                Добавить новый навык
-              </button>
-            </header>
-
-            <div
-              style={{
-                width: '100%',
-                marginBottom: '2rem',
-              }}
-            >
-              <button
-                style={{
-                  width: '100%',
-                  padding: '1rem',
-                  background: 'var(--color-disabled)',
-                  color: 'var(--color-text)',
-                  border: 'none',
-                  borderRadius: '0.75rem',
-                  cursor: 'pointer',
-                }}
-              >
-                Добавить новый навык
-              </button>
-            </div>
-
-            <div
-              style={{
-                textAlign: 'center',
-                padding: '4rem 2rem',
-                color: 'var(--color-caption)',
-              }}
-            >
-              <div
-                style={{
-                  fontSize: '48px',
-                  marginBottom: '1rem',
-                  color: 'var(--color-caption)',
-                }}
-              ></div>
-              <h3
-                style={{
-                  margin: '1rem 0 0.5rem',
-                  color: 'var(--color-text)',
-                  fontSize: '1.5rem',
-                }}
-              >
-                Пока нет навыков
-              </h3>
-              <p
-                style={{
-                  margin: '0 auto 1.5rem',
-                  maxWidth: '400px',
-                  lineHeight: 1.5,
-                }}
-              >
-                Добавьте свои навыки, чтобы начать делиться знаниями или найти учителя
-              </p>
-              <button
-                style={{
-                  padding: '0.75rem 1.5rem',
-                  background: 'var(--color-accent)',
-                  color: 'var(--color-text)',
-                  border: 'none',
-                  borderRadius: '0.75rem',
-                  cursor: 'pointer',
-                }}
-              >
-                Добавить первый навык
-              </button>
-            </div>
-          </div>
+          <UserSkills />
         </div>
-      );
-    };
-
-    return <EmptyUserSkills />;
+      </Provider>
+    );
   },
 };
 
+// Стори 3: Много навыков
 export const ManySkills: Story = {
   name: 'Много навыков',
   render: () => {
-    const ManySkillsComponent = () => {
-      const [skills] = React.useState<any[]>([
-        {
-          id: 1,
-          title: 'Интенсив по игре на гитаре',
-          description:
-            'Научу играть ваши любимые песни на гитаре за 10 уроков. Подход для начинающих и продолжающих.',
-          type: 'teaching',
-          category: 'Музыка',
-          imageUrl:
-            'https://images.unsplash.com/photo-1511379938547-c1f69419868d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
-          tags: ['гитара', 'музыка', 'уроки', 'онлайн'],
-          createdAt: '2024-03-01',
+    const mockUsers: User[] = [
+      {
+        id: 1,
+        avatarUrl: 'https://via.placeholder.com/150/FF6347/FFFFFF?text=Guitar',
+        name: 'Иван Петров',
+        location: { id: 1, name: 'Москва' },
+        dateOfBirth: '1985-05-15',
+        gender: 'male',
+        email: 'ivan@example.com',
+        password: 'secret',
+        about: 'Гитарист-любитель, готов делиться опытом.',
+        liked: 5,
+        likedUserIds: [2],
+        skillCanTeach: {
+          id: 101,
+          subcategoryId: 1,
+          name: 'Интенсив по игре на гитаре',
+          description: 'Научу играть ваши любимые песни за 10 уроков.',
         },
-        {
-          id: 2,
-          title: 'UX/UI дизайн для начинающих',
-          description:
-            'Хочу научиться создавать интерфейсы для мобильных приложений. Ищу ментора или курс для старта.',
-          type: 'learning',
-          category: 'Дизайн',
-          tags: ['дизайн', 'ux/ui', 'figma', 'обучение'],
-          createdAt: '2024-03-10',
+        subcategoriesWantToLearn: [],
+        images: ['https://via.placeholder.com/150/FF6347/FFFFFF?text=Guitar'],
+      },
+      {
+        id: 2,
+        avatarUrl: '',
+        name: 'Мария Сидорова',
+        location: { id: 2, name: 'Санкт-Петербург' },
+        dateOfBirth: '1992-03-20',
+        gender: 'female',
+        email: 'maria@example.com',
+        password: 'secret',
+        about: 'Изучаю UX/UI, готова обмениваться знаниями.',
+        liked: 2,
+        likedUserIds: [],
+        skillCanTeach: {
+          id: 102,
+          subcategoryId: 2,
+          name: 'UX/UI дизайн для начинающих',
+          description: 'Создадим первый интерфейс вместе. Основы Figma.',
         },
-        {
-          id: 3,
-          title: 'Разговорный английский',
-          description:
-            'Помогу преодолеть языковой барьер и улучшить разговорные навыки. Индивидуальный подход к каждому ученику.',
-          type: 'teaching',
-          category: 'Языки',
-          imageUrl:
-            'https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
-          tags: ['английский', 'языки', 'разговорный', 'практика'],
-          createdAt: '2024-02-15',
-          updatedAt: '2024-03-05',
-        },
-        {
-          id: 4,
-          title: 'Кулинария: Итальянская кухня',
-          description:
-            'Научу готовить настоящую итальянскую пасту, пиццу и тирамису. Все секреты от шеф-повара.',
-          type: 'teaching',
-          category: 'Кулинария',
-          imageUrl:
-            'https://images.unsplash.com/photo-1563379926898-05f4575a45d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
-          tags: ['кулинария', 'италия', 'паста', 'пицца'],
-          createdAt: '2024-03-12',
-        },
-        {
-          id: 5,
-          title: 'Йога для начинающих',
-          description:
-            'Ищу инструктора по йоге для занятий онлайн. Хочу улучшить гибкость и снять стресс.',
-          type: 'learning',
-          category: 'Спорт',
-          tags: ['йога', 'здоровье', 'онлайн', 'медитация'],
-          createdAt: '2024-03-18',
-        },
-        {
-          id: 6,
-          title: 'Веб-разработка на React',
-          description:
-            'Помогу освоить современную фронтенд-разработку. От основ JavaScript до продвинутых паттернов React.',
-          type: 'teaching',
-          category: 'Программирование',
-          imageUrl:
-            'https://images.unsplash.com/photo-1633356122544-f134324a6cee?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
-          tags: ['react', 'javascript', 'frontend', 'программирование'],
-          createdAt: '2024-02-28',
-          updatedAt: '2024-03-15',
-        },
-        {
-          id: 7,
-          title: 'Фотография для начинающих',
-          description: 'Научу основам композиции, работы со светом и обработке фотографий.',
-          type: 'teaching',
-          category: 'Фотография',
-          tags: ['фотография', 'композиция', 'свет', 'обработка'],
-          createdAt: '2024-03-20',
-        },
-        {
-          id: 8,
-          title: 'Испанский язык',
-          description: 'Хочу выучить испанский для путешествий по Латинской Америке.',
-          type: 'learning',
-          category: 'Языки',
-          tags: ['испанский', 'языки', 'путешествия'],
-          createdAt: '2024-03-22',
-        },
-      ]);
+        subcategoriesWantToLearn: [],
+        images: [],
+      },
+    ];
 
-      return (
+    const store = createMockStore({
+      users: {
+        users: mockUsers,
+        currentUser: mockUsers[0],
+        credentialsByEmail: {
+          'ivan@example.com': { id: 1, email: 'ivan@example.com', password: 'secret' },
+          'maria@example.com': { id: 2, email: 'maria@example.com', password: 'secret' },
+        },
+        nextUserId: 53,
+        isLoading: false,
+        error: null,
+      },
+      auth: { currentUserId: 1 },
+    });
+
+    return (
+      <Provider store={store}>
         <div
           style={{
             padding: '2rem',
@@ -260,244 +231,9 @@ export const ManySkills: Story = {
             minHeight: '100vh',
           }}
         >
-          <div
-            style={{
-              width: '100%',
-              maxWidth: '1200px',
-              margin: '0 auto',
-              padding: '2rem',
-              background: 'var(--color-card)',
-              borderRadius: '1.5rem',
-            }}
-          >
-            <header
-              style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                marginBottom: '2rem',
-              }}
-            >
-              <h2
-                style={{
-                  fontSize: '1.75rem',
-                  fontWeight: 600,
-                  color: 'var(--color-text)',
-                  margin: 0,
-                }}
-              >
-                Мои навыки
-              </h2>
-
-              <button
-                style={{
-                  padding: '0.75rem 1.5rem',
-                  background: 'var(--color-accent)',
-                  color: 'var(--color-text)',
-                  border: 'none',
-                  borderRadius: '0.75rem',
-                  cursor: 'pointer',
-                }}
-              >
-                Добавить новый навык
-              </button>
-            </header>
-
-            <div
-              style={{
-                width: '100%',
-                marginBottom: '2rem',
-              }}
-            >
-              <button
-                style={{
-                  width: '100%',
-                  padding: '1rem',
-                  background: 'var(--color-disabled)',
-                  color: 'var(--color-text)',
-                  border: 'none',
-                  borderRadius: '0.75rem',
-                  cursor: 'pointer',
-                }}
-              >
-                Добавить новый навык
-              </button>
-            </div>
-
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))',
-                gap: '1.5rem',
-              }}
-            >
-              {skills.map((skill) => (
-                <div
-                  key={skill.id}
-                  style={{
-                    background: 'var(--color-background)',
-                    borderRadius: '1rem',
-                    padding: '1.5rem',
-                    border: '1px solid var(--color-border)',
-                  }}
-                >
-                  <div
-                    style={{
-                      display: 'flex',
-                      justifyContent: 'space-between',
-                      alignItems: 'flex-start',
-                      marginBottom: '1rem',
-                    }}
-                  >
-                    <div>
-                      <h3
-                        style={{
-                          fontSize: '1.25rem',
-                          fontWeight: 600,
-                          color: 'var(--color-text)',
-                          margin: '0 0 0.5rem 0',
-                        }}
-                      >
-                        {skill.title}
-                      </h3>
-                      <p
-                        style={{
-                          fontSize: '0.875rem',
-                          color: skill.type === 'teaching' ? '#10b981' : '#f59e0b',
-                          margin: 0,
-                        }}
-                      >
-                        {skill.type === 'teaching' ? 'Я обучаю' : 'Я хочу научиться'}
-                      </p>
-                    </div>
-                    <span
-                      style={{
-                        display: 'inline-block',
-                        padding: '0.25rem 0.75rem',
-                        background: 'var(--color-accent)',
-                        color: 'var(--color-text)',
-                        borderRadius: '0.5rem',
-                        fontSize: '0.875rem',
-                      }}
-                    >
-                      {skill.category}
-                    </span>
-                  </div>
-
-                  {skill.imageUrl && (
-                    <div
-                      style={{
-                        width: '100%',
-                        height: '200px',
-                        marginBottom: '1rem',
-                        borderRadius: '0.75rem',
-                        overflow: 'hidden',
-                      }}
-                    >
-                      <img
-                        src={skill.imageUrl}
-                        alt={skill.title}
-                        style={{
-                          width: '100%',
-                          height: '100%',
-                          objectFit: 'cover',
-                        }}
-                      />
-                    </div>
-                  )}
-
-                  <p
-                    style={{
-                      color: 'var(--color-text)',
-                      lineHeight: 1.5,
-                      marginBottom: '1rem',
-                      fontSize: '0.95rem',
-                    }}
-                  >
-                    {skill.description}
-                  </p>
-
-                  {skill.tags.length > 0 && (
-                    <div
-                      style={{
-                        display: 'flex',
-                        flexWrap: 'wrap',
-                        gap: '0.5rem',
-                        marginBottom: '1rem',
-                      }}
-                    >
-                      {skill.tags.map((tag: string, index: number) => (
-                        <span
-                          key={index}
-                          style={{
-                            padding: '0.25rem 0.75rem',
-                            background: 'var(--color-disabled)',
-                            borderRadius: '1rem',
-                            fontSize: '0.75rem',
-                            color: 'var(--color-caption)',
-                          }}
-                        >
-                          #{tag}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-
-                  <div
-                    style={{
-                      display: 'flex',
-                      gap: '0.5rem',
-                      paddingTop: '1rem',
-                      borderTop: '1px solid var(--color-border)',
-                    }}
-                  >
-                    <button
-                      style={{
-                        padding: '0.5rem 1rem',
-                        background: 'var(--color-accent)',
-                        color: 'var(--color-text)',
-                        border: 'none',
-                        borderRadius: '0.5rem',
-                        cursor: 'pointer',
-                        flex: 1,
-                      }}
-                    >
-                      Редактировать
-                    </button>
-                    <button
-                      style={{
-                        padding: '0.5rem 1rem',
-                        background: 'transparent',
-                        color: 'var(--color-caption)',
-                        border: '1px solid var(--color-border)',
-                        borderRadius: '0.5rem',
-                        cursor: 'pointer',
-                        flex: 1,
-                      }}
-                    >
-                      Удалить
-                    </button>
-                  </div>
-
-                  <div
-                    style={{
-                      marginTop: '1rem',
-                      fontSize: '0.75rem',
-                      color: 'var(--color-caption)',
-                    }}
-                  >
-                    Добавлен: {new Date(skill.createdAt).toLocaleDateString('ru-RU')}
-                    {skill.updatedAt &&
-                      ` • Обновлен: ${new Date(skill.updatedAt).toLocaleDateString('ru-RU')}`}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+          <UserSkills />
         </div>
-      );
-    };
-
-    return <ManySkillsComponent />;
+      </Provider>
+    );
   },
 };

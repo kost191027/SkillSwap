@@ -5,8 +5,8 @@
   padding: 32px 52px 40px 52px;
   width: 1020px;
   height: 444px;
-  background: #ffffff;
-  border: 2px solid #ffffff;
+  background: var(--color-card);
+  border: 2px solid var(--color-card);
   border-radius: 12px;
   position: relative;
 }
@@ -61,11 +61,11 @@
 .moreIcon {
   width: 24px;
   height: 24px;
-  fill: #69735d;
+  fill: var(--color-caption);
   transition: fill 0.2s ease;
 
   &:hover {
-    fill: #253017;
+    fill: var(--color-text);
   }
 }
 
@@ -105,7 +105,7 @@
   display: flex;
   align-items: center;
   letter-spacing: -0.011em;
-  color: #253017;
+  color: var(--color-text);
   margin: 0;
   padding: 0;
 }
@@ -119,7 +119,7 @@
   font-size: 12px;
   line-height: 16px;
   letter-spacing: 0.02em;
-  color: #69735d;
+  color: var(--color-caption);
   padding-bottom: 20px;
   margin-top: 4px;
   margin-bottom: 0;
@@ -142,7 +142,7 @@
   line-height: 24px;
   letter-spacing: 0.02em;
   line-height: 1.5;
-  color: #253017;
+  color: var(--color-text);
   margin: 0;
 
   overflow-y: auto;
