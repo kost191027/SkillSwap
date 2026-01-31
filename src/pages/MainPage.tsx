@@ -143,13 +143,13 @@ const MainPage = () => {
     return toCardUsers(matchedUsers);
   }, [isMatchMode, matchedUsers, toCardUsers]);
 
-  // Устанавливаем функцию загрузки порции  отфильтрованных карточек для пагинации
+  // Устанавливаем функцию загрузки порции отфильтрованных карточек для пагинации
   const getNextMatchUsers = (page: number) => {
     const start = (page - 1) * PAGE_SIZE;
     const end = start + PAGE_SIZE;
     return matchUsersAll.slice(start, end);
   };
-  
+
   // Вызываем хук с пагинацией через бесконечный скрол
   const { items: matchUsers, reset: resetMatchUsers } = useInfiniteScroll<
     User & { isLiked?: boolean; likesCount?: number }
@@ -161,8 +161,8 @@ const MainPage = () => {
   });
 
   const resetKey = `${currentUserId ?? 'guest'}:${isMatchMode ? 'match' : 'main'}`;
-  // POPULAR: фиксируем топ-10 по liked при заходе на страницу
 
+  // POPULAR: фиксируем топ-10 по liked при заходе на страницу
   const popularIds = useFrozenIds(
     allUsers,
     (items) =>
@@ -173,23 +173,17 @@ const MainPage = () => {
     { enabled: !isMatchMode, resetKey }
   );
 
+  // RECOMMENDED: фиксируем рекомендованных пользователей при заходе на страницу
   const recommendedIds = useFrozenIds(
     allUsers,
     (items) => {
-      // “снимок” likedUserIds на момент захода на страницу
+      // "снимок" likedUserIds на момент захода на страницу
       const likedSet = new Set(currentUser?.likedUserIds ?? []);
       const base = currentUserId
         ? items.filter((u) => !likedSet.has(u.id) && u.id !== currentUserId)
         : items;
 
       return base.map((u) => u.id);
-    };
-  }, [currentUserId]);
-
-  const recommendedIds = useFrozenIds(allUsers, buildRecommendedIds, {
-    enabled: !isMatchMode,
-    resetKey: `${currentUserId ?? 'guest'}:${isMatchMode ? 'match' : 'main'}`,
-  });
     },
     { enabled: !isMatchMode, resetKey }
   );
@@ -228,7 +222,7 @@ const MainPage = () => {
     return toCardUsers(snapshot);
   }, [isMatchMode, allUsers, recommendedIds, toCardUsers]);
 
-  // Устанавливаем функцию загрузки порции  рекомендованных карточек для пагинации
+  // Устанавливаем функцию загрузки порции рекомендованных карточек для пагинации
   const getNextRecommended = (page: number) => {
     const start = (page - 1) * PAGE_SIZE;
     const end = start + PAGE_SIZE;
@@ -245,7 +239,7 @@ const MainPage = () => {
     pageSize: PAGE_SIZE,
   });
 
-  // Сброс внутреннего состояния хука useInfiniteScroll при фильтрах / поиске, очень важно, иначе пагинация будет некорректно работать
+  // Сброс внутреннего состояния хука useInfiniteScroll при фильтрах / поиске
   useEffect(() => {
     resetRecommendedUsers();
     resetMatchUsers();
