@@ -31,7 +31,6 @@ export const PersonalDataContainer = () => {
   );
 
   const [cities, setCities] = React.useState<{ value: string; label: string }[]>([]);
-  const [newPassword, setNewPassword] = React.useState('');
 
   React.useEffect(() => {
     getCities().then((list) => {
@@ -75,7 +74,6 @@ export const PersonalDataContainer = () => {
     };
 
     dispatch(updateUser(updatedUserPayload));
-    setNewPassword('');
   };
 
   if (!user) return <div>Загрузка...</div>;
