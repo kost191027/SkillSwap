@@ -16,6 +16,10 @@ const AppContent = () => {
   const usersCount = useAppSelector((s) => s.users.users.length);
 
   useEffect(() => {
+    // 1. Сначала загружаем аутентификацию
+    dispatch(hydrateAuthFromStorage());
+
+    // 2. Затем загружаем остальные данные, но только один раз
     if (didInit.current) return;
     didInit.current = true;
     if (usersCount > 0) return;
@@ -27,9 +31,6 @@ const AppContent = () => {
       dispatch(fetchCities()).unwrap(),
     ])
       .then(() => dispatch(getUsersThunk()).unwrap())
-      .then(() => {
-        dispatch(hydrateAuthFromStorage());
-      })
       .catch((e) => {
         console.error('Ошибка инициализации приложения', e);
       });

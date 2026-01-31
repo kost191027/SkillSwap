@@ -12,6 +12,7 @@ export interface AuthState {
   status: AuthStatus;
   error: string | null;
   redirectTo: string | null;
+  authChecked: boolean;
 }
 
 const tokenFromStorage = localStorage.getItem(AUTH_TOKEN_KEY);
@@ -23,6 +24,7 @@ const initialState: AuthState = {
   status: 'idle',
   error: null,
   redirectTo: null,
+  authChecked: false,
 };
 
 // payload формы логина
@@ -73,7 +75,8 @@ export const authSlice = createSlice({
       state.isAuthenticated = false;
       state.status = 'idle';
       state.error = null;
-      state.redirectTo = '/login';
+      state.redirectTo = null;
+      state.authChecked = true;
     },
 
     clearRedirect: (state) => {
@@ -90,6 +93,7 @@ export const authSlice = createSlice({
 
       state.currentUserId = uid ? Number(uid) : null;
       state.isAuthenticated = Boolean(token && uid);
+      state.authChecked = true;
     },
   },
   extraReducers: (builder) => {
