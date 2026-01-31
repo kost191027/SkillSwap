@@ -4,14 +4,9 @@ import { BrowserRouter } from 'react-router-dom';
 
 type Story = StoryObj<typeof LoginPageView>;
 
-
 // Декоратор с явными типами параметров
 const withRouter: Decorator = (storyFn, context) => {
-  return (
-    <BrowserRouter>
-      {storyFn(context)}
-    </BrowserRouter>
-  );
+  return <BrowserRouter>{storyFn(context)}</BrowserRouter>;
 };
 
 const meta: Meta<typeof LoginPageView> = {

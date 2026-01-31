@@ -41,7 +41,6 @@ const meta: Meta<typeof UsersList> = {
 export default meta;
 type Story = StoryObj<typeof UsersList>;
 
-
 // 4. Моковые данные пользователей (с обязательными полями User)
 const mockUsers: (Omit<User, 'skillCanTeach' | 'subcategoriesWantToLearn'> & {
   skillCanTeach: Skill;

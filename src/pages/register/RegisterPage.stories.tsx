@@ -63,14 +63,14 @@ type Story = StoryObj<StoryProps>;
 export const Default: Story = {
   args: {
     onLogoClick: () => console.log('Logo clicked'),
-    onClose: () => console.log('Close clicked')
+    onClose: () => console.log('Close clicked'),
   },
 };
 
 export const WithSubmitHandler: Story = {
   args: {
     onLogoClick: () => console.log('Logo clicked'),
-    onClose: () => console.log('Close clicked'),    
+    onClose: () => console.log('Close clicked'),
     onSubmit: (data: RegistrationData) => {
       console.log('Данные регистрации (из Storybook):', data);
       alert(
@@ -85,6 +85,6 @@ export const WithSubmitHandler: Story = {
 export const Closed: Story = {
   args: {
     onLogoClick: () => console.log('Logo clicked'),
-    onClose: () => console.log('Close clicked')
+    onClose: () => console.log('Close clicked'),
   },
 };

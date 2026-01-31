@@ -1,14 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import Logo from './Logo';
-import { MemoryRouter } from 'react-router-dom'; 
-
+import { MemoryRouter } from 'react-router-dom';
 
 const meta: Meta<typeof Logo> = {
   title: 'components/Logo',
   component: Logo,
   decorators: [
     (Story) => (
-      <MemoryRouter>  
+      <MemoryRouter>
         <Story />
       </MemoryRouter>
     ),

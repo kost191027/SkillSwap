@@ -15,8 +15,7 @@ import {
 
 import { createRequest, selectHasPendingRequest } from '../features/requests';
 
-export interface UserWithSkill
-  extends Omit<User, 'skillCanTeach' | 'subcategoriesWantToLearn'> {
+export interface UserWithSkill extends Omit<User, 'skillCanTeach' | 'subcategoriesWantToLearn'> {
   skillCanTeach: Skill;
   location: { id: number; name: string };
   subcategoriesWantToLearn?: {
@@ -34,9 +33,7 @@ const SkillPage: React.FC = () => {
 
   const skillData = useAppSelector(selectSkillById(Number(id)));
 
-  const subcategoryInfo = useAppSelector(
-    selectSubcategoryById(skillData?.subcategoryId ?? -1)
-  );
+  const subcategoryInfo = useAppSelector(selectSubcategoryById(skillData?.subcategoryId ?? -1));
 
   const categoryInfo = useAppSelector(
     selectSubcategoryIdsByCategoryId(subcategoryInfo?.categoryId ?? -1)
@@ -49,11 +46,7 @@ const SkillPage: React.FC = () => {
 
     return allUsers.filter((user) => {
       const skillId = user.skillCanTeach?.id;
-      return (
-        skillId !== undefined &&
-        categoryInfo.includes(skillId) &&
-        skillId !== skillData.id
-      );
+      return skillId !== undefined && categoryInfo.includes(skillId) && skillId !== skillData.id;
     });
   }, [allUsers, categoryInfo, skillData]);
 
@@ -65,8 +58,7 @@ const SkillPage: React.FC = () => {
     });
   }, [allUsers, skillData]);
 
-  const isLiked =
-    authUser?.likedUserIds?.includes(ownerData?.id ?? -1) ?? false;
+  const isLiked = authUser?.likedUserIds?.includes(ownerData?.id ?? -1) ?? false;
 
   const requestSent = useAppSelector(
     selectHasPendingRequest({

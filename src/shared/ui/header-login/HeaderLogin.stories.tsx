@@ -1,14 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { HeaderLogin } from './HeaderLogin';
-import { MemoryRouter } from 'react-router-dom'; 
-
+import { MemoryRouter } from 'react-router-dom';
 
 const meta: Meta<typeof HeaderLogin> = {
   title: 'components/HeaderLogin',
   component: HeaderLogin,
   decorators: [
     (Story) => (
-      <MemoryRouter>  
+      <MemoryRouter>
         <Story />
       </MemoryRouter>
     ),

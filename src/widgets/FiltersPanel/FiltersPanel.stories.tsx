@@ -22,7 +22,7 @@ export const Default: Story = {
   args: {
     value: DEFAULT_VALUE,
     onChange: (nextValue) => {
-      console.log('Filters changed:', nextValue);      
+      console.log('Filters changed:', nextValue);
     },
   },
 };

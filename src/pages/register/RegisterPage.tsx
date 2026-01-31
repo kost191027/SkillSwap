@@ -15,10 +15,7 @@ export interface RegisterPageProps {
   onClose?: () => void;
 }
 
-const RegisterPage: React.FC<RegisterPageProps> = ({
-  onLogoClick,
-  onClose,
-}) => {
+const RegisterPage: React.FC<RegisterPageProps> = ({ onLogoClick, onClose }) => {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
 
@@ -59,7 +56,7 @@ const RegisterPage: React.FC<RegisterPageProps> = ({
           description: data.description || '',
         } as Skill,
         images: data.imagesBase64 ? [data.imagesBase64] : [],
-        subcategoriesWantToLearn: (data.wantToLearn || []).map(item => ({
+        subcategoriesWantToLearn: (data.wantToLearn || []).map((item) => ({
           id: item.subcategoryId,
           name: item.name || '',
           categoryId: item.categoryId || 0,
@@ -120,6 +117,24 @@ const RegisterPage: React.FC<RegisterPageProps> = ({
 
   const handleModalEdit = () => {
     setIsModalOpen(false);
+  };
+
+  // Обработчики для модального окна
+  const handleModalClose = () => {
+    setIsModalOpen(false);
+    navigate('/'); // Переход на главный экран
+  };
+
+  const handleModalConfirm = () => {
+    setIsModalOpen(false);
+    navigate('/'); // Переход на главный экран
+  };
+
+  const handleModalEdit = () => {
+    // Здесь можно реализовать логику редактирования
+    setIsModalOpen(false);
+    // Например, вернуться к форме регистрации
+    // navigate('/register');
   };
 
   useEffect(() => {
