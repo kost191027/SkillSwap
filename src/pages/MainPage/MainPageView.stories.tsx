@@ -125,7 +125,6 @@ const meta: Meta<typeof MainPageView> = {
 export default meta;
 type Story = StoryObj<typeof MainPageView>;
 
-
 // Базовый стори (не авторизован)
 export const Default: Story = {
   args: {
@@ -137,13 +136,12 @@ export const Default: Story = {
     isMatchMode: false,
     matchUsers: [],
     filters: {
-      skillType: 'all',           // явно задаём
-      gender: 'all',             // явно задаём
-      selectedSkills: [],         // пустой массив
-      selectedCities: [],        // пустой массив
+      skillType: 'all', // явно задаём
+      gender: 'all', // явно задаём
+      selectedSkills: [], // пустой массив
+      selectedCities: [], // пустой массив
     },
     onFiltersChange: (v) => console.log('Filters changed:', v),
     onLikeClick: (userId: number) => console.log(`Лайк пользователю ${userId}`),
   },
 };
-

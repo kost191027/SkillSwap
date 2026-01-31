@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import NavMenu from './NavMenu';
-import { MemoryRouter } from 'react-router-dom'; 
-
+import { MemoryRouter } from 'react-router-dom';
 
 const meta: Meta<typeof NavMenu> = {
   title: 'Components/NavMenu',
@@ -9,7 +8,7 @@ const meta: Meta<typeof NavMenu> = {
   tags: ['autodocs'],
   decorators: [
     (Story) => (
-      <MemoryRouter>  
+      <MemoryRouter>
         <div style={{ padding: '20px', maxWidth: '800px' }}>
           <Story />
         </div>

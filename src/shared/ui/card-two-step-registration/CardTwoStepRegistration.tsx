@@ -64,8 +64,7 @@ const CardTwoStepRegistration: React.FC<CardTwoStepRegistrationProps> = ({
   // Состояние: выбранные категории навыков (хранятся как — id категорий)
   // Инициализируется из переданных данных (data.wantToLearn)
   const [selectedCategories, setSelectedCategories] = useState<number[]>(() => {
-    const categories = (data.wantToLearn || [])
-      .map(skill => skill.categoryId);
+    const categories = (data.wantToLearn || []).map((skill) => skill.categoryId);
     return Array.from(new Set(categories));
   });
 
@@ -77,8 +76,8 @@ const CardTwoStepRegistration: React.FC<CardTwoStepRegistrationProps> = ({
 
     // Иначе берём подкатегории только из выбранных категорий
     const validSubcategories = (data.wantToLearn || [])
-      .filter(skill => selectedCategories.includes(skill.categoryId))
-      .map(skill => skill.subcategoryId);
+      .filter((skill) => selectedCategories.includes(skill.categoryId))
+      .map((skill) => skill.subcategoryId);
 
     return Array.from(new Set(validSubcategories));
   });
@@ -127,10 +126,10 @@ const CardTwoStepRegistration: React.FC<CardTwoStepRegistrationProps> = ({
    * @param value - выбранное значение из Dropdown
    */
   const handleCityChange = (value: string, id: number) => {
-    onChange({ 
+    onChange({
       ...data,
       city: value,
-      idCity: id
+      idCity: id,
     });
   };
 
@@ -143,13 +142,14 @@ const CardTwoStepRegistration: React.FC<CardTwoStepRegistrationProps> = ({
    */
   const handleCategoryChange = (ids: number[]) => {
     setSelectedCategories(ids);
-    
+
     // При смене категорий обнуляем подкатегории
     setSelectedSubcategories([]);
 
     // Фильтруем навыки: оставляем только из выбранных категорий
-    const filteredSkills = (data.wantToLearn || [])
-      .filter(skill => ids.includes(skill.categoryId));
+    const filteredSkills = (data.wantToLearn || []).filter((skill) =>
+      ids.includes(skill.categoryId)
+    );
 
     onChange({ ...data, wantToLearn: filteredSkills });
   };
@@ -173,7 +173,7 @@ const CardTwoStepRegistration: React.FC<CardTwoStepRegistrationProps> = ({
     if (selectedCategories.length === 0) {
       onChange({ ...data, wantToLearn: [] });
       return;
-      }
+    }
 
     // Для каждой выбранной подкатегории находим её категорию
     const newSkills: SkillSelection[] = subcategoryIds.map((subcatId) => {
@@ -188,7 +188,7 @@ const CardTwoStepRegistration: React.FC<CardTwoStepRegistrationProps> = ({
     });
 
     onChange({ ...data, wantToLearn: newSkills });
-};
+  };
 
   /**
    * Рендеринг компонента
@@ -243,7 +243,7 @@ const CardTwoStepRegistration: React.FC<CardTwoStepRegistrationProps> = ({
         {/* Поле выбора пола */}
         <div className={styles.inputGroup}>
           <Dropdown
-            label='Пол'            
+            label='Пол'
             value={data.gender || ''}
             onChange={handleGenderChange}
             onBlur={() => onBlur?.('gender')}
@@ -257,13 +257,13 @@ const CardTwoStepRegistration: React.FC<CardTwoStepRegistrationProps> = ({
       {/* Поле выбора города проживания */}
       <div className={styles.inputGroup}>
         <Dropdown
-          label="Город"
-          placeholder="Не указан"
+          label='Город'
+          placeholder='Не указан'
           value={data.city || ''}
           onChange={(value) => handleCityChange(value, 0)}
           onBlur={() => onBlur?.('city')}
           error={errors?.city}
-          optionsFromJSON="city"
+          optionsFromJSON='city'
         />
       </div>
 
@@ -271,29 +271,23 @@ const CardTwoStepRegistration: React.FC<CardTwoStepRegistrationProps> = ({
       <div className={styles.skillsSection}>
         {/* Выбор категорий навыков */}
         <Multiselect
-          label="Категория навыка"
-          placeholder="Выберите категорию"
-          selectedIds={selectedCategories} 
-          onSelectionChange={handleCategoryChange} 
-          categoriesUrl="/db/category.json"
+          label='Категория навыка'
+          placeholder='Выберите категорию'
+          selectedIds={selectedCategories}
+          onSelectionChange={handleCategoryChange}
+          categoriesUrl='/db/category.json'
         />
 
         {/* Выбор подкатегорий навыков (зависит от выбранных категорий) */}
         <Multiselect
-          label="Подкатегория навыка"
+          label='Подкатегория навыка'
           placeholder={
-            selectedCategories.length > 0
-              ? "Выберите подкатегорию"
-              : "Сначала выберите категорию"
+            selectedCategories.length > 0 ? 'Выберите подкатегорию' : 'Сначала выберите категорию'
           }
-          selectedIds={selectedSubcategories} 
-          onSelectionChange={handleSubcategoryChange} 
-          subcategoriesUrl="/db/subcategories.json"
-          categoryId={
-            selectedCategories.length > 0
-              ? selectedCategories[0] 
-              : undefined
-          }
+          selectedIds={selectedSubcategories}
+          onSelectionChange={handleSubcategoryChange}
+          subcategoriesUrl='/db/subcategories.json'
+          categoryId={selectedCategories.length > 0 ? selectedCategories[0] : undefined}
           disabled={selectedCategories.length === 0}
         />
       </div>

@@ -78,10 +78,10 @@ const PersonalData: React.FC<PersonalDataProps> = ({
           </p>
           {showPasswordField && (
             <TextInput
-            label='Новый пароль'
-            value={newPassword}
-            type="password"
-            onChange={(v) => setNewPassword(v)}
+              label='Новый пароль'
+              value={newPassword}
+              type='password'
+              onChange={(v) => setNewPassword(v)}
             />
           )}
         </div>
