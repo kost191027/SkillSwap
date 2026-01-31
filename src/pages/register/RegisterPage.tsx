@@ -8,6 +8,7 @@ import styles from './RegisterPage.module.css';
 import { addUser, clearUsersError } from '../../entities/user/model';
 import type { City, Skill, Subcategory } from '../../api/types';
 import { RegistrationStep3Modal } from '../modals/RegistrationStep3Modal';
+import { loginThunk } from '../../features/auth/authSlice'; 
 
 export interface RegisterPageProps {
   onLogoClick?: () => void;
@@ -82,9 +83,36 @@ const RegisterPage: React.FC<RegisterPageProps> = ({ onLogoClick, onClose }) => 
     navigate('/'); // Переход на главный экран
   };
 
-  const handleModalConfirm = () => {
+  const handleModalConfirm = async () => {
     setIsModalOpen(false);
-    navigate('/'); // Переход на главный экран
+
+    if (!registrationData) {
+      console.error('Нет данных регистрации');
+      navigate('/');
+      return;
+    }
+
+    const email = registrationData.email;
+    const password = registrationData.password;
+
+    if (!email || !password) {
+      console.error('Недостаточно данных для авторизации');
+      navigate('/login');
+      return;
+    }
+
+    try {
+      const result = await dispatch(loginThunk({
+        email,
+        password,
+        redirectTo: '/'
+      })).unwrap();
+
+      navigate(result.redirectTo);
+    } catch (error) {
+      console.error('Ошибка авторизации:', error);
+      navigate('/login');
+    }
   };
 
   const handleModalEdit = () => {
@@ -109,8 +137,11 @@ const RegisterPage: React.FC<RegisterPageProps> = ({ onLogoClick, onClose }) => 
           onSubmit={handleRegistrationSubmit}
         />
       </div>
-      {error && <div className={styles.errorMessage}>Ошибка: {error}</div>}
-      {/* Модальное окно */}
+      {error && (
+        <div className={styles.errorMessage}>
+          Ошибка: {error}
+        </div>
+      )}
       <RegistrationStep3Modal
         isOpen={isModalOpen}
         onClose={handleModalClose}
