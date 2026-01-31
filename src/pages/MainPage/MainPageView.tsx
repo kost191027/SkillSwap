@@ -30,15 +30,12 @@ interface MainPageViewProps {
   isLoading?: boolean;
   error?: string;
 
-  // ✅ режим "подходящие предложения"
   isMatchMode: boolean;
   matchUsers: (User & UserCardProps)[];
 
-  // ✅ фильтры
   filters: FiltersValue;
   onFiltersChange: (v: FiltersValue) => void;
 
-  // ✅ лайки
   onLikeClick?: (userId: number) => void;
 
   //для пагинации
@@ -81,7 +78,7 @@ export const MainPageView: React.FC<MainPageViewProps> = ({
           <FiltersPanel value={filters} onChange={onFiltersChange} />
         </aside>
 
-        <div className={styles.usersListContainer} >
+        <div className={styles.usersListContainer}>
           {/* можно показать loader/error здесь */}
           {isLoading && <div>Загрузка...</div>}
           {error && <div>{error}</div>}
