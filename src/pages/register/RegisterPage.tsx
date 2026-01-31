@@ -116,21 +116,6 @@ const RegisterPage: React.FC<RegisterPageProps> = ({ onLogoClick, onClose }) => 
   };
 
   const handleModalEdit = () => {
-    setIsModalOpen(false);
-  };
-
-  // Обработчики для модального окна
-  const handleModalClose = () => {
-    setIsModalOpen(false);
-    navigate('/'); // Переход на главный экран
-  };
-
-  const handleModalConfirm = () => {
-    setIsModalOpen(false);
-    navigate('/'); // Переход на главный экран
-  };
-
-  const handleModalEdit = () => {
     // Здесь можно реализовать логику редактирования
     setIsModalOpen(false);
     // Например, вернуться к форме регистрации
