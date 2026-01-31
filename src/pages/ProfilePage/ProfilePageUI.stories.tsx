@@ -4,7 +4,6 @@ import { MemoryRouter, Routes, Route } from 'react-router-dom';
 import { Provider } from 'react-redux';
 import { configureStore } from '@reduxjs/toolkit';
 
-
 import { ProfilePageUI } from './ProfilePageUI';
 import Profile from '../../widgets/Profile';
 import { PersonalData } from '../../widgets/PersonalData';

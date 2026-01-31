@@ -110,7 +110,13 @@ export const Default: Story = {
 
     return (
       <Provider store={store}>
-        <div style={{ padding: '2rem', backgroundColor: 'var(--color-background)', minHeight: '100vh' }}>
+        <div
+          style={{
+            padding: '2rem',
+            backgroundColor: 'var(--color-background)',
+            minHeight: '100vh',
+          }}
+        >
           <UserSkills />
         </div>
       </Provider>
@@ -218,7 +224,13 @@ export const ManySkills: Story = {
 
     return (
       <Provider store={store}>
-        <div style={{ padding: '2rem', backgroundColor: 'var(--color-background)', minHeight: '100vh' }}>
+        <div
+          style={{
+            padding: '2rem',
+            backgroundColor: 'var(--color-background)',
+            minHeight: '100vh',
+          }}
+        >
           <UserSkills />
         </div>
       </Provider>

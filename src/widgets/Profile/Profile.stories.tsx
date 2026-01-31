@@ -23,7 +23,7 @@ const mockUserData: User = {
   about: 'Frontend разработчик с 5-летним стажем.',
   age: '33',
   liked: 10,
-  skillCanTeach: { 
+  skillCanTeach: {
     id: 1,
     name: 'React',
     description: '',
@@ -93,10 +93,7 @@ const meta: Meta<typeof Profile> = {
               }
             >
               <Route path='personal' element={<PersonalData />} />
-              <Route
-                path='requests'
-                element={<UserRequests items={mockRequestItems} />}
-              />
+              <Route path='requests' element={<UserRequests items={mockRequestItems} />} />
               <Route path='exchanges' element={<UserExchanges />} />
               <Route
                 path='favorites'

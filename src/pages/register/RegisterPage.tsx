@@ -14,10 +14,7 @@ export interface RegisterPageProps {
   onClose?: () => void;
 }
 
-const RegisterPage: React.FC<RegisterPageProps> = ({
-  onLogoClick,
-  onClose,
-}) => {
+const RegisterPage: React.FC<RegisterPageProps> = ({ onLogoClick, onClose }) => {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
 
@@ -58,7 +55,7 @@ const RegisterPage: React.FC<RegisterPageProps> = ({
           description: data.description || '',
         } as Skill,
         images: data.imagesBase64 ? [data.imagesBase64] : [],
-        subcategoriesWantToLearn: (data.wantToLearn || []).map(item => ({
+        subcategoriesWantToLearn: (data.wantToLearn || []).map((item) => ({
           id: item.subcategoryId,
           name: item.name || '',
           categoryId: item.categoryId || 0,
@@ -112,11 +109,7 @@ const RegisterPage: React.FC<RegisterPageProps> = ({
           onSubmit={handleRegistrationSubmit}
         />
       </div>
-      {error && (
-        <div className={styles.errorMessage}>
-          Ошибка: {error}
-        </div>
-      )}
+      {error && <div className={styles.errorMessage}>Ошибка: {error}</div>}
       {/* Модальное окно */}
       <RegistrationStep3Modal
         isOpen={isModalOpen}

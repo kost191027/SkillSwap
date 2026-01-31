@@ -5,7 +5,6 @@ import { configureStore } from '@reduxjs/toolkit';
 import { SkillPageUI } from './SkillPageUI';
 import type { User } from '../../api/types';
 
-
 // Моковые данные для Storybook (остаются без изменений)
 const mockSkill = {
   id: 1,

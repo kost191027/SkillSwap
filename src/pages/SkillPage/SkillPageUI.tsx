@@ -96,20 +96,16 @@ export const SkillPageUI: React.FC<SkillPageUIProps> = ({
               avatarUrl: user.avatarUrl,
               name: user.name,
               location:
-                typeof user.location === 'string'
-                  ? { id: 0, name: user.location }
-                  : user.location,
+                typeof user.location === 'string' ? { id: 0, name: user.location } : user.location,
               dateOfBirth: user.dateOfBirth,
               gender: user.gender,
               about: user.about,
               greeting: user.greeting || user.about,
               skillCanTeach: user.skillCanTeach as Skill,
-              subcategoriesWantToLearn: (user.subcategoriesWantToLearn ?? []).map(
-                (subcat) => ({
-                  id: subcat.id,
-                  name: subcat.name,
-                })
-              ),
+              subcategoriesWantToLearn: (user.subcategoriesWantToLearn ?? []).map((subcat) => ({
+                id: subcat.id,
+                name: subcat.name,
+              })),
             }))}
             onUserClick={onUserClick}
           />

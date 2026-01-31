@@ -65,8 +65,7 @@ type RootState = {
 const store = configureStore({
   reducer: { user: userReducer },
   preloadedState: mockInitialState as RootState,
-  middleware: (getDefault) =>
-    getDefault({ thunk: false, serializableCheck: false }),
+  middleware: (getDefault) => getDefault({ thunk: false, serializableCheck: false }),
 });
 
 // 6. Обёртка: ждёт загрузки currentUser
@@ -129,13 +128,7 @@ type Story = StoryObj<typeof Error404PageUI>;
 // 8. Вспомогательный компонент: управляет searchValue
 const ControlledError404PageUI = (args: Error404PageUIProps) => {
   const [searchValue, setSearchValue] = useState(args.searchValue || '');
-  return (
-    <Error404PageUI
-      {...args}
-      searchValue={searchValue}
-      onSearchChange={setSearchValue}
-    />
-  );
+  return <Error404PageUI {...args} searchValue={searchValue} onSearchChange={setSearchValue} />;
 };
 
 // 9. Истории
