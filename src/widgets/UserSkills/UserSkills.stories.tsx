@@ -84,7 +84,7 @@ type Story = StoryObj<typeof UserSkills>;
 
 // Стори 1: С навыками (авторизованный пользователь)
 export const Default: Story = {
-  name: 'С навыками',
+  name: 'С навыком',
   render: () => {
     const mockUser: User = {
       id: 1,
@@ -184,105 +184,7 @@ export const EmptyState: Story = {
   },
 };
 
-// Стори 3: Много навыков (несколько пользователей в системе)
-export const ManySkills: Story = {
-  name: 'Много навыков',
-  render: () => {
-    const mockUsers: User[] = [
-      {
-        id: 1,
-        avatarUrl: 'https://via.placeholder.com/150/FF6347/FFFFFF?text=Guitar',
-        name: 'Иван Петров',
-        location: { id: 1, name: 'Москва' },
-        dateOfBirth: '1985-05-15',
-        gender: 'male',
-        email: 'ivan@example.com',
-        password: 'secret',
-        about: 'Гитарист-любитель, готов делиться опытом.',
-        liked: 5,
-        likedUserIds: [2],
-        skillCanTeach: {
-          id: 101,
-          subcategoryId: 1,
-          name: 'Интенсив по игре на гитаре',
-          description: 'Научу играть ваши любимые песни за 10 уроков.',
-          category: {
-            id: 2,
-            name: 'Музыка',
-          },
-          subcategory: {
-            id: 1,
-            name: 'Гитара',
-            categoryId: 2,
-          },
-        },
-        subcategoriesWantToLearn: [],
-        images: ['https://via.placeholder.com/600x400/FF6347/FFFFFF?text=Guitar+Lessons'],
-      },
-      {
-        id: 2,
-        avatarUrl: '',
-        name: 'Мария Сидорова',
-        location: { id: 2, name: 'Санкт-Петербург' },
-        dateOfBirth: '1992-03-20',
-        gender: 'female',
-        email: 'maria@example.com',
-        password: 'secret',
-        about: 'Изучаю UX/UI, готова обмениваться знаниями.',
-        liked: 2,
-        likedUserIds: [],
-        skillCanTeach: {
-          id: 102,
-          subcategoryId: 2,
-          name: 'UX/UI дизайн для начинающих',
-          description: 'Создадим первый интерфейс вместе. Основы Figma.',
-          category: {
-            id: 3,
-            name: 'Дизайн',
-          },
-          subcategory: {
-            id: 2,
-            name: 'UX/UI',
-            categoryId: 3,
-          },
-        },
-        subcategoriesWantToLearn: [],
-        images: [],
-      },
-    ];
-
-    const store = createMockStore({
-      users: {
-        users: mockUsers,
-        currentUser: mockUsers[0],
-        credentialsByEmail: {
-          'ivan@example.com': { id: 1, email: 'ivan@example.com', password: 'secret' },
-          'maria@example.com': { id: 2, email: 'maria@example.com', password: 'secret' },
-        },
-        nextUserId: 53,
-        isLoading: false,
-        error: null,
-      },
-      auth: { currentUserId: 1 },
-    });
-
-    return (
-      <Provider store={store}>
-        <div
-          style={{
-            padding: '2rem',
-            backgroundColor: 'var(--color-background)',
-            minHeight: '100vh',
-          }}
-        >
-          <UserSkills />
-        </div>
-      </Provider>
-    );
-  },
-};
-
-// Стори 4: Неавторизованный пользователь
+// Стори 3: Неавторизованный пользователь
 export const Unauthorized: Story = {
   name: 'Неавторизованный пользователь',
   render: () => {
