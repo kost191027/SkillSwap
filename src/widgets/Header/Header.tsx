@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Logo } from '../../shared/ui/logo';
 import { NavMenu } from '../../shared/ui/nav-menu';
 import { Search } from '../../shared/ui/search';
@@ -41,9 +41,11 @@ const Header: React.FC<HeaderProps> = ({
   const userName = user?.name ?? 'Профиль';
   const [isMenuOpen, setIsMenuOpen] = React.useState(false);
   const dispatch = useAppDispatch();
+  const navigate = useNavigate();
 
   const handleLogout = () => {
     dispatch(logout());
+    navigate('/');
     setIsMenuOpen(false);
   };
 
