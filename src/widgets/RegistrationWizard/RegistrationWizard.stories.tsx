@@ -16,7 +16,9 @@ const meta: Meta<typeof RegistrationWizard> = {
   },
   decorators: [
     (Story) => (
-      <MemoryRouter> {/* Обёртываем стори в роутер */}
+      <MemoryRouter>
+        {' '}
+        {/* Обёртываем стори в роутер */}
         <Story />
       </MemoryRouter>
     ),

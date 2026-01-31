@@ -56,7 +56,7 @@ export function useFrozenIds<T>(
     queueMicrotask(() => {
       setIds(buildIdsStable(items));
     });
-  }, [enabled, items.length, buildIdsStable]);
+  }, [enabled, items.length, buildIdsStable, items]);
 
   return ids;
 }

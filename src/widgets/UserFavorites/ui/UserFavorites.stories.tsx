@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Provider } from 'react-redux';          // Импортируем Provider
+import { Provider } from 'react-redux'; // Импортируем Provider
 import { configureStore } from '@reduxjs/toolkit'; // Для создания mock-store
 import UserFavorites from './UserFavorites';
 import type { User } from '../../../api/types';
@@ -65,7 +65,9 @@ const meta: Meta<typeof UserFavorites> = {
   tags: ['autodocs'],
   decorators: [
     (Story) => (
-      <Provider store={mockStore}> {/* Обёртываем стори в Provider */}
+      <Provider store={mockStore}>
+        {' '}
+        {/* Обёртываем стори в Provider */}
         <Story />
       </Provider>
     ),
@@ -79,7 +81,6 @@ type Story = StoryObj<typeof UserFavorites>;
 const InteractiveFavorites = () => {
   const [users, setUsers] = useState(mockUsers);
   const [showTooltip, setShowTooltip] = useState(false);
-
 
   const handleRemove = (id: number) => {
     setUsers((prev) => prev.filter((u) => u.id !== id));
