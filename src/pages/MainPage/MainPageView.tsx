@@ -40,6 +40,10 @@ interface MainPageViewProps {
 
   // ✅ лайки
   onLikeClick?: (userId: number) => void;
+
+  //для пагинации
+  containerRef: React.RefObject<HTMLDivElement | null>;
+  loadMoreRef: React.RefObject<HTMLDivElement | null>;
 }
 
 export const MainPageView: React.FC<MainPageViewProps> = ({
@@ -60,6 +64,8 @@ export const MainPageView: React.FC<MainPageViewProps> = ({
   filters,
   onFiltersChange,
   onLikeClick,
+  containerRef,
+  loadMoreRef,
 }) => {
   const navigate = useNavigate();
   const handleUserClick = (userId: number) => {
@@ -70,12 +76,12 @@ export const MainPageView: React.FC<MainPageViewProps> = ({
   return (
     <div className={styles.page}>
       <Header isAuth={isAuth} searchValue={searchValue} onSearchChange={onSearchChange} />
-      <div className={styles.mainContainer}>
+      <div className={styles.mainContainer} ref={containerRef}>
         <aside className={styles.sidebar}>
           <FiltersPanel value={filters} onChange={onFiltersChange} />
         </aside>
 
-        <div className={styles.usersListContainer}>
+        <div className={styles.usersListContainer} >
           {/* можно показать loader/error здесь */}
           {isLoading && <div>Загрузка...</div>}
           {error && <div>{error}</div>}
@@ -126,6 +132,8 @@ export const MainPageView: React.FC<MainPageViewProps> = ({
               {/*<UsersList title='Подходящие предложения' mode='likes' users={popularUsers} />*/}
             </>
           )}
+          {/* sentinel для IntersectionObserver */}
+          <div ref={loadMoreRef} style={{ height: 1 }} />
         </div>
       </div>
 

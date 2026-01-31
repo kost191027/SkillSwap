@@ -1,13 +1,13 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { MainPageView } from './MainPage/MainPageView';
 import { useAppDispatch, useAppSelector } from '../app/providers/store';
 import { toggleLike } from '../entities/user/model/userSlice';
-
 import { selectIsAuthenticated, selectCurrentUserId } from '../features/auth/index';
 import { normalizeGender } from '../shared/helpers/normalizeGender';
 import type { User } from '../api/types';
 import { useFrozenIds } from '../shared/lib/hooks/useFrozenIds';
+import { useInfiniteScroll } from '../shared/lib/hooks/useInfiniteScroll';
 
 type SkillType = 'all' | 'learn' | 'teach';
 type Gender = 'all' | 'male' | 'female';
@@ -30,6 +30,10 @@ const defaultFilters: FiltersValue = {
 
 const MainPage = () => {
   const dispatch = useAppDispatch();
+  const PAGE_SIZE = 6; // количество карточек в порции загрузки
+  // создаем ссылки, которые передадим в MainPageView для бесконечного скрола
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const loadMoreRef = useRef<HTMLDivElement | null>(null);
 
   // UI state
   const [searchValue, setSearchValue] = useState('');
@@ -134,10 +138,27 @@ const MainPage = () => {
       }));
   }, [currentUser]);
 
-  const matchUsers = useMemo(() => {
+  const matchUsersAll = useMemo(() => {
     if (!isMatchMode) return [];
     return toCardUsers(matchedUsers);
   }, [isMatchMode, matchedUsers, toCardUsers]);
+
+  // Устанавливаем функцию загрузки порции  отфильтрованных карточек для пагинации
+  const getNextMatchUsers = (page: number) => {
+    const start = (page - 1) * PAGE_SIZE;
+    const end = start + PAGE_SIZE;
+    return matchUsersAll.slice(start, end);
+  };
+  
+  // Вызываем хук с пагинацией через бесконечный скрол
+  const { items: matchUsers, reset: resetMatchUsers } = useInfiniteScroll<
+    User & { isLiked?: boolean; likesCount?: number }
+  >({
+    containerRef,
+    loadMoreRef,
+    loadData: getNextMatchUsers,
+    pageSize: PAGE_SIZE,
+  });
 
   // POPULAR: фиксируем топ-10 по liked при заходе на страницу
   const popularIds = useFrozenIds(
@@ -167,14 +188,10 @@ const MainPage = () => {
     };
   }, [currentUserId]);
 
-  const recommendedIds = useFrozenIds(
-    allUsers,
-    buildRecommendedIds,
-    {
-      enabled: !isMatchMode,
-      resetKey: `${currentUserId ?? 'guest'}:${isMatchMode ? 'match' : 'main'}`,
-    }
-  );
+  const recommendedIds = useFrozenIds(allUsers, buildRecommendedIds, {
+    enabled: !isMatchMode,
+    resetKey: `${currentUserId ?? 'guest'}:${isMatchMode ? 'match' : 'main'}`,
+  });
 
   // обычные секции (когда нет поиска/фильтров)
   const popularUsers = useMemo(() => {
@@ -201,7 +218,7 @@ const MainPage = () => {
     );
   }, [isMatchMode, allUsers, toCardUsers]);
 
-  const recommendedUsers = useMemo(() => {
+  const recommendedUsersAll = useMemo(() => {
     if (isMatchMode) return [];
 
     const byId = new Map(allUsers.map((u) => [u.id, u]));
@@ -209,6 +226,29 @@ const MainPage = () => {
 
     return toCardUsers(snapshot);
   }, [isMatchMode, allUsers, recommendedIds, toCardUsers]);
+
+  // Устанавливаем функцию загрузки порции  рекомендованных карточек для пагинации
+  const getNextRecommended = (page: number) => {
+    const start = (page - 1) * PAGE_SIZE;
+    const end = start + PAGE_SIZE;
+    return recommendedUsersAll.slice(start, end);
+  };
+
+  // Вызываем хук с пагинацией через бесконечный скрол
+  const { items: recommendedUsers, reset: resetRecommendedUsers } = useInfiniteScroll<
+    User & { isLiked?: boolean; likesCount?: number }
+  >({
+    containerRef,
+    loadMoreRef,
+    loadData: getNextRecommended,
+    pageSize: PAGE_SIZE,
+  });
+
+  // Сброс внутреннего состояния хука useInfiniteScroll при фильтрах / поиске, очень важно, иначе пагинация будет некорректно работать
+  useEffect(() => {
+    resetRecommendedUsers();
+    resetMatchUsers();
+  }, [filters, searchValue, resetMatchUsers, resetRecommendedUsers]);
 
   // лайки
   const handleLikeClick = (targetUserId: number) => {
@@ -239,6 +279,8 @@ const MainPage = () => {
         isLoading={isLoading}
         error={error ?? undefined}
         onLikeClick={handleLikeClick}
+        containerRef={containerRef}
+        loadMoreRef={loadMoreRef}
       />
     </>
   );
