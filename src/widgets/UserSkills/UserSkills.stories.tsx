@@ -6,21 +6,30 @@ import { configureStore } from '@reduxjs/toolkit';
 
 // Импорты из вашего приложения
 import { userSlice } from '../../entities/user/model/userSlice';
-import type { User, City, Skill, Subcategory } from '../../api/types';
+import type { User, City, Skill, Subcategory, Category } from '../../api/types';
 
-// Заглушки для отсутствующих данных
+// Создаем полноценные моковые данные
+const MOCK_CATEGORY: Category = {
+  id: 1,
+  name: 'Программирование',
+};
+
+const MOCK_SUBCATEGORY: Subcategory = {
+  id: 1,
+  name: 'JavaScript',
+  categoryId: 1,
+};
+
+const MOCK_SKILL: Skill = {
+  id: 101,
+  subcategoryId: 1,
+  name: 'Интенсив по JavaScript',
+  description: 'Научу основам JavaScript и современным фреймворкам.',
+  category: MOCK_CATEGORY,
+  subcategory: MOCK_SUBCATEGORY,
+};
+
 const UNKNOWN_CITY: City = { id: -1, name: 'Неизвестный город' };
-const UNKNOWN_SKILL: Skill = {
-  id: -1,
-  subcategoryId: -1,
-  name: 'Неизвестный навык',
-  description: '',
-};
-const UNKNOWN_SUBCATEGORY: Subcategory = {
-  id: -1,
-  name: 'Неизвестная подкатегория',
-  categoryId: -1,
-};
 
 // Тип состояния auth
 type AuthState = {
@@ -89,9 +98,9 @@ export const Default: Story = {
       about: 'Люблю учить и учиться!',
       liked: 3,
       likedUserIds: [2, 3],
-      skillCanTeach: UNKNOWN_SKILL,
-      subcategoriesWantToLearn: [UNKNOWN_SUBCATEGORY],
-      images: ['https://via.placeholder.com/150/336699/FFFFFF?text=User+Avatar'],
+      skillCanTeach: MOCK_SKILL,
+      subcategoriesWantToLearn: [MOCK_SUBCATEGORY],
+      images: ['https://via.placeholder.com/600x400/336699/FFFFFF?text=JavaScript+Skills'],
     };
 
     const store = createMockStore({
@@ -128,27 +137,44 @@ export const Default: Story = {
 export const EmptyState: Story = {
   name: 'Пустое состояние',
   render: () => {
-    const emptyStore = createMockStore({
+    const mockUserWithoutSkill: User = {
+      id: 1,
+      avatarUrl: 'https://via.placeholder.com/150/336699/FFFFFF?text=User+Avatar',
+      name: 'Анна Иванова',
+      location: UNKNOWN_CITY,
+      dateOfBirth: '1990-01-01',
+      gender: 'female',
+      email: 'anna@example.com',
+      password: 'secret',
+      about: 'Люблю учить и учиться!',
+      liked: 3,
+      likedUserIds: [2, 3],
+      skillCanTeach: undefined, // Нет навыка
+      subcategoriesWantToLearn: [MOCK_SUBCATEGORY],
+      images: [],
+    };
+
+    const store = createMockStore({
       users: {
-        users: [],
-        currentUser: null,
-        credentialsByEmail: {},
-        nextUserId: 51,
+        users: [mockUserWithoutSkill],
+        currentUser: mockUserWithoutSkill,
+        credentialsByEmail: {
+          'anna@example.com': { id: 1, email: 'anna@example.com', password: 'secret' },
+        },
+        nextUserId: 52,
         isLoading: false,
         error: null,
       },
-      auth: { currentUserId: null },
+      auth: { currentUserId: 1 },
     });
 
     return (
-      <Provider store={emptyStore}>
+      <Provider store={store}>
         <div
           style={{
             padding: '2rem',
             backgroundColor: 'var(--color-background)',
             minHeight: '100vh',
-            maxWidth: '800px',
-            margin: '0 auto',
           }}
         >
           <UserSkills />
@@ -158,7 +184,7 @@ export const EmptyState: Story = {
   },
 };
 
-// Стори 3: Много навыков
+// Стори 3: Много навыков (несколько пользователей в системе)
 export const ManySkills: Story = {
   name: 'Много навыков',
   render: () => {
@@ -180,9 +206,18 @@ export const ManySkills: Story = {
           subcategoryId: 1,
           name: 'Интенсив по игре на гитаре',
           description: 'Научу играть ваши любимые песни за 10 уроков.',
+          category: {
+            id: 2,
+            name: 'Музыка',
+          },
+          subcategory: {
+            id: 1,
+            name: 'Гитара',
+            categoryId: 2,
+          },
         },
         subcategoriesWantToLearn: [],
-        images: ['https://via.placeholder.com/150/FF6347/FFFFFF?text=Guitar'],
+        images: ['https://via.placeholder.com/600x400/FF6347/FFFFFF?text=Guitar+Lessons'],
       },
       {
         id: 2,
@@ -201,6 +236,15 @@ export const ManySkills: Story = {
           subcategoryId: 2,
           name: 'UX/UI дизайн для начинающих',
           description: 'Создадим первый интерфейс вместе. Основы Figma.',
+          category: {
+            id: 3,
+            name: 'Дизайн',
+          },
+          subcategory: {
+            id: 2,
+            name: 'UX/UI',
+            categoryId: 3,
+          },
         },
         subcategoriesWantToLearn: [],
         images: [],
@@ -220,6 +264,38 @@ export const ManySkills: Story = {
         error: null,
       },
       auth: { currentUserId: 1 },
+    });
+
+    return (
+      <Provider store={store}>
+        <div
+          style={{
+            padding: '2rem',
+            backgroundColor: 'var(--color-background)',
+            minHeight: '100vh',
+          }}
+        >
+          <UserSkills />
+        </div>
+      </Provider>
+    );
+  },
+};
+
+// Стори 4: Неавторизованный пользователь
+export const Unauthorized: Story = {
+  name: 'Неавторизованный пользователь',
+  render: () => {
+    const store = createMockStore({
+      users: {
+        users: [],
+        currentUser: null,
+        credentialsByEmail: {},
+        nextUserId: 51,
+        isLoading: false,
+        error: null,
+      },
+      auth: { currentUserId: null }, // Нет текущего пользователя
     });
 
     return (
