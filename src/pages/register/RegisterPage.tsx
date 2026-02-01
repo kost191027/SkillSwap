@@ -8,7 +8,7 @@ import styles from './RegisterPage.module.css';
 import { addUser, clearUsersError } from '../../entities/user/model';
 import type { City, Skill, Subcategory } from '../../api/types';
 import { RegistrationStep3Modal } from '../modals/RegistrationStep3Modal';
-import { loginThunk } from '../../features/auth/authSlice'; 
+import { loginThunk } from '../../features/auth/authSlice';
 
 export interface RegisterPageProps {
   onLogoClick?: () => void;
@@ -102,11 +102,13 @@ const RegisterPage: React.FC<RegisterPageProps> = ({ onLogoClick, onClose }) => 
     }
 
     try {
-      const result = await dispatch(loginThunk({
-        email,
-        password,
-        redirectTo: '/'
-      })).unwrap();
+      const result = await dispatch(
+        loginThunk({
+          email,
+          password,
+          redirectTo: '/',
+        })
+      ).unwrap();
 
       navigate(result.redirectTo);
     } catch (error) {
@@ -137,11 +139,7 @@ const RegisterPage: React.FC<RegisterPageProps> = ({ onLogoClick, onClose }) => 
           onSubmit={handleRegistrationSubmit}
         />
       </div>
-      {error && (
-        <div className={styles.errorMessage}>
-          Ошибка: {error}
-        </div>
-      )}
+      {error && <div className={styles.errorMessage}>Ошибка: {error}</div>}
       <RegistrationStep3Modal
         isOpen={isModalOpen}
         onClose={handleModalClose}

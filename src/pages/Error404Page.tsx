@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import { useState, useMemo } from 'react';
 import { Error404PageUI, type ErrorType } from './ErrorPage/Error404PageUI';
 
 const Error404Page = () => {

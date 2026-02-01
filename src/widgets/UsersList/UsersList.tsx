@@ -3,7 +3,7 @@ import { CardSkill } from '../CardSkill/CardSkill';
 import styles from './UsersList.module.scss';
 import { Button } from '../../shared/ui/button/';
 import { Icon } from '../../shared/ui/icons';
-import type { User, Skill } from '../../api/types';
+import type { User } from '../../api/types';
 import { useAppSelector } from '../../app/providers/store';
 import { selectCurrentUser } from '../../entities/user/model/selectors';
 
@@ -14,13 +14,7 @@ type Mode = 'all' | 'likes' | 'popular' | 'created' | 'recommended';
 //   isLiked?: boolean;
 //   likesCount?: number;
 // };
-type CardUser = Omit<User, 'skillCanTeach' | 'subcategoriesWantToLearn'> & {
-  skillCanTeach: Skill;
-  subcategoriesWantToLearn: {
-    id: number;
-    name: string;
-  }[];
-  location: { id: number; name: string };
+type CardUser = User & {
   isLiked?: boolean;
   likesCount?: number;
 };
@@ -178,38 +172,46 @@ export default function UsersList({
       </header>
 
       <div className={styles.cardsGrid}>
-        {visibleUsers.map((user, index) => (
-          <div key={user.id} className={styles.cardWrapper} style={{ position: 'relative' }}>
-            <CardSkill
-              user={user}
-              variant='compact'
-              isLiked={authUser?.likedUserIds?.includes(user.id) ?? false}
-              likesCount={user.likesCount ?? user.liked}
-              onDetailClick={() => handleCardClick(user.skillCanTeach.id)}
-              onLikeClick={() => handleLikeClick(user.id)}
-            />
+        {visibleUsers.map((user, index) => {
+          const normalizedLocation =
+            typeof user.location === 'object'
+              ? user.location
+              : { id: user.location ?? 0, name: 'Не указано' };
+          const skillId = user.skillCanTeach?.id;
 
-            {shouldShowNavigation && index === 0 && !isFirstCardActive && (
-              <button
-                className={`${styles.navButton} ${styles.navButtonLeft}`}
-                onClick={handlePrev}
-                aria-label='Предыдущие карточки'
-              >
-                <Icon name='chevronRight' style={{ transform: 'rotate(180deg)' }} />
-              </button>
-            )}
+          return (
+            <div key={user.id} className={styles.cardWrapper} style={{ position: 'relative' }}>
+              <CardSkill
+                user={{ ...user, location: normalizedLocation }}
+                variant='compact'
+                isLiked={authUser?.likedUserIds?.includes(user.id) ?? false}
+                likesCount={user.likesCount ?? user.liked}
+                onDetailClick={skillId ? () => handleCardClick(skillId) : undefined}
+                onLikeClick={() => handleLikeClick(user.id)}
+              />
 
-            {shouldShowNavigation && index === limit - 1 && !isLastCardActive && (
-              <button
-                className={`${styles.navButton} ${styles.navButtonRight}`}
-                onClick={handleNext}
-                aria-label='Следующие карточки'
-              >
-                <Icon name='chevronRight' />
-              </button>
-            )}
-          </div>
-        ))}
+              {shouldShowNavigation && index === 0 && !isFirstCardActive && (
+                <button
+                  className={`${styles.navButton} ${styles.navButtonLeft}`}
+                  onClick={handlePrev}
+                  aria-label='Предыдущие карточки'
+                >
+                  <Icon name='chevronRight' style={{ transform: 'rotate(180deg)' }} />
+                </button>
+              )}
+
+              {shouldShowNavigation && index === limit - 1 && !isLastCardActive && (
+                <button
+                  className={`${styles.navButton} ${styles.navButtonRight}`}
+                  onClick={handleNext}
+                  aria-label='Следующие карточки'
+                >
+                  <Icon name='chevronRight' />
+                </button>
+              )}
+            </div>
+          );
+        })}
       </div>
     </section>
   );

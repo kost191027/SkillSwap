@@ -8,11 +8,11 @@ import Avatar from '../../shared/ui/avatar/Avatar';
 import avatarPlaceholder from '/src/shared/assets/user-circle.png';
 import { getFirstName } from '../../shared/helpers/getFirstName';
 import { getAgeFromBirthDate } from '../../shared/helpers/getAgeFromBirthData';
-import type { UserWithSkill } from '../../pages/SkillPage';
+import type { User } from '../../api/types';
 import { useCategoryTag } from '../../shared/lib/hooks/useCategoryTag';
 
 interface CardSkillProps {
-  user: UserWithSkill;
+  user: User;
   variant?: 'compact' | 'detailed';
   isLiked?: boolean;
   likesCount?: number;
@@ -30,6 +30,9 @@ export const CardSkill: React.FC<CardSkillProps> = ({
 }) => {
   const isCompact = variant === 'compact';
   const getTagType = useCategoryTag(); // Используем хук
+  const locationName = typeof user.location === 'object' ? user.location.name : 'Не указано';
+  const canTeachName = user.skillCanTeach?.name ?? 'Навыки не указаны';
+  const canTeachCategoryId = user.skillCanTeach?.category?.id;
 
   const cardClass = isCompact
     ? `${styles.card} ${styles.cardCompact}`
@@ -65,7 +68,7 @@ export const CardSkill: React.FC<CardSkillProps> = ({
           <Text variant='h3' children={getFirstName(user.name)} className={styles.userText} />
           <Text
             variant='caption'
-            children={`${user.location.name}, ${getAgeFromBirthDate(user.dateOfBirth)}`}
+            children={`${locationName}, ${getAgeFromBirthDate(user.dateOfBirth ?? '')}`}
             className={styles.userText}
           />
         </div>
@@ -82,8 +85,8 @@ export const CardSkill: React.FC<CardSkillProps> = ({
           </Text>
           <div className={styles.userSkills}>
             <Tag
-              type={getTagType(user.skillCanTeach.category?.id)} // Вызываем функцию
-              children={user.skillCanTeach.name}
+              type={getTagType(canTeachCategoryId)} // Вызываем функцию
+              children={canTeachName}
             />
           </div>
         </div>

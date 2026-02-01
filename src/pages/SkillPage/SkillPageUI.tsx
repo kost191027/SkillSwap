@@ -92,20 +92,14 @@ export const SkillPageUI: React.FC<SkillPageUIProps> = ({
             title='Похожие предложения'
             mode='likes'
             users={similarUsers.map((user) => ({
-              id: user.id,
-              avatarUrl: user.avatarUrl,
-              name: user.name,
+              ...user,
               location:
-                typeof user.location === 'string' ? { id: 0, name: user.location } : user.location,
-              dateOfBirth: user.dateOfBirth,
-              gender: user.gender,
-              about: user.about,
+                typeof user.location === 'number'
+                  ? { id: user.location, name: 'Не указано' }
+                  : user.location,
               greeting: user.greeting || user.about,
               skillCanTeach: user.skillCanTeach as Skill,
-              subcategoriesWantToLearn: (user.subcategoriesWantToLearn ?? []).map((subcat) => ({
-                id: subcat.id,
-                name: subcat.name,
-              })),
+              subcategoriesWantToLearn: user.subcategoriesWantToLearn ?? [],
             }))}
             onUserClick={onUserClick}
           />

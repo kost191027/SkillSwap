@@ -1,16 +1,16 @@
 import React, { useMemo } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { SkillPageUI } from './SkillPage/SkillPageUI';
-import type { User, Skill } from '../api/types';
+import type { User, Skill, Subcategory } from '../api/types';
 import { useAppDispatch, useAppSelector } from '../app/providers/store';
 
-import { selectSkillById } from '../entities/skills/model';
+import { selectSkillById, selectSkillsLoading } from '../entities/skills/model';
 import { selectAllUsers, toggleLike } from '../entities/user/model';
 import { selectCurrentUser } from '../entities/user/model/selectors';
 
 import {
   selectSubcategoryById,
-  selectSubcategoryIdsByCategoryId,
+  selectSubcategories,
 } from '../entities/subcategory/model/selectors';
 
 import { createRequest, selectHasPendingRequest } from '../features/requests';
@@ -18,10 +18,7 @@ import { createRequest, selectHasPendingRequest } from '../features/requests';
 export interface UserWithSkill extends Omit<User, 'skillCanTeach' | 'subcategoriesWantToLearn'> {
   skillCanTeach: Skill;
   location: { id: number; name: string };
-  subcategoriesWantToLearn?: {
-    id: number;
-    name: string;
-  }[];
+  subcategoriesWantToLearn?: Subcategory[];
 }
 
 const SkillPage: React.FC = () => {
@@ -32,14 +29,20 @@ const SkillPage: React.FC = () => {
   const authUser = useAppSelector(selectCurrentUser);
 
   const skillData = useAppSelector(selectSkillById(Number(id)));
+  const skillsLoading = useAppSelector(selectSkillsLoading);
 
   const subcategoryInfo = useAppSelector(selectSubcategoryById(skillData?.subcategoryId ?? -1));
 
-  const categoryInfo = useAppSelector(
-    selectSubcategoryIdsByCategoryId(subcategoryInfo?.categoryId ?? -1)
-  );
+  const subcategories = useAppSelector(selectSubcategories);
+  const categoryInfo = useMemo(() => {
+    if (!subcategoryInfo?.categoryId) return [];
+    return subcategories
+      .filter((item) => item.categoryId === subcategoryInfo.categoryId)
+      .map((item) => item.id);
+  }, [subcategories, subcategoryInfo]);
 
   const allUsers = useAppSelector(selectAllUsers) as unknown as UserWithSkill[];
+  const usersLoading = useAppSelector((state) => state.users.isLoading);
 
   const similarUsersData = useMemo(() => {
     if (!categoryInfo?.length || !skillData?.id) return [];
@@ -62,13 +65,23 @@ const SkillPage: React.FC = () => {
 
   const [liked, setLiked] = React.useState(isLiked);
 
-  const requestSent = useAppSelector(
-    selectHasPendingRequest({
-      skillId: ownerData?.skillCanTeach?.id ?? -1,
-      fromUserId: authUser?.id ?? -1,
-      toUserId: ownerData?.id ?? -1,
-    })
+  const pendingSkillId = ownerData?.skillCanTeach?.id ?? -1;
+  const pendingFromUserId = authUser?.id ?? -1;
+  const pendingToUserId = ownerData?.id ?? -1;
+
+  const pendingRequestArgs = useMemo(
+    () => ({
+      skillId: pendingSkillId,
+      fromUserId: pendingFromUserId,
+      toUserId: pendingToUserId,
+    }),
+    [pendingSkillId, pendingFromUserId, pendingToUserId]
   );
+  const pendingRequestSelector = useMemo(
+    () => selectHasPendingRequest(pendingRequestArgs),
+    [pendingRequestArgs]
+  );
+  const requestSent = useAppSelector(pendingRequestSelector);
 
   const isOwner = (authUser?.id ?? -1) === (ownerData?.id ?? -2);
 
@@ -109,16 +122,21 @@ const SkillPage: React.FC = () => {
     navigate(`/skill/${userId}`);
   };
 
+  const isDataLoading = usersLoading || skillsLoading;
+  const hasData = !isDataLoading && Boolean(skillData);
+  const hasOwner = Boolean(ownerData);
+  const showError = !isDataLoading && (!hasData || !hasOwner);
+
   return (
     <SkillPageUI
       skill={ownerData?.skillCanTeach ?? null}
       skillOwner={ownerData ?? null}
       similarUsers={similarUsersData}
-      isLoading={!ownerData}
+      isLoading={isDataLoading}
       isLiked={liked}
       requestSent={requestSent}
       isOwner={isOwner}
-      error={!ownerData}
+      error={showError}
       onLikeClick={handleLikeClick}
       onShareClick={handleShareClick}
       onMoreDetailsClick={handleMoreDetailsClick}

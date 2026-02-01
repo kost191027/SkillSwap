@@ -14,6 +14,7 @@ const AppContent = () => {
   const dispatch = useAppDispatch();
 
   const usersCount = useAppSelector((s) => s.users.users.length);
+  const credentialsCount = useAppSelector((s) => Object.keys(s.users.credentialsByEmail).length);
 
   useEffect(() => {
     // 1. Сначала загружаем аутентификацию
@@ -22,7 +23,7 @@ const AppContent = () => {
     // 2. Затем загружаем остальные данные, но только один раз
     if (didInit.current) return;
     didInit.current = true;
-    if (usersCount > 0) return;
+    const shouldFetchUsers = usersCount === 0 || credentialsCount === 0;
 
     Promise.all([
       dispatch(fetchSkills()).unwrap(),
@@ -30,11 +31,11 @@ const AppContent = () => {
       dispatch(fetchSubcategories()).unwrap(),
       dispatch(fetchCities()).unwrap(),
     ])
-      .then(() => dispatch(getUsersThunk()).unwrap())
+      .then(() => (shouldFetchUsers ? dispatch(getUsersThunk()).unwrap() : undefined))
       .catch((e) => {
         console.error('Ошибка инициализации приложения', e);
       });
-  }, [dispatch, usersCount]);
+  }, [dispatch, usersCount, credentialsCount]);
 
   return <AppRouter />;
 };

@@ -32,8 +32,8 @@ export interface User {
   avatarUrl: string;
   name: string;
   location: UserLocation;
-  dateOfBirth: string;
-  gender: string;
+  dateOfBirth?: string;
+  gender?: string;
   email?: string;
   password?: string;
   about: string;
