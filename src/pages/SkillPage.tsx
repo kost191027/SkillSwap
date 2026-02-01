@@ -5,7 +5,7 @@ import type { User, Skill } from '../api/types';
 import { useAppDispatch, useAppSelector } from '../app/providers/store';
 
 import { selectSkillById } from '../entities/skills/model';
-import { selectAllUsers } from '../entities/user/model';
+import { selectAllUsers, toggleLike } from '../entities/user/model';
 import { selectCurrentUser } from '../entities/user/model/selectors';
 
 import {
@@ -60,6 +60,8 @@ const SkillPage: React.FC = () => {
 
   const isLiked = authUser?.likedUserIds?.includes(ownerData?.id ?? -1) ?? false;
 
+  const [liked, setLiked] = React.useState(isLiked);
+
   const requestSent = useAppSelector(
     selectHasPendingRequest({
       skillId: ownerData?.skillCanTeach?.id ?? -1,
@@ -71,6 +73,14 @@ const SkillPage: React.FC = () => {
   const isOwner = (authUser?.id ?? -1) === (ownerData?.id ?? -2);
 
   const handleLikeClick = (skillId: number) => {
+    if (!authUser || !ownerData) return;
+    setLiked((prev) => !prev);
+    dispatch(
+      toggleLike({
+        currentUserId: authUser.id,
+        targetUserId: ownerData.id,
+      })
+    );
     console.log('Лайк для навыка:', skillId);
   };
 
@@ -105,7 +115,7 @@ const SkillPage: React.FC = () => {
       skillOwner={ownerData ?? null}
       similarUsers={similarUsersData}
       isLoading={!ownerData}
-      isLiked={isLiked}
+      isLiked={liked}
       requestSent={requestSent}
       isOwner={isOwner}
       error={!ownerData}
